@@ -6,6 +6,10 @@
       
       
       
+        <link rel="prev" href="../ch4/">
+      
+      
+        <link rel="next" href="../ch6/">
       
       
         
@@ -23,7 +27,7 @@
     
     
       
-        <title>Ch5. Interprocedural Analysis - CSNote</title>
+        <title>Interprocedural Analysis - CSNote</title>
       
     
     
@@ -145,7 +149,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Ch5. Interprocedural Analysis
+              Interprocedural Analysis
             
           </span>
         </div>
@@ -231,10 +235,12 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
+      <li class="md-tabs__item md-tabs__item--active">
         <a href="../../../" class="md-tabs__link">
           
   
@@ -334,6 +340,8 @@
       
   
   
+    
+  
   
   
     
@@ -369,14 +377,17 @@
     
     
       
+        
+        
+      
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked="">
         
           
           <div class="md-nav__link md-nav__container">
@@ -398,13 +409,13 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
@@ -420,6 +431,8 @@
               
                 
   
+  
+    
   
   
   
@@ -438,6 +451,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -445,11 +462,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked="">
         
           
           <div class="md-nav__link md-nav__container">
@@ -477,7 +494,7 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2_2">
             <span class="md-nav__icon md-icon"></span>
             
@@ -589,6 +606,198 @@
     
   
     Data Flow Analysis - Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interprocedural Analysis
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interprocedural Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#call-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Call Graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Call Graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dispatch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dispatch
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CHA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#call-graph-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Call Graph Construction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#icfg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ICFG
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ICFG">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interprocedural-data-flow-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interprocedural Data-Flow Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interprocedural-constant-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interprocedural Constant Propagation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pointer Analysis - Introduction
   
 
     
@@ -5152,6 +5361,103 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#call-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Call Graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Call Graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dispatch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dispatch
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CHA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#call-graph-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Call Graph Construction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#icfg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ICFG
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ICFG">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interprocedural-data-flow-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interprocedural Data-Flow Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interprocedural-constant-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interprocedural Constant Propagation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -5168,6 +5474,64 @@
   
 
 
+  <nav class="md-path" aria-label="Navigation">
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    intro
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Course-notes
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    软件分析
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
               
               
               
@@ -5176,7 +5540,648 @@
                   
 
 <h1 id="ch5-interprocedural-analysis">Ch5. Interprocedural Analysis</h1>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-16"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-16T19:13:09.510684+08:00">2026-12-16</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-17"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-17T18:09:17.459266+08:00">2026-12-17</time></span></div></div></div>
+<p>过程内分析（Intraprocedural Analysis）以单个函数为分析单位，只考虑该函数内部的控制流和数据流，不去深入分析被调用函数的内部实现</p>
+<p>比如常量传播分析：</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">foo</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>由于我们不关心 <code>foo</code> 的实现，所以进行一轮过程内分析后，<span class="arithmatex">\(b,c = NAC\)</span></p>
+<p>然而，如果 <code>foo</code> return 的结果是一个常数（比如 <code>return a + 1</code>），那么 <span class="arithmatex">\(b,c\)</span> 的分析结果也应该是常数</p>
+<p>由此引入过程间分析：它允许数据流跨越函数边界，考虑调用者（Caller）与被调用者（Callee）之间的信息传播。具体的，我们通过调用边（Call Edge）与返回边（Return Edge）进行跨函数的数据传递</p>
+<h2 id="call-graph">Call Graph</h2>
+<p>调用图（Call Graph）是从程序中每个调用点（Call Site, cs）指向其可能目标方法（Target Method / Callee）的有向边集合，用来表示程序中不同方法之间的调用关系</p>
+<p><a class="glightbox" data-type="image" data-width="80%" data-height="auto" href="../images/image-20261217190026792.png" data-desc-position="bottom"><img alt="image-20261217190026792" src="../images/image-20261217190026792.png"></a></p>
+<p>对于 Java 静态分析，根据效率的从高到低 / 精度的从低到高，依次有下面的构造方法</p>
+<ul>
+<li>CHA（Class Hierarchy Analysis，类层次结构分析）</li>
+<li>RTA（Rapid Type Analysis）</li>
+<li>VTA（Variable Type Analysis）</li>
+<li>Pointer Analysis（k-CFA，指针分析）</li>
+</ul>
+<p><strong>接下来的讲解皆围绕 CHA</strong>，之后的课中会讲解指针分析；其他两种略去</p>
+<hr>
+<p>Ch2 提到，对于 Java Method Call，共有三种经典的类型</p>
+<ul>
+<li><code>invokestatic</code> 调用编译期确定的静态方法</li>
+<li><code>invokespecial</code> 调用编译期确定的构造 <code>&lt;init&gt;</code>、<code>private</code>、<code>super.xxx()</code> 方法</li>
+<li><code>invokevirtual</code> / <code>invokeinterface</code> 调用运行期动态分派的普通实例方法（及接口方法）</li>
+</ul>
+<p>前两者编译时确定，因此它的目标数量唯一；后者（虚调用）因为涉及多态，它的目标数量可能超过一，因此构建调用图的真正难点在于处理多态的 Virtual call</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">class</span> <span class="nc">A</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">B</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">C</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="n">A</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">condition</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">B</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">C</span><span class="p">();</span>
+
+<span class="n">a</span><span class="p">.</span><span class="na">foo</span><span class="p">();</span><span class="w">        </span><span class="c1">// 它调用的是 B 还是 C？</span>
+</code></pre></div></td></tr></tbody></table></div>
+<h3 id="dispatch">Dispatch</h3>
+<p>对于下面的实例方法</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">class</span> <span class="nc">C</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="nf">foo</span><span class="p">(</span><span class="n">P</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>上述方法的签名 <span class="arithmatex">\(m\)</span> 为 <code>&lt;C: T foo(P, Q, R)&gt;</code>，无歧义时可写成 <code>C.foo(P, Q, R)</code> 其中：</p>
+<ul>
+<li><code>C</code> 是类名</li>
+<li><code>T</code> 是返回类型</li>
+<li><code>(P, Q, R)</code> 是形参类型</li>
+<li>返回类型和形参类型共同组成一个方法的描述符</li>
+<li><code>foo</code> 是方法名</li>
+</ul>
+<p>对于某个形如 <code>o.foo()</code> 的调用点，记接收对象（<span class="arithmatex">\(o\)</span> 实际指向的对象）的类型 Receiver Object 为 <span class="arithmatex">\(c\)</span>，方法签名为 <span class="arithmatex">\(m\)</span>。运行时决定虚调用 <code>o.foo(...)</code> 执行哪个方法由 <span class="arithmatex">\(c, m\)</span> 共同决定，定义在运行时刻解析调用点所调用的目标方法的过程为<strong>方法派发（Method Dispatch）</strong>，记为</p>
+<div class="arithmatex">\[
+Dispatch(c,m)=
+\begin{cases}
+m',&amp;c\text{ 包含 } m'\\
+Dispatch(c',m),&amp;\text{otherwise}
+\end{cases}
+\]</div>
+<p>其中 <span class="arithmatex">\(c'\)</span> 是 <span class="arithmatex">\(c\)</span> 的父类，<span class="arithmatex">\(m'\)</span> 是与 <span class="arithmatex">\(m\)</span> 具有相同方法名和 Descriptor 的非抽象方法</p>
+<p>为了方便理解举个例子：</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">class</span> <span class="nc">A</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">B</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="kd">class</span> <span class="nc">C</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="c1">// A o = getObj();</span>
+<span class="c1">// o.foo();</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>有：</p>
+<ul>
+<li><span class="arithmatex">\(Dispatch(A,A.foo())=A.foo()\)</span>，因为 <span class="arithmatex">\(A\)</span> 自己实现了 <code>foo</code></li>
+<li><span class="arithmatex">\(Dispatch(B,A.foo())=A.foo()\)</span>，因为 <span class="arithmatex">\(B\)</span> 自己没有实现 <code>foo</code>，于是向父类 <span class="arithmatex">\(A\)</span> 查找</li>
+<li><span class="arithmatex">\(Dispatch(C,A.foo())=C.foo()\)</span>，因为 <span class="arithmatex">\(C\)</span> 自己实现了 <code>foo</code></li>
+</ul>
+<details class="question" open="open">
+<summary>为什么都是 <span class="arithmatex">\(Dispatch(\_,A.foo())\)</span>？</summary>
+<p>因为 <code>m</code> 记录的是调用点上编译期能确定的方法签名，代码 <code>A o = getObj();</code> 声明写的是 <span class="arithmatex">\(A\)</span>，所以就是 <span class="arithmatex">\(A.foo()\)</span>；<span class="arithmatex">\(c\)</span> 才是编译器真正跑到 <code>o.foo()</code> 这一行时应该动态变化的类</p>
+<p>至于为什么要保留编译期确定的 <span class="arithmatex">\(A\)</span> 写成 <span class="arithmatex">\(A.foo()\)</span> 而不是直接写成 <span class="arithmatex">\(foo()\)</span>，一方面这符合方法签名的完整格式 <code>&lt;A: void foo()&gt;</code>，另一方面也标明了静态分析枚举子类的起点（如 CHA 中从 <code>A</code> 开始遍历 <code>A</code> 及其所有子类）</p>
+</details>
+<h2 id="cha">CHA</h2>
+<p>CHA（Class Hierarchy Analysis，类层次分析）是一种仅依赖类的继承结构和变量声明类型来确定可能调用目标的静态分析方法</p>
+<p>考虑这样的语句</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">A</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span>
+<span class="n">a</span><span class="p">.</span><span class="na">foo</span><span class="p">();</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>静态分析器可能无法知道 <code>a</code> 实际指向哪一个对象，因此 CHA 保守认为：声明类型为 A 的变量，可能指向 A 或 A 的任意直接、间接子类的对象（不管数据流、控制流之类）</p>
+<p>因此我们定义 Resolve 算法</p>
+<div class="arithmatex">\[
+Resolve(cs)=
+\bigcup_{c'\in Subtypes(A)}
+\{Dispatch(c',m)\}
+\]</div>
+<p>代码表示为</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nf">Resolve</span><span class="p">(</span><span class="no">cs</span><span class="p">):</span>
+<span class="w">        </span><span class="nf">T</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">        </span><span class="nf">m</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="no">method</span><span class="w"> </span><span class="no">signature</span><span class="w"> </span><span class="no">at</span><span class="w"> </span><span class="no">cs</span>
+<span class="w">        </span><span class="nf">if</span><span class="w"> </span><span class="no">cs</span><span class="w"> </span><span class="no">is</span><span class="w"> </span><span class="no">a</span><span class="w"> </span><span class="no">static</span><span class="w"> </span><span class="no">call</span><span class="p">:</span>
+<span class="w">            </span><span class="nf">T</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="no">m</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">        </span><span class="nf">if</span><span class="w"> </span><span class="no">cs</span><span class="w"> </span><span class="no">is</span><span class="w"> </span><span class="no">a</span><span class="w"> </span><span class="no">special</span><span class="w"> </span><span class="no">call</span><span class="p">:</span>
+<span class="w">            </span><span class="nf">c</span><span class="err">^</span><span class="no">m</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="no">class</span><span class="w"> </span><span class="no">type</span><span class="w"> </span><span class="no">of</span><span class="w"> </span><span class="no">m</span>
+<span class="w">            </span><span class="nf">T</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="no">Dispatch</span><span class="p">(</span><span class="no">c</span><span class="err">^</span><span class="no">m</span><span class="p">,</span><span class="w"> </span><span class="no">m</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">        </span><span class="c1"># not return {m}</span>
+
+<span class="w">        </span><span class="nf">if</span><span class="w"> </span><span class="no">cs</span><span class="w"> </span><span class="no">is</span><span class="w"> </span><span class="no">a</span><span class="w"> </span><span class="no">virtual</span><span class="w"> </span><span class="no">call</span><span class="p">:</span>
+<span class="w">            </span><span class="nf">c</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="no">declared</span><span class="w"> </span><span class="no">type</span><span class="w"> </span><span class="no">of</span><span class="w"> </span><span class="no">receiver</span><span class="w"> </span><span class="no">variable</span><span class="w"> </span><span class="no">at</span><span class="w"> </span><span class="no">cs</span>
+<span class="w">            </span><span class="nf">foreach</span><span class="w"> </span><span class="no">c</span><span class="err">'</span><span class="w"> </span><span class="no">that</span><span class="w"> </span><span class="no">is</span><span class="w"> </span><span class="no">a</span><span class="w"> </span><span class="no">subclass</span><span class="w"> </span><span class="no">of</span><span class="w"> </span><span class="no">c</span><span class="w"> </span><span class="no">or</span><span class="w"> </span><span class="no">c</span><span class="w"> </span><span class="no">itself</span><span class="p">:</span><span class="w">  </span><span class="c1"># 含直接和间接子类</span>
+<span class="w">                </span><span class="nf">add</span><span class="w"> </span><span class="no">Dispatch</span><span class="p">(</span><span class="no">c</span><span class="err">'</span><span class="p">,</span><span class="w"> </span><span class="no">m</span><span class="p">)</span><span class="w"> </span><span class="no">to</span><span class="w"> </span><span class="no">T</span>
+
+<span class="w">        </span><span class="nf">return</span><span class="w"> </span><span class="no">T</span>
+</code></pre></div></td></tr></tbody></table></div>
+<hr>
+<p>我们以下面的模型为例描述 CHA Resolve 的过程</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">class</span> <span class="nc">A</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">B</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="kd">class</span> <span class="nc">C</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">D</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>对应的类继承树是</p>
+<div align="center">
+
+<pre class="mermaid"><code>flowchart BT
+    A["&lt;b&gt;A&lt;/b&gt;&lt;br/&gt;foo()"]
+    B["&lt;b&gt;B&lt;/b&gt;&lt;br/&gt;继承 A.foo()"]
+    C["&lt;b&gt;C&lt;/b&gt;&lt;br/&gt;foo()"]
+    D["&lt;b&gt;D&lt;/b&gt;&lt;br/&gt;foo()"]
+
+    B --&gt; A
+    C --&gt; B
+    D --&gt; B</code></pre>
+
+</div>
+
+<p>依旧以 <code>A obj = ...; obj.foo()</code> 为例，CHA 解析的过程是</p>
+<ul>
+<li>声明类型是 <span class="arithmatex">\(A\)</span>，因此 <span class="arithmatex">\(m = A.foo()\)</span></li>
+<li><span class="arithmatex">\(A\)</span> 及其所有直接、间接子类包括 <span class="arithmatex">\(Subtypes(A) = \{A, B, C, D\}\)</span></li>
+<li>因此我们把 <span class="arithmatex">\(Subtypes(A)\)</span> 的元素依次作为 <span class="arithmatex">\(c\)</span> 带入 <span class="arithmatex">\(Dispatch(c, m)\)</span> 去计算，最终 Resolve 去重的结果为 <span class="arithmatex">\(\{A.foo(), C.foo(), D.foo()\}\)</span></li>
+</ul>
+<h2 id="call-graph-construction">Call Graph Construction</h2>
+<p>Resolve 算法以一种非常暴力的方式解析单个调用点，我们依旧需要一个算法去构建整个程序的 Call Graph，并且得到所有的可抵达方法 Reachable Methods</p>
+<p>依旧采用 Worklist 优化，大致流程为</p>
+<ul>
+<li>从入口方法开始分析（通常为 main 方法）</li>
+<li>对于每个可达的方法 <span class="arithmatex">\(m\)</span> ，通过 CHA 解析 <span class="arithmatex">\(m\)</span> 中的每个调用点 <span class="arithmatex">\(cs\)</span> 的目标方法，即 <span class="arithmatex">\(Resolve(cs)\)</span></li>
+<li>对解析出的每个目标方法 <span class="arithmatex">\(m' ∈ Resolve(cs)\)</span>，将调用边 <span class="arithmatex">\(cs → m'\)</span> 加入 <span class="arithmatex">\(CG\)</span>，并将 <span class="arithmatex">\(m'\)</span> 加入 Worklist 作为待处理的可达方法</li>
+<li>重复上述过程直到 Worklist 为空，最终返回 <span class="arithmatex">\(CG\)</span></li>
+</ul>
+<details class="warning" open="open">
+<summary>关于 Resolver 算法的二次提醒</summary>
+<ul>
+<li>invokestatic 直接在编译期确定唯一目标，因此不需要再使用 Dispatch</li>
+<li><code>if (...)</code> 之类的控制流一定会被认为“可能跳转”，因此 if 内的调用点也要解析</li>
+</ul>
+</details>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nf">BuildCallGraph</span><span class="p">(</span><span class="no">m_entry</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nf">Worklist</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="p">{</span><span class="no">m_entry</span><span class="p">}</span><span class="c1">;               # 待处理的方法</span>
+<span class="w">    </span><span class="nf">CG</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">∅</span><span class="c1">;                             # Call Graph</span>
+<span class="w">    </span><span class="nf">RM</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">∅</span><span class="c1">;                             # Reachable Methods</span>
+
+<span class="w">    </span><span class="nf">while</span><span class="w"> </span><span class="p">(</span><span class="no">Worklist</span><span class="w"> </span><span class="err">≠</span><span class="w"> </span><span class="err">∅</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nf">Pick</span><span class="w"> </span><span class="no">and</span><span class="w"> </span><span class="no">remove</span><span class="w"> </span><span class="no">m</span><span class="w"> </span><span class="no">from</span><span class="w"> </span><span class="no">Worklist</span><span class="c1">;</span>
+
+<span class="w">        </span><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="no">m</span><span class="w"> </span><span class="err">∉</span><span class="w"> </span><span class="no">RM</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nf">RM</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="no">RM</span><span class="w"> </span><span class="err">∪</span><span class="w"> </span><span class="p">{</span><span class="no">m</span><span class="p">}</span><span class="c1">;</span>
+
+<span class="w">            </span><span class="nf">for</span><span class="w"> </span><span class="p">(</span><span class="no">each</span><span class="w"> </span><span class="no">call</span><span class="w"> </span><span class="no">site</span><span class="w"> </span><span class="no">cs</span><span class="w"> </span><span class="no">in</span><span class="w"> </span><span class="no">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nf">T</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="no">Resolve</span><span class="p">(</span><span class="no">cs</span><span class="p">)</span><span class="c1">;</span>
+
+<span class="w">                </span><span class="nf">for</span><span class="w"> </span><span class="p">(</span><span class="no">each</span><span class="w"> </span><span class="no">target</span><span class="w"> </span><span class="no">method</span><span class="w"> </span><span class="no">m</span><span class="err">'</span><span class="w"> </span><span class="err">∈</span><span class="w"> </span><span class="no">T</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nf">CG</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="no">CG</span><span class="w"> </span><span class="err">∪</span><span class="w"> </span><span class="p">{</span><span class="no">cs</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="no">m</span><span class="err">'</span><span class="p">}</span><span class="c1">;</span>
+<span class="w">                    </span><span class="nf">Worklist</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="no">Worklist</span><span class="w"> </span><span class="err">∪</span><span class="w"> </span><span class="p">{</span><span class="no">m</span><span class="err">'</span><span class="p">}</span><span class="c1">;</span>
+<span class="w">                </span><span class="err">}</span>
+<span class="w">            </span><span class="err">}</span>
+<span class="w">        </span><span class="err">}</span>
+<span class="w">    </span><span class="err">}</span>
+
+<span class="w">    </span><span class="nf">return</span><span class="w"> </span><span class="no">CG</span><span class="c1">;</span>
+<span class="err">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>我们依旧举个例子</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">class</span> <span class="nc">A</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">A</span><span class="p">.</span><span class="na">foo</span><span class="p">();</span><span class="w">        </span><span class="c1">// cs1 </span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">A</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">A</span><span class="p">();</span>
+<span class="w">        </span><span class="n">a</span><span class="p">.</span><span class="na">bar</span><span class="p">();</span><span class="w">        </span><span class="c1">// cs2</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">bar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">C</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">C</span><span class="p">();</span>
+<span class="w">        </span><span class="n">c</span><span class="p">.</span><span class="na">bar</span><span class="p">();</span><span class="w">        </span><span class="c1">// cs3</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">B</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">bar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">C</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">bar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">A</span><span class="p">.</span><span class="na">foo</span><span class="p">();</span><span class="w">     </span><span class="c1">// cs4</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">m</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>手算的做法步骤是：</p>
+<ul>
+<li>调用点标号，分析类继承关系</li>
+<li><span class="arithmatex">\(Subtypes(A) = \{A, B, C\}\)</span>、<span class="arithmatex">\(Subtypes(B) = \{B\}\)</span>、<span class="arithmatex">\(Subtypes(C) = \{C\}\)</span></li>
+<li>因为是手算，可以提前计算好每个调用点的调用类型和 Resolve 结果</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Call Site</th>
+<th>所属方法</th>
+<th>调用语句</th>
+<th>调用类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cs1</td>
+<td>A.main()</td>
+<td><code>A.foo()</code></td>
+<td>Static</td>
+</tr>
+<tr>
+<td>cs2</td>
+<td>A.foo()</td>
+<td><code>a.bar()</code></td>
+<td>Virtual</td>
+</tr>
+<tr>
+<td>cs3</td>
+<td>A.bar()</td>
+<td><code>c.bar()</code></td>
+<td>Virtual</td>
+</tr>
+<tr>
+<td>cs4</td>
+<td>C.bar()</td>
+<td><code>A.foo()</code></td>
+<td>Static</td>
+</tr>
+</tbody>
+</table>
+<p><strong>cs1：</strong> Static Call，直接得到目标方法</p>
+<div class="arithmatex">\[
+Resolve(cs_1)=\{A.foo()\}
+\]</div>
+<p><strong>cs2：</strong> Virtual Call，Receiver 的声明类型为 A，因此枚举 <span class="arithmatex">\(Subtypes(A)\)</span></p>
+<div class="arithmatex">\[
+\begin{aligned}
+Dispatch(A,A.bar())&amp;=A.bar()\\
+Dispatch(B,A.bar())&amp;=B.bar()\\
+Dispatch(C,A.bar())&amp;=C.bar()
+\end{aligned}
+\]</div>
+<p>因此：</p>
+<div class="arithmatex">\[
+Resolve(cs_2)=\{A.bar(),B.bar(),C.bar()\}
+\]</div>
+<p><strong>cs3：</strong> Virtual Call，Receiver 的声明类型为 C。</p>
+<div class="arithmatex">\[
+Dispatch(C,C.bar())=C.bar()
+\]</div>
+<p>因此：</p>
+<div class="arithmatex">\[
+Resolve(cs_3)=\{C.bar()\}
+\]</div>
+<p><strong>cs4：</strong> Static Call，直接得到目标方法。</p>
+<div class="arithmatex">\[
+Resolve(cs_4)=\{A.foo()\}
+\]</div>
+<p>最终得到 Resolve 结果表（略）</p>
+<ul>
+<li>
+<p>初始化：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+Worklist&amp;=\{A.main()\}\\
+CG&amp;=\varnothing\\
+RM&amp;=\varnothing
+\end{aligned}
+\]</div>
+</li>
+</ul>
+<p>然后进行 Worklist 算法，按照 FIFO 顺序取出方法并去重</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>取出的方法</th>
+<th>新增 CG 边</th>
+<th>Worklist（更新后）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>—</td>
+<td>—</td>
+<td>A.main</td>
+</tr>
+<tr>
+<td>1</td>
+<td>A.main</td>
+<td>cs1 → A.foo</td>
+<td>A.foo</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A.foo</td>
+<td>cs2 → A.bar, B.bar, C.bar</td>
+<td>A.bar, B.bar, C.bar</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A.bar</td>
+<td>cs3 → C.bar</td>
+<td>B.bar, C.bar</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B.bar</td>
+<td>无</td>
+<td>C.bar</td>
+</tr>
+<tr>
+<td>5</td>
+<td>C.bar</td>
+<td>cs4 → A.foo</td>
+<td>A.foo</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A.foo（已在 RM 中）</td>
+<td>无</td>
+<td>∅</td>
+</tr>
+</tbody>
+</table>
+<p>最后得到的 Call Graph 为</p>
+<div class="arithmatex">\[
+CG=
+\left\{
+\begin{aligned}
+&amp;cs_1\rightarrow A.foo(),\\
+&amp;cs_2\rightarrow A.bar(),\\
+&amp;cs_2\rightarrow B.bar(),\\
+&amp;cs_2\rightarrow C.bar(),\\
+&amp;cs_3\rightarrow C.bar(),\\
+&amp;cs_4\rightarrow A.foo()
+\end{aligned}
+\right\}
+\]</div>
+<p>可达方法 RM 为</p>
+<div class="arithmatex">\[
+RM=
+\left\{
+\begin{aligned}
+&amp;A.main(),A.foo(),\\
+&amp;A.bar(),B.bar(),C.bar()
+\end{aligned}
+\right\}
+\]</div>
+<p>顺便绘制完整的 Call Graph：</p>
+<div align="center">
+
+<pre class="mermaid"><code>flowchart TD
+    A_main("A.main()")
+    A_foo("A.foo()")
+    A_bar("A.bar()")
+    B_bar("B.bar()")
+    C_bar("C.bar()")
+
+    A_main --&gt;|"cs1"| A_foo
+    A_foo --&gt;|"cs2"| A_bar
+    A_foo --&gt;|"cs2"| B_bar
+    A_foo --&gt;|"cs2"| C_bar
+    A_bar --&gt;|"cs3"| C_bar
+    C_bar --&gt;|"cs4"| A_foo
+
+    classDef nodeStyle stroke:#3d9986,stroke-width:1.5px,color:#ffffff
+    class A_main,A_foo,A_bar,B_bar,C_bar nodeStyle
+
+    linkStyle 0,1,2,3,4 stroke:#6c7d96,stroke-width:2px
+    linkStyle 5 stroke:#d9822b,stroke-width:2px,color:#d9822b
+</code></pre>
+
+</div>
+
+<p>最后我们会发现存在一个不可达的方法（Unreachable Method） <code>C.m()</code> ，那么这个方法中的代码就是死代码（Dead Code）</p>
+<h2 id="icfg">ICFG</h2>
+<p>现在我们可以完整的分析过程间控制流了，它包含：</p>
+<ul>
+<li>CFG Edges</li>
+<li>调用边（Call Edges）以及对应的返回边（Return Edges）</li>
+</ul>
+<p>我们称之为过程间控制流图（Interprocedural Control Flow Graph，ICFG）</p>
+<p><a class="glightbox" data-type="image" data-width="80%" data-height="auto" href="../images/icfg-eg.5d2f836d.png" data-desc-position="bottom"><img alt="icfg-eg" src="../images/icfg-eg.5d2f836d.png"></a></p>
+<p>注意到我们依旧保留了 CFG Edges 中，从调用点到返回点的边（Call-to-return Edges），因为有一些信息没必要进入方法体内部，而可以直接从外部传递。这些边为子过程不需要用到的外部状态提供了一条传播的捷径</p>
+<h3 id="interprocedural-data-flow-analysis">Interprocedural Data-Flow Analysis</h3>
+<p>有了完整的 ICFG，我们可以对完整的程序进行数据流分析了</p>
+<p>在之前的过程内数据流分析中，我们只有 Node Transfer Function：</p>
+<div class="arithmatex">\[
+OUT[n]=F_n(IN[n])
+$$
+现在我们需要引入 Edge Transfer Function，记为 $G_{p,n}$
+$$
+IN[n]=\sqcap_{p\in pred(n)}
+G_{p,n}(OUT[p])
+\]</div>
+<p>将过程内与过程间数据流分析做对比：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Intraprocedural</th>
+<th>Interprocedural</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>程序表示</td>
+<td>CFG</td>
+<td>ICFG = CFGs + Call/Return Edges</td>
+</tr>
+<tr>
+<td>转移函数</td>
+<td>Node Transfer</td>
+<td>Node Transfer + Edge Transfer</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interprocedural-constant-propagation">Interprocedural Constant Propagation</h3>
+<p>以过程间常量传播为例，完整的 Node Transfer 与 Edge Transfer 规则如下：</p>
+<ul>
+<li>Node Transfer</li>
+<li><strong>Call Node</strong>：恒等函数（Identity），直接将 <span class="arithmatex">\(IN\)</span> 传递到 <span class="arithmatex">\(OUT\)</span>，不在此处将左值变量设为 <span class="arithmatex">\(NAC\)</span>，而是交给 Edge Transfer 处理</li>
+<li><strong>Other Nodes</strong>：与过程内常量传播完全相同</li>
+<li>Edge Transfer</li>
+<li><strong>Normal Edge</strong>：恒等函数（Identity），原样传递</li>
+<li><strong>Call Edge</strong>：传递实参值给被调方法的形参（如 <span class="arithmatex">\(x = val(a)\)</span>）</li>
+<li><strong>Return Edge</strong>：传递被调方法的返回值给调用点的左值变量（如 <span class="arithmatex">\(b = val(y)\)</span>）</li>
+<li><strong>Call-to-return Edge</strong>：Kill 掉调用点的左值变量（LHS），将其余局部变量原样传递给返回点</li>
+</ul>
+<hr>
+<p>以下面的代码为例：</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">addOne</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
+<span class="w">    </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ten</span><span class="p">();</span>
+<span class="w">    </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">addOne</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">ten</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>分析流程的关键点：</p>
+<ol>
+<li>执行 <code>b = addOne(a)</code> 时：</li>
+<li><strong>Call Edge</strong> 将实参 <span class="arithmatex">\(a=6\)</span> 传入 <code>addOne</code>，得到 <span class="arithmatex">\(x=6 \rightarrow y=7\)</span></li>
+<li><strong>Return Edge</strong> 将返回值 <span class="arithmatex">\(y=7\)</span> 赋给左值，传回 <span class="arithmatex">\(b=7\)</span></li>
+<li><strong>Call-to-return Edge</strong> 直接将局部变量 <span class="arithmatex">\(a=6\)</span> 传给下一句 <code>c = b - 3</code>；两者在 <code>c = b - 3</code> 处汇合得到 <span class="arithmatex">\(\{a=6, b=7\}\)</span>，进而算出 <span class="arithmatex">\(c=4\)</span></li>
+<li>执行 <code>b = ten()</code> 时：</li>
+<li><strong>Return Edge</strong> 从 <code>ten()</code> 传回新值 <span class="arithmatex">\(b=10\)</span></li>
+<li><strong>Call-to-return Edge</strong> 必须 <strong>kill 掉旧的 <span class="arithmatex">\(b=7\)</span></strong>，只将 <span class="arithmatex">\(\{a=6, c=4\}\)</span> 传给 <code>c = a * b</code>，最终汇合得到 <span class="arithmatex">\(\{a=6, b=10, c=4\}\)</span>，算出 <span class="arithmatex">\(c=60\)</span></li>
+</ol>
+<details class="warning" open="open">
+<summary>为什么 Call-to-return Edge 必须 Kill 左值变量？</summary>
+<p>在 <code>b = ten()</code> 处，旧状态中已经存在 <span class="arithmatex">\(b=7\)</span>。如果 Call-to-return Edge 不 kill 掉 <span class="arithmatex">\(b\)</span>，就会把旧值 <span class="arithmatex">\(b=7\)</span> 直接传到 <code>c = a * b</code> 的 <span class="arithmatex">\(IN\)</span>，与 Return Edge 传回的新值 <span class="arithmatex">\(b=10\)</span> 做 Meet：</p>
+<div class="arithmatex">\[
+7 \sqcap 10 = NAC
+\]</div>
+<p>从而导致 <span class="arithmatex">\(b\)</span> 被自己的旧值污染成 <span class="arithmatex">\(NAC\)</span></p>
+</details>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-17"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-17T23:31:52.248543+08:00">2026-12-17</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-17"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-18T01:39:11.090849+08:00">2026-12-17</time></span></div></div></div>
 
 
 

@@ -23,7 +23,7 @@
     
     
       
-        <title>Ch7. Pointer Analysis - Context Sensitivity - CSNote</title>
+        <title>Ch7. Pointer Analysis - Foundations - CSNote</title>
       
     
     
@@ -112,7 +112,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ch7-pointer-analysis-context-sensitivity" class="md-skip">
+        <a href="#ch7-pointer-analysis-foundations" class="md-skip">
           Skip to content
         </a>
       
@@ -145,7 +145,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Ch7. Pointer Analysis - Context Sensitivity
+              Ch7. Pointer Analysis - Foundations
             
           </span>
         </div>
@@ -438,6 +438,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -589,6 +593,62 @@
     
   
     Data Flow Analysis - Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interprocedural Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pointer Analysis - Introduction
   
 
     
@@ -5152,6 +5212,25 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -5175,8 +5254,17 @@
                 
                   
 
-<h1 id="ch7-pointer-analysis-context-sensitivity">Ch7. Pointer Analysis - Context Sensitivity</h1>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-16"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-16T19:13:45.513080+08:00">2026-12-16</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-16"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-16T19:13:56.308586+08:00">2026-12-16</time></span></div></div></div>
+<h1 id="ch7-pointer-analysis-foundations">Ch7. Pointer Analysis - Foundations</h1>
+<p>我们已经了解了指针分析的 What&amp;Why，并且简单构造了抽象</p>
+<p>这一讲主要分析的是 How，即如何形式化的描述指针分析，并进一步设计求解 Points-to Set 的算法</p>
+<h2 id="rules">Rules</h2>
+<p>在进行指针分析之前，我们需要设计数学模型：</p>
+<ul>
+<li><span class="arithmatex">\(V\)</span> ~ Variables，变量集合</li>
+<li><span class="arithmatex">\(F\)</span> ~ Fields，字段集合</li>
+<li><span class="arithmatex">\(O\)</span> ~ Objects，抽象对象集合（进行了堆抽象）</li>
+</ul>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-16"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-16T19:13:27.379894+08:00">2026-12-16</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-18"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-18T14:28:15.049674+08:00">2026-12-18</time></span></div></div></div>
 
 
 

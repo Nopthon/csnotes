@@ -1,25 +1,45 @@
+// TeXpeel 1.2.0 embedded for this site. Fallback rendering calls the page
+// KaTeX directly; the extension's renderer.js is not loaded here.
 (() => {
   "use strict";
 
   const SVG_MATH = '[class~="math-svg"],[class$="-math-svg"]';
-  const MATH = `.katex-display,.katex,mjx-container,.MathJax_Display,.MathJax,.MathJax_SVG_Display,.MathJax_SVG,math,[data-latex],[data-tex],${SVG_MATH}`;
+  const KATEX = ".katex-display,.katex";
+  const MJX2 = ".MathJax_Display,.MathJax,.MathJax_SVG_Display,.MathJax_SVG";
+  const MATH = `${KATEX},mjx-container,${MJX2},math,.math-inline,.math-block,.mwe-math-element,[data-latex],[data-tex],${SVG_MATH}`;
   const TEX = 'annotation[encoding="application/x-tex"],annotation[encoding="application/x-latex"]';
-  const SKIP = "script,style,noscript,template,.MathJax_Preview,mjx-assistive-mml";
+  const SKIP = "script,style,noscript,template,.MathJax_Preview,mjx-assistive-mml,.mwe-math-mathml-a11y";
   const EDITOR = "input,textarea,select";
+  const IGNORE_UI = `${SKIP},${EDITOR},button,.texpeel-editor,.texpeel-toast,.texpeel-highlight`;
+  const JSON_SCRIPT = 'script[type="application/json"],script[type="application/ld+json"]';
+  const INTERACTIVE = `${EDITOR},button,a[href],label,summary,[role="button"],[role="link"],[role="tab"],[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"],[role="option"],[role="checkbox"],[role="switch"],[role="radio"]`;
   let pendingCopy = null;
   let press = null;
   let hovered = null;
+  let hoverBox = null;
+  let hoverClips = [];
+  let hoverRaf = 0;
   let toast = null;
   let requestId = 0;
   const openEditors = new Map();
   const editors = new WeakMap();
+  const pendingScratch = new WeakMap();
   const embeddedSources = new WeakMap();
   const pageRenderers = new WeakMap();
   // The markup and source a formula had before this extension touched it, kept
-  // across edit sessions so "还原" can always go back to what the page rendered.
+  // across edit sessions so "Restore" can always go back to what the page rendered.
   const formulaMarkup = new WeakMap();
   const pristineSources = new WeakMap();
   const editedSources = new WeakMap();
+  let pinnedKatex = null;
+  let pinnedMathJax2 = null;
+  const pinnedMathJax = Object.create(null);
+  const pageMacros = Object.create(null);
+  let pageMacroCount = 0;
+  const formulaMacros = new WeakMap();
+  const wrappedKatex = new WeakSet();
+  const editHolds = new WeakMap();
+  let editWriting = 0;
 
   // Keep page-level click-outside and shortcut handlers from treating the
   // editor as part of the page. Capture-phase listeners registered by the page
@@ -38,7 +58,7 @@
   }
 
   function parentOf(node) {
-    return node.parentElement || node.getRootNode().host || null;
+    return node.parentElement || node.getRootNode?.()?.host || null;
   }
 
   function shadowContains(root, target) {
@@ -52,8 +72,14 @@
 
   function mathAncestor(node) {
     let root = null;
-    for (let parent = element(node); parent; parent = parentOf(parent)) {
-      if (parent.matches(MATH)) root = parent;
+    for (let cur = element(node); cur;) {
+      const hit = cur.closest?.(MATH);
+      if (hit) {
+        root = hit;
+        cur = parentOf(hit);
+      } else {
+        cur = cur.getRootNode?.()?.host || null;
+      }
     }
     return root;
   }
@@ -84,15 +110,29 @@
     try { return Object.getOwnPropertyDescriptor(object, key)?.value; } catch { return undefined; }
   }
 
+  let cachedFiberKey = "";
+  let cachedPropsKey = "";
+
   function reactFiber(node) {
-    const key = Object.keys(node).find(key => key.startsWith("__reactFiber$"));
-    let fiber = key && ownValue(node, key);
+    if (!cachedFiberKey || !(cachedFiberKey in node)) {
+      const found = Object.keys(node).find(key => key.startsWith("__reactFiber$"));
+      if (found) cachedFiberKey = found;
+    }
+    let fiber = cachedFiberKey && ownValue(node, cachedFiberKey);
     if (!fiber) return null;
     let root = fiber;
     for (let i = 0; root.return && i < 200; i++) root = root.return;
     // DOM references can still point to the previous fiber after a commit.
     if (root.stateNode?.current === root.alternate && fiber.alternate) fiber = fiber.alternate;
     return fiber;
+  }
+
+  function reactProps(node) {
+    if (!cachedPropsKey || !(cachedPropsKey in node)) {
+      const found = Object.keys(node).find(key => key.startsWith("__reactProps$"));
+      if (found) cachedPropsKey = found;
+    }
+    return cachedPropsKey ? ownValue(node, cachedPropsKey) : undefined;
   }
 
   function formulaOwners(node) {
@@ -106,21 +146,353 @@
     if (component?.subTree?.el === node) owners.push({ props: component.props });
     const vue = ownValue(node, "__vue__");
     if (vue?.$el === node) owners.push({ props: vue.$props });
+    const ng = ownValue(node, "__ngContext__");
+    if (Array.isArray(ng)) {
+      for (const item of ng) {
+        if (item && typeof item === "object" && !(item instanceof Node) && !Array.isArray(item)) owners.push({ props: item });
+      }
+    } else if (ng && typeof ng === "object") {
+      owners.push({ props: ng });
+    }
     return owners;
   }
 
-  function ownerSource(node) {
+  function ownerSources(node) {
+    const found = [];
     for (const { props } of formulaOwners(node)) {
       if (!props || typeof props !== "object") continue;
       for (const key of ["latex", "tex", "math", "formula"]) {
         const tex = ownValue(props, key);
-        if (typeof tex === "string" && tex.trim() && tex.length <= 250000) return tex;
+        if (typeof tex === "string" && tex.trim() && tex.length <= 250000) found.push(tex);
       }
       const ast = ownValue(props, "node");
       if (/^(?:inlineMath|displayMath|math|mathInline|mathBlock|inline_math|block_math|math_inline|math_block)$/.test(ast?.type) &&
-          typeof ast.value === "string" && ast.value.length <= 250000) return ast.value;
+          typeof ast.value === "string" && ast.value.length <= 250000) found.push(ast.value);
     }
-    return null;
+    return found;
+  }
+
+  // With a renderer, a prop is accepted only when re-rendering it reproduces the
+  // formula's glyphs. Without one, several command-like props are ambiguous:
+  // copying the first would be worse than falling through to the prose match.
+  function chooseOwnerSource(sources, verify) {
+    const accepted = [];
+    for (const source of sources) {
+      if (!source?.tex) continue;
+      if (verify) {
+        if (verify(source)) accepted.push(source);
+      } else if (/\\[a-zA-Z]+/.test(source.tex) || /^\s*(\$\$|\$|\\\(|\\\[)/.test(source.tex)) {
+        accepted.push(source);
+      }
+    }
+    const unique = new Map();
+    for (const source of accepted) unique.set(`${source.display}:${source.tex}`, source);
+    if (verify) return unique.values().next().value || null;
+    return unique.size === 1 ? unique.values().next().value : null;
+  }
+
+  let htmlParser;
+  function parseHtml(html) {
+    htmlParser ||= new DOMParser();
+    return htmlParser.parseFromString(html, "text/html").body;
+  }
+
+  function sanitizeMacros(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const out = Object.create(null);
+    let count = 0;
+    for (const key of Object.keys(raw)) {
+      if (!key.startsWith("\\") || key.length > 64) continue;
+      const val = ownValue(raw, key);
+      if (typeof val !== "string" || val.length > 2000) continue;
+      out[key] = val;
+      if (++count >= 200) break;
+    }
+    return count ? out : null;
+  }
+
+  function recordKatexMacros(raw, container) {
+    const clean = sanitizeMacros(raw);
+    if (!clean) return;
+    for (const key of Object.keys(clean)) {
+      if (!(key in pageMacros) && pageMacroCount >= 250) break;
+      if (!(key in pageMacros)) pageMacroCount++;
+      pageMacros[key] = clean[key];
+    }
+    if (container?.nodeType === Node.ELEMENT_NODE) {
+      let scoped = formulaMacros.get(container);
+      if (!scoped) {
+        scoped = Object.create(null);
+        formulaMacros.set(container, scoped);
+      }
+      for (const key of Object.keys(clean)) scoped[key] = clean[key];
+    }
+  }
+
+  function macrosFor(node) {
+    const merged = Object.create(null);
+    let count = 0;
+    const add = map => {
+      if (!map) return;
+      for (const key of Object.keys(map)) {
+        if (!(key in merged) && count >= 250) break;
+        if (!(key in merged)) count++;
+        merged[key] = map[key];
+      }
+    };
+    add(pageMacros);
+    if (node) {
+      for (const { props } of formulaOwners(node)) {
+        if (!props || typeof props !== "object") continue;
+        add(sanitizeMacros(ownValue(props, "macros")));
+        add(sanitizeMacros(ownValue(ownValue(props, "options"), "macros")));
+      }
+      const chain = [];
+      for (let cur = node, depth = 0; cur && depth < 4; cur = parentOf(cur), depth++) chain.push(cur);
+      for (let i = chain.length - 1; i >= 0; i--) add(formulaMacros.get(chain[i]));
+    }
+    return count ? { ...merged } : null;
+  }
+
+  function wrapKatex(candidate) {
+    if (!candidate || (typeof candidate !== "object" && typeof candidate !== "function") || wrappedKatex.has(candidate)) {
+      return candidate;
+    }
+    wrappedKatex.add(candidate);
+    for (const fnName of ["render", "renderToString"]) {
+      const orig = candidate[fnName];
+      if (typeof orig !== "function") continue;
+      try {
+        candidate[fnName] = function (...args) {
+          const opts = fnName === "render" ? args[2] : args[1];
+          const targetEl = fnName === "render" ? args[1] : null;
+          try {
+            return orig.apply(this, args);
+          } finally {
+            if (!editWriting && opts && typeof opts === "object" && opts.macros) {
+              recordKatexMacros(opts.macros, targetEl);
+            }
+          }
+        };
+      } catch { /* Leave frozen or non-writable methods untouched. */ }
+    }
+    return candidate;
+  }
+
+  function installKatexHook() {
+    try {
+      const desc = Object.getOwnPropertyDescriptor(window, "katex");
+      if (desc && desc.configurable === false) {
+        if (window.katex) wrapKatex(window.katex);
+        return;
+      }
+      let current = window.katex ? wrapKatex(window.katex) : undefined;
+      Object.defineProperty(window, "katex", {
+        configurable: true,
+        enumerable: current !== undefined,
+        get() { return current; },
+        set(value) { current = wrapKatex(value); }
+      });
+    } catch {
+      if (window.katex) wrapKatex(window.katex);
+    }
+  }
+  installKatexHook();
+
+  function sourceFitsNode(node, tex, display) {
+    const katex = katexApi(privateKatex(node) || window.katex);
+    if (!katex) return false;
+    try {
+      const macros = macrosFor(node);
+      const html = katex.renderToString(tex, {
+        displayMode: display, throwOnError: true, strict: "ignore", output: "html", trust: false,
+        ...(macros ? { macros } : {})
+      });
+      const body = parseHtml(`<body>${html}`);
+      const visual = node.querySelector(".katex-html") || node;
+      return textSignature(body.textContent) === textSignature(visual.textContent);
+    } catch { return false; }
+  }
+
+  function katexMarkupSafe(html) {
+    return typeof html === "string" && html.includes("katex") && !/<\s*script\b|javascript:|\bon[a-z]+\s*=/i.test(html);
+  }
+
+  // The first library that actually emits KaTeX HTML is the one edits call.
+  // A later assignment to window.katex.render must not see the edited source.
+  function katexApi(candidate) {
+    if (pinnedKatex) return pinnedKatex;
+    if (!candidate || typeof candidate.render !== "function" || typeof candidate.renderToString !== "function") return null;
+    let html;
+    try {
+      html = candidate.renderToString("1", { throwOnError: true, strict: "ignore", trust: false, output: "html" });
+    } catch {
+      return null;
+    }
+    if (!katexMarkupSafe(html)) return null;
+    const render = candidate.render;
+    const renderToString = candidate.renderToString;
+    pinnedKatex = {
+      render: (tex, el, opts) => render.call(candidate, tex, el, opts),
+      renderToString: (tex, opts) => renderToString.call(candidate, tex, opts)
+    };
+    return pinnedKatex;
+  }
+
+  function mathJaxNodeSafe(node) {
+    if (!node || typeof node.querySelector !== "function") return false;
+    const tag = String(node.localName || node.nodeName || "").toLowerCase();
+    const structural = tag === "mjx-container" || tag === "svg" || node.querySelector("mjx-container,svg");
+    if (!structural) return false;
+    if (node.querySelector("script")) return false;
+    const html = typeof node.outerHTML === "string" ? node.outerHTML : "";
+    return !/<\s*script\b|javascript:|\bon[a-z]+\s*=/i.test(html);
+  }
+
+  async function mathJaxApi(method, owner = window.MathJax) {
+    if (pinnedMathJax[method]) return pinnedMathJax[method];
+    const live = owner?.[method];
+    if (typeof live !== "function") return null;
+    const probe = method.startsWith("mathml") ? '<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>' : "1";
+    let result;
+    try {
+      result = await live.call(owner, probe, { display: false });
+    } catch {
+      return null;
+    }
+    if (!mathJaxNodeSafe(result)) return null;
+    const sheetFn = owner.chtmlStylesheet;
+    if (typeof sheetFn === "function" && !pinnedMathJax.chtmlStylesheet) {
+      pinnedMathJax.chtmlStylesheet = () => sheetFn.call(owner);
+    }
+    pinnedMathJax[method] = (tex, opts) => live.call(owner, tex, opts);
+    return pinnedMathJax[method];
+  }
+
+  function rememberMathJax2(jax, hub) {
+    if (pinnedMathJax2 || typeof jax?.Text !== "function") return pinnedMathJax2;
+    const text = jax.Text;
+    const queue = hub?.Queue;
+    pinnedMathJax2 = {
+      text: (target, tex, callback) => text.call(target, tex, callback),
+      queue: typeof queue === "function" ? (...args) => queue.apply(hub, args) : null
+    };
+    return pinnedMathJax2;
+  }
+
+  function queueMathJax2Text(jax, hub, tex, done) {
+    const pinned = rememberMathJax2(jax, hub);
+    const run = () => (pinned ? pinned.text(jax, tex) : jax.Text(tex));
+    if (pinned?.queue) pinned.queue(run, done);
+    else hub.Queue(run, done);
+  }
+
+  function mathJax2Entry(target, hub = window.MathJax?.Hub) {
+    const frame = mathJax2Frame(target) || target;
+    const fallbackScript = mathJax2Script(target) || (frame !== target ? mathJax2Script(frame) : null);
+    const jax = hub?.getJaxFor?.(frame) || (fallbackScript && hub?.getJaxFor?.(fallbackScript)) || null;
+    const script = jax?.SourceElement?.() || fallbackScript;
+    return { frame, jax, script };
+  }
+
+  function mathJax2ResultNode(script, fallback = null) {
+    const raw = (script?.previousElementSibling?.matches?.(MATH) && script.previousElementSibling) ||
+      (script?.id && document.getElementById(script.id + "-Frame")) ||
+      (fallback?.id && document.getElementById(fallback.id)) ||
+      fallback;
+    return raw ? (mathAncestor(raw) || raw) : null;
+  }
+
+  function markupOf(node) {
+    try { return node?.innerHTML ?? ""; } catch { return ""; }
+  }
+
+  function frameworkReset(liveHTML, pristineHTML, lastAttempt, now) {
+    if (liveHTML !== pristineHTML) return "keep";
+    if (lastAttempt && now - lastAttempt < 400) return "give-up";
+    return "reapply";
+  }
+
+  function elementClipsOverflow(node, style, box) {
+    const x = /auto|scroll|hidden|clip/.test(style?.overflowX || "");
+    const y = /auto|scroll|hidden|clip/.test(style?.overflowY || "");
+    const propagated = box.root?.localName === "html" &&
+      box.rootStyle?.overflowX === "visible" && box.rootStyle?.overflowY === "visible" &&
+      box.rootStyle?.contain === "none" && box.bodyStyle?.contain === "none" && box.bodyStyle?.display !== "none";
+    const viewport = node === box.root || (node === box.body && propagated);
+    return { x: Boolean(x && !viewport), y: Boolean(y && !viewport) };
+  }
+
+  function holdEdited(node, source, pristine, engine, style) {
+    editHolds.get(node)?.disconnect();
+    const pristineHTML = markupOf(pristine);
+    const parent = node.parentNode;
+    const index = parent ? [...parent.childNodes].indexOf(node) : -1;
+    let current = node;
+    let lastAttempt = 0;
+    let stopped = false;
+    let observer = null;
+    const watch = target => observer?.observe(target, { childList: true, subtree: true, attributes: true, characterData: true });
+    const disconnect = () => {
+      if (stopped) return;
+      stopped = true;
+      observer?.disconnect();
+      editHolds.delete(current);
+      cancelFallbackRender(current);
+    };
+    const holder = { disconnect };
+    const follow = replacement => {
+      if (stopped) return;
+      if (replacement !== current) editHolds.get(replacement)?.disconnect();
+      editedSources.delete(current);
+      editedSources.set(replacement, source);
+      formulaMarkup.set(replacement, pristine);
+      const kept = pristineSources.get(current);
+      if (kept) pristineSources.set(replacement, kept);
+      const renderer = pageRenderers.get(current);
+      if (renderer) pageRenderers.set(replacement, renderer);
+      editHolds.delete(current);
+      current = replacement;
+      editHolds.set(current, holder);
+      watch(current);
+    };
+    observer = typeof MutationObserver === "function" ? new MutationObserver(() => {
+      if (stopped || editWriting) return;
+      if (!current.isConnected) {
+        const replacement = index >= 0 ? parent?.childNodes?.[index] : null;
+        if (!replacement?.matches?.(MATH) || markupOf(replacement) !== pristineHTML) {
+          disconnect();
+          return;
+        }
+        follow(replacement);
+      }
+      const decision = frameworkReset(markupOf(current), pristineHTML, lastAttempt, Date.now());
+      if (decision === "give-up") {
+        disconnect();
+        return;
+      }
+      if (decision !== "reapply") return;
+      lastAttempt = Date.now();
+      const target = current;
+      const backup = captureFormula(target);
+      editWriting++;
+      Promise.resolve().then(async () => {
+        try {
+          if (stopped) return;
+          const next = await renderEdited(target, source, engine, style, () => stopped);
+          if (!stopped && next && next !== target && next.matches?.(MATH)) follow(next);
+        } catch {
+          if (!stopped && target.isConnected) restoreFormula(target, backup);
+        } finally {
+          editWriting--;
+        }
+      });
+    }) : null;
+    if (!observer) return holder;
+    editHolds.set(node, holder);
+    if (parent) observer.observe(parent, { childList: true });
+    watch(node);
+    return holder;
   }
 
   function privateKatex(node) {
@@ -132,6 +504,7 @@
         for (const candidate of [value, value && ownValue(value, "current")]) {
           if (candidate && typeof ownValue(candidate, "renderToString") === "function" &&
               typeof ownValue(candidate, "render") === "function" && typeof ownValue(candidate, "version") === "string") {
+            wrapKatex(candidate);
             pageRenderers.set(node, candidate);
             return candidate;
           }
@@ -150,8 +523,6 @@
     "&para;": "¶", "&sect;": "§", "&euro;": "€", "&pound;": "£", "&yen;": "¥", "&cent;": "¢",
     "&frac12;": "½", "&frac14;": "¼", "&frac34;": "¾", "&sup2;": "²", "&sup3;": "³"
   };
-  let entityDocument;
-
   function decodeEntities(text) {
     if (!text.includes("&")) return text;
     return text.replace(/&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]+);/gi, entity => {
@@ -164,8 +535,7 @@
         if (code > 0 && code <= 0x10ffff) value = String.fromCodePoint(code);
       } else {
         try {
-          entityDocument ||= new DOMParser();
-          value = entityDocument.parseFromString(`<!doctype html><body>${entity}`, "text/html").body.textContent;
+          value = parseHtml(`<!doctype html><body>${entity}`).textContent;
         } catch {
           value = commonEntities[entity.toLowerCase()] ?? entity;
         }
@@ -236,6 +606,17 @@
     }).join("");
   }
 
+  const RE_FENCE = / {0,3}(`{3,}|~{3,})[^\n]*\n/y;
+  const RE_INDENT = /(?: {4,}|\t+)/y;
+  const RE_INDENT_CODE = /(?:(?: {4}|\t)[^\n]*(?:\n|$)|[ \t]*(?:\n|$))+/y;
+  const RE_QUOTE = /(?: {0,3}>[ \t]?)*/y;
+  const RE_LIST = / {0,3}(?:\d{1,9}[.)]|[-+*])[ \t]+(?:\[[ xX]\][ \t]+)?/y;
+  const RE_DEF = / {0,3}\[(?!\^)[^\]]+\]:[^\n]*(?:\n|$)/y;
+  const RE_TICKS = /`+/y;
+  const RE_COMMENT = /<!--[\s\S]*?-->/y;
+  const RE_AUTOLINK = /<([^<>\s]+@[^<>\s]+|(?:https?|ftp|mailto):[^<>\s]+)>/iy;
+  const RE_TAG = /<\/?[a-zA-Z][^>]*>/y;
+
   function markdownMath(text) {
     const formulas = [];
     let prose = "", i = 0, lastFormulaEnd = -1;
@@ -244,65 +625,61 @@
       while (index > 0 && text[--index] === "\\") slashes++;
       return slashes % 2 === 1;
     };
-    const literal = value => { prose += `\u0002${value}\u0002`; };
-    const links = value => {
-      // Do not parse formulas inside link destinations or HTML attributes.
-      let depth = 0;
-      for (let j = 0; j < value.length; j++) {
-        if (value[j] === "(") depth++;
-        else if (value[j] === ")" && --depth === 0) return value.slice(0, j + 1);
-      }
-      return value.slice(0, 1);
+    const matchAt = (re, pos) => {
+      re.lastIndex = pos;
+      return re.exec(text);
     };
+    const literal = value => { prose += `\u0002${value}\u0002`; };
     while (i < text.length) {
       const lineStart = i === 0 || text[i - 1] === "\n";
-      const fence = lineStart && text.slice(i).match(/^ {0,3}(`{3,}|~{3,})[^\n]*\n/);
+      const fence = lineStart && matchAt(RE_FENCE, i);
       if (fence) {
-        const end = new RegExp(`^ {0,3}${fence[1][0]}{${fence[1].length},}[ \\t]*\\r?$`, "m");
-        const rest = text.slice(i + fence[0].length), close = end.exec(rest);
-        literal(close ? rest.slice(0, close.index) : rest);
-        i = close ? i + fence[0].length + close.index + close[0].length : text.length;
+        const bodyStart = i + fence[0].length;
+        const end = new RegExp(`^ {0,3}${fence[1][0]}{${fence[1].length},}[ \\t]*\\r?$`, "gm");
+        end.lastIndex = bodyStart;
+        const close = end.exec(text);
+        literal(text.slice(bodyStart, close ? close.index : text.length));
+        i = close ? close.index + close[0].length : text.length;
         continue;
       }
       if (lineStart) {
-        const indent = text.slice(i).match(/^(?: {4,}|\t+)/);
+        const indent = matchAt(RE_INDENT, i);
         if (indent) {
           // A four-space indent inside a list is a nested list item, not an
           // indented code block. Strip the structural prefix and keep parsing.
-          const nested = text.slice(i + indent[0].length).match(/^(?:\d{1,9}[.)]|[-+*])[ \t]+(?:\[[ xX]\][ \t]+)?/);
+          const nested = matchAt(RE_LIST, i + indent[0].length);
           if (nested) { i += indent[0].length + nested[0].length; continue; }
           // Otherwise it is an indented code block. Keep the text for context
           // matching, but never expose "$...$" inside it as a formula.
-          const code = text.slice(i).match(/^(?:(?: {4}|\t)[^\n]*(?:\n|$)|[ \t]*(?:\n|$))+/)[0];
+          const code = matchAt(RE_INDENT_CODE, i)[0];
           literal(code);
           i += code.length;
           continue;
         }
-      }
-      if (lineStart) {
-        const quoted = text.slice(i).match(/^(?: {0,3}>[ \t]?)*/)[0].length;
-        const list = text.slice(i + quoted).match(/^ {0,3}(?:\d{1,9}[.)]|[-+*])[ \t]+(?:\[[ xX]\][ \t]+)?/);
+        const quoted = matchAt(RE_QUOTE, i)[0].length;
+        const list = matchAt(RE_LIST, i + quoted);
         if (list) { i += quoted + list[0].length; continue; }
-        const definition = text.slice(i).match(/^ {0,3}\[(?!\^)[^\]]+\]:[^\n]*(?:\n|$)/);
+        const definition = matchAt(RE_DEF, i);
         if (definition) { prose += definition[0]; i += definition[0].length; continue; }
       }
       if (text[i] === "`" && !escaped(i)) {
-        const ticks = text.slice(i).match(/^`+/)[0], end = text.indexOf(ticks, i + ticks.length);
+        const ticks = matchAt(RE_TICKS, i)[0], end = text.indexOf(ticks, i + ticks.length);
         if (end >= 0) { literal(text.slice(i + ticks.length, end)); i = end + ticks.length; continue; }
       }
       if (text[i] === "<") {
-        const rest = text.slice(i);
-        const comment = rest.match(/^<!--[\s\S]*?-->/);
+        const comment = matchAt(RE_COMMENT, i);
         if (comment) { i += comment[0].length; continue; }
-        const autolink = rest.match(/^<([^<>\s]+@[^<>\s]+|(?:https?|ftp|mailto):[^<>\s]+)>/i);
+        const autolink = matchAt(RE_AUTOLINK, i);
         if (autolink) { prose += autolink[0]; i += autolink[0].length; continue; }
-        const tag = rest.match(/^<\/?[a-zA-Z][^>]*>/);
+        const tag = matchAt(RE_TAG, i);
         if (tag) { prose += tag[0]; i += tag[0].length; continue; }
       }
       if (text[i] === "(" && text[i - 1] === "]") {
-        const destination = links(text.slice(i));
-        prose += destination;
-        i += destination.length;
+        // Do not parse formulas inside link destinations.
+        const end = matchingPair(text, i, "(", ")");
+        const next = end >= 0 ? end + 1 : i + 1;
+        prose += text.slice(i, next);
+        i = next;
         continue;
       }
       let open = null, close = null;
@@ -357,9 +734,13 @@
     const text = script.textContent;
     let cached = embeddedSources.get(script);
     if (!cached || cached.text !== text) {
-      const found = new Set();
-      try { collectMarkdown(JSON.parse(text), found); } catch { /* Not a JSON source document. */ }
-      cached = { text, values: [...found].map(markdownMath).filter(value => value.formulas.length) };
+      let values = [];
+      if (/\$|\\[([]|\\u00(?:24|5c)/i.test(text)) {
+        const found = new Set();
+        try { collectMarkdown(JSON.parse(text), found); } catch { /* Not a JSON source document. */ }
+        values = [...found].map(markdownMath).filter(value => value.formulas.length);
+      }
+      cached = { text, values };
       embeddedSources.set(script, cached);
     }
     return cached.values;
@@ -368,7 +749,7 @@
   function jsonScripts() {
     const scripts = [];
     let bytes = 0;
-    for (const script of document.querySelectorAll('script[type="application/json"],script[type="application/ld+json"]')) {
+    for (const script of document.querySelectorAll(JSON_SCRIPT)) {
       const length = script.textContent.length;
       bytes += length;
       if (length > 5000000 || bytes > 8000000) continue;
@@ -385,7 +766,6 @@
 
   let warmIdle = 0;
   let warmStarted = false;
-  const warmSeen = new WeakMap();
 
   function warmSources() {
     if (warmIdle) return;
@@ -394,9 +774,7 @@
     const run = () => {
       warmIdle = 0;
       for (const script of jsonScripts()) {
-        const length = script.textContent.length;
-        if (warmSeen.get(script) === length) continue;
-        warmSeen.set(script, length);
+        if (embeddedSources.get(script)?.text.length === script.textContent.length) continue;
         scriptMarkdown(script);
         return warmSources();
       }
@@ -406,30 +784,119 @@
       : setTimeout(run, 300);
   }
 
-  function hasInlineSource(node) {
-    const tex = node.getAttribute("data-latex") ?? node.getAttribute("data-tex");
-    if (typeof tex === "string" && tex.trim()) return true;
-    if (node.querySelector(TEX)?.textContent?.trim()) return true;
-    return node.matches(".MathJax_Display,.MathJax,.MathJax_SVG_Display,.MathJax_SVG");
+  function parseMediaWikiData(raw) {
+    if (!raw) return null;
+    try {
+      const mw = JSON.parse(raw);
+      if ((mw?.name !== "math" && mw?.name !== "chem") || typeof mw?.body?.extsrc !== "string") return null;
+      const tex = mw.body.extsrc.trim().replace(/^\{\\displaystyle\s+([\s\S]*)\}$/, "$1").trim();
+      if (!tex) return null;
+      const isChem = mw.name === "chem" || Object.prototype.hasOwnProperty.call(mw.attrs || {}, "chem");
+      return isChem && !/^\\ce\b/.test(tex) ? `\\ce{${tex}}` : tex;
+    } catch {
+      return null;
+    }
+  }
+
+  function mediaWikiSource(node, siblingScope = node.parentElement) {
+    const own = parseMediaWikiData(node.getAttribute("data-mw"));
+    if (own) return own;
+    const about = node.getAttribute("about");
+    if (about && siblingScope) {
+      for (const sibling of siblingScope.children || []) {
+        if (sibling === node || sibling.getAttribute?.("about") !== about) continue;
+        const shared = parseMediaWikiData(sibling.getAttribute("data-mw"));
+        if (shared) return shared;
+      }
+    }
+    if (!node.matches(".mwe-math-element")) return null;
+    const img = node.querySelector("img.mwe-math-fallback-image-inline,img.mwe-math-fallback-image-display,img[alt]");
+    const alt = img?.getAttribute("alt") ??
+      node.getAttribute("alttext") ??
+      node.querySelector("math[alttext]")?.getAttribute("alttext");
+    return alt?.trim() ? alt.trim().replace(/^\{\\displaystyle\s+([\s\S]*)\}$/, "$1").trim() : null;
+  }
+
+  function inlineSourceAttribute(node) {
+    const direct = node.getAttribute("data-latex") ??
+      node.getAttribute("data-tex") ??
+      node.getAttribute("data-math") ??
+      node.getAttribute("data-equation") ??
+      (node.matches(".math-inline,.math-block") ? node.getAttribute("math") : null);
+    if (direct?.trim()) return direct;
+    if (node.matches(".mwe-math-element") || node.localName === "math") {
+      const mw = mediaWikiSource(node);
+      if (mw) return mw;
+    }
+    return null;
+  }
+
+  function mathJax2Frame(node) {
+    return node.matches(".MathJax,.MathJax_SVG") ? node : node.querySelector(".MathJax,.MathJax_SVG");
+  }
+
+  function mathJax2Script(node) {
+    if (!node.matches(MJX2)) return null;
+    const frame = mathJax2Frame(node);
+    const byId = frame?.id && document.getElementById(frame.id.replace(/-Frame$/, ""));
+    const script = byId || node.nextElementSibling;
+    return script?.matches?.('script[type^="math/tex"]') ? script : null;
+  }
+
+  function directSource(node, items, needDisplay = true) {
+    const item = items?.get(node);
+    if (item?.tex?.trim()) return item;
+    let tex = inlineSourceAttribute(node);
+    if (!tex?.trim()) tex = node.querySelector(TEX)?.textContent ?? null;
+    let display = false;
+    if (!tex?.trim() && node.matches("mjx-container")) {
+      const prev = node.previousElementSibling;
+      const a11y = prev?.matches?.(".mwe-math-mathml-a11y") ? (prev.querySelector("math") || prev) : null;
+      if (a11y) {
+        tex = mediaWikiSource(a11y, node.parentElement) || a11y.querySelector(TEX)?.textContent || null;
+        if (tex?.trim() && needDisplay) display = isDisplay(node) || isDisplay(a11y);
+      }
+    }
+    // MathJax 2 retains the input in a script element beside its visual output.
+    if (!tex?.trim() && node.matches(MJX2)) {
+      try {
+        const jax = window.MathJax?.Hub?.getJaxFor(mathJax2Frame(node) || node);
+        if (jax?.inputJax === "TeX") {
+          tex = jax.originalText;
+          rememberMathJax2(jax, window.MathJax?.Hub);
+        }
+      } catch { /* Fall back to the original script below. */ }
+      if (!tex?.trim()) {
+        const script = mathJax2Script(node);
+        if (script?.textContent?.trim()) {
+          tex = script.textContent;
+          display = /mode\s*=\s*display/i.test(script.type);
+        }
+      }
+    }
+    return typeof tex === "string" && tex.trim() ? { tex, display: display || (needDisplay && isDisplay(node)) } : null;
+  }
+
+  function hasInlineSource(node, mjxItems = null) {
+    const items = mjxItems || (node.matches("mjx-container") ? mathJaxItems(node) : null);
+    return Boolean(directSource(node, items, false));
   }
 
   function needsPageSources() {
-    for (const node of document.querySelectorAll(MATH)) if (!hasInlineSource(node)) return true;
+    let mjxItems = null;
+    for (const node of document.querySelectorAll(MATH)) {
+      if (node.closest?.(SKIP) || mathAncestor(parentOf(node))) continue;
+      if (mjxItems === null && node.matches("mjx-container") && document.documentElement) {
+        mjxItems = mathJaxItems(document.documentElement);
+      }
+      if (!hasInlineSource(node, mjxItems)) return true;
+    }
     return false;
   }
 
   function watchSources() {
-    // Streaming pages rewrite their payload constantly. Rescanning on every
-    // change would cost more than the click it saves, so wait for a quiet DOM.
-    if (warmStarted || !document.querySelector('script[type="application/json"],script[type="application/ld+json"]')) return;
+    if (warmStarted || !document.querySelector(JSON_SCRIPT)) return;
     warmStarted = true;
-    if (typeof MutationObserver === "function") {
-      let settle = 0;
-      new MutationObserver(() => {
-        clearTimeout(settle);
-        settle = setTimeout(() => { settle = 0; warmSources(); }, 1500);
-      }).observe(document.documentElement, { childList: true, subtree: true });
-    }
     warmSources();
   }
 
@@ -448,8 +915,16 @@
         const vue = ownValue(parent, "__vueParentComponent");
         collectMarkdown(vue?.props, strings, 600);
         collectMarkdown(ownValue(parent, "__vue__")?.$props, strings, 600);
-        const propsKey = Object.keys(parent).find(key => key.startsWith("__reactProps$"));
-        if (propsKey) collectMarkdown(ownValue(parent, propsKey), strings, 600);
+        const ng = ownValue(parent, "__ngContext__");
+        if (Array.isArray(ng)) {
+          for (const item of ng.slice(0, 40)) {
+            if (item && typeof item === "object" && !(item instanceof Node)) collectMarkdown(item, strings, 200);
+          }
+        } else if (ng && typeof ng === "object") {
+          collectMarkdown(ng, strings, 400);
+        }
+        const rProps = reactProps(parent);
+        if (rProps) collectMarkdown(rProps, strings, 600);
         let fiber = reactFiber(parent);
         for (let i = 0; fiber && i < 4; i++, fiber = fiber.return) collectMarkdown(fiber.memoizedProps, strings, 600);
         values = [...strings].map(markdownMath).filter(value => value.formulas.length);
@@ -487,7 +962,7 @@
     function visit(node) {
       if (--budget < 0 || text.length > 100000) return;
       if (node.nodeType === Node.TEXT_NODE) { text += node.data; return; }
-      if (node.nodeType !== Node.ELEMENT_NODE || node.matches(`${SKIP},${EDITOR},button,.latex-copy-editor,.latex-copy-toast`) || node.hidden) return;
+      if (node.nodeType !== Node.ELEMENT_NODE || node.matches(IGNORE_UI) || node.hidden) return;
       if (node.getAttribute("aria-hidden") === "true" || !isRendered(node)) return;
       if (node.matches(MATH)) { text += "\u0001"; nodes.push(node); return; }
       if (node.localName === "svg") return;
@@ -504,13 +979,20 @@
   }
 
   function recoverSource(node, items) {
+    if (items.recovered?.has(node)) return items.recovered.get(node);
     // HTML-only renderers may keep the Markdown in component props or embedded
     // JSON. Match surrounding prose and every formula position, never a page-
     // wide formula index or a reconstruction from visual glyphs.
-    const direct = ownerSource(node);
-    if (direct) return { tex: direct, display: isDisplay(node) };
+    const display = isDisplay(node);
+    const renderer = privateKatex(node) || window.katex;
+    const owned = chooseOwnerSource(
+      ownerSources(node).map(tex => normalize({ tex, display })),
+      typeof renderer?.renderToString === "function"
+        ? source => sourceFitsNode(node, source.tex, source.display)
+        : null
+    );
+    if (owned) return owned;
     const candidates = sourceCandidates(node, items);
-    if (items.recovered.has(node)) return items.recovered.get(node);
     for (let root = parentOf(node), depth = 0; root && root !== document.body && depth < 6; root = parentOf(root), depth++) {
       let scope = items.scopes.get(root);
       if (!scope) { scope = sourceScope(root, node); items.scopes.set(root, scope); }
@@ -520,12 +1002,13 @@
       if (scope.key.replace(/\u0001/g, "").length < 6) continue;
       const index = scope.nodes.indexOf(node);
       if (index < 0) continue;
+      const firstMark = scope.key.indexOf("\u0001");
       const choices = new Map();
       for (const candidate of candidates) {
         if (candidate.key.length < scope.key.length) continue;
         let start = candidate.key.indexOf(scope.key), matches = 0;
         while (start >= 0 && matches++ < 20) {
-          const first = candidate.marks.indexOf(start + scope.key.indexOf("\u0001"));
+          const first = candidate.marks.indexOf(start + firstMark);
           const source = candidate.formulas[first + index];
           if (first >= 0 && source && candidate.marks[first + scope.nodes.length - 1] < start + scope.key.length) {
             choices.set(`${source.display}:${source.tex}`, source);
@@ -544,38 +1027,16 @@
   }
 
   function isDisplay(node) {
-    return node.matches(".katex-display,.MathJax_Display,.MathJax_SVG_Display") ||
-      !!node.closest(".katex-display,.MathJax_Display,.MathJax_SVG_Display") ||
+    return node.matches(".katex-display,.MathJax_Display,.MathJax_SVG_Display,.math-block,.mwe-math-mathml-display,.mwe-math-element-block") ||
+      !!node.closest(".katex-display,.MathJax_Display,.MathJax_SVG_Display,.math-block,.mwe-math-element-block") ||
+      !!node.querySelector(".mwe-math-mathml-display,.mwe-math-element-block,img.mwe-math-fallback-image-display") ||
       node.getAttribute("display") === "true" || node.getAttribute("display") === "block" ||
       node.getAttribute("data-display") === "true" || [...node.classList].some(name => /(?:^|-)math-display$/.test(name));
   }
 
   function formula(node, items) {
     if (!node.matches(MATH)) return null;
-    const edited = editedSources.get(node);
-    if (edited) return edited;
-    const item = items.get(node);
-    if (item) return item;
-    let tex = node.getAttribute("data-latex") ?? node.getAttribute("data-tex");
-    if (!tex?.trim()) tex = node.querySelector(TEX)?.textContent ?? null;
-    let display = isDisplay(node);
-
-    // MathJax 2 retains the input in a script element beside its visual output.
-    if (tex === null && node.matches(".MathJax_Display,.MathJax,.MathJax_SVG_Display,.MathJax_SVG")) {
-      const frame = node.matches(".MathJax,.MathJax_SVG") ? node : node.querySelector(".MathJax,.MathJax_SVG");
-      try {
-        const jax = window.MathJax?.Hub?.getJaxFor(frame || node);
-        if (jax?.inputJax === "TeX") tex = jax.originalText;
-      } catch { /* Fall back to the original script below. */ }
-      if (tex === null) {
-        const script = (frame?.id && document.getElementById(frame.id.replace(/-Frame$/, ""))) || node.nextElementSibling;
-        if (script?.matches('script[type^="math/tex"]')) {
-          tex = script.textContent;
-          display ||= /mode\s*=\s*display/i.test(script.type);
-        }
-      }
-    }
-    return typeof tex === "string" && tex.trim() ? { tex, display } : recoverSource(node, items);
+    return editedSources.get(node) || directSource(node, items) || recoverSource(node, items);
   }
 
   function normalize({ tex, display }) {
@@ -591,6 +1052,9 @@
       tex = tex.slice(1, -1);
       display = false;
     }
+    if (/^\{\\displaystyle\s+[\s\S]*\}$/.test(tex)) {
+      tex = tex.replace(/^\{\\displaystyle\s+([\s\S]*)\}$/, "$1").trim();
+    }
     return { tex, display };
   }
 
@@ -601,11 +1065,18 @@
     return { text: display ? `$$\n${tex}\n$$` : `$${tex}${comment ? "\n" : ""}$`, tex, display };
   }
 
+  function blockedTarget(node) {
+    for (let cur = element(node); cur; cur = parentOf(cur)) {
+      if (cur.isContentEditable || cur.matches?.(INTERACTIVE)) return true;
+    }
+    return false;
+  }
+
   function clickedFormula(event) {
     const target = element(event.composedPath()[0]);
-    if (target?.closest(`${EDITOR},button`) || target?.isContentEditable) return null;
+    if (!target || blockedTarget(target)) return null;
     const node = mathAncestor(target);
-    if (!node) return null;
+    if (!node || !hitVisualBox(node, event)) return null;
     const source = formula(node, mathJaxItems(node));
     // Clicking copies and edits the bare source; only selection copy adds the
     // Markdown delimiters.
@@ -645,27 +1116,91 @@
     }
   }
 
-  function shadowUI(host, css) {
+  const TOAST_CSS = `
+    :host{pointer-events:none!important}
+    span{display:inline-flex;align-items:center;white-space:nowrap;
+      font:500 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      letter-spacing:0.01em;padding:5px 9px;border-radius:5px;
+      color:#ffffff;background:#0f172ae6;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 4px 14px rgba(15,23,42,0.16);
+      animation:toast-pop .95s cubic-bezier(0.16,1,0.3,1) both}
+    :host([data-theme=dark]) span{
+      color:#fafafa;background:#27272ae6;
+      border-color:rgba(255,255,255,0.14);
+      box-shadow:0 4px 14px rgba(0,0,0,0.45)}
+    @keyframes toast-pop{
+      0%{opacity:0;transform:translateY(3px) scale(0.96)}
+      12%,70%{opacity:1;transform:translateY(0) scale(1)}
+      100%{opacity:0;transform:translateY(-3px) scale(0.98)}
+    }
+  `;
+  const sheets = Object.create(null);
+
+  function shadowUI(host, key, css) {
     const shadow = host.attachShadow({ mode: "open" });
-    const sheet = new CSSStyleSheet();
-    sheet.replaceSync(css);
-    shadow.adoptedStyleSheets = [sheet];
+    if (!sheets[key]) {
+      sheets[key] = new CSSStyleSheet();
+      sheets[key].replaceSync(css);
+    }
+    shadow.adoptedStyleSheets = [sheets[key]];
     return shadow;
   }
 
+  function colorLuminance(value) {
+    if (!value) return null;
+    const match = value.match(/^([a-z-]+)\(([^)]+)\)$/i);
+    if (!match) return null;
+    const fn = match[1].toLowerCase();
+    const [channels, alphaPart] = match[2].split("/");
+    const nums = channels.trim().split(/[\s,]+/).filter(Boolean);
+    let alpha = 1;
+    if (alphaPart !== undefined) {
+      const raw = alphaPart.trim();
+      alpha = raw.endsWith("%") ? parseFloat(raw) / 100 : parseFloat(raw);
+    } else if (fn === "rgba" || (fn === "rgb" && nums.length >= 4)) {
+      alpha = parseFloat(nums[3]);
+    }
+    if (!Number.isFinite(alpha) || alpha <= 0.15) return null;
+    const unit = (token, scale = 1) => {
+      if (token === "none") return 0;
+      const n = parseFloat(token);
+      return token?.endsWith("%") ? n / 100 : n / scale;
+    };
+    let l = NaN;
+    if (fn === "rgb" || fn === "rgba") {
+      if (nums.length >= 3) l = unit(nums[0], 255) * 0.2126 + unit(nums[1], 255) * 0.7152 + unit(nums[2], 255) * 0.0722;
+    } else if (fn === "oklch" || fn === "oklab") {
+      l = unit(nums[0], 1);
+    } else if (fn === "lch" || fn === "lab") {
+      l = unit(nums[0], 100);
+    } else if (fn === "color" && nums.length >= 4) {
+      l = unit(nums[1], 1) * 0.2126 + unit(nums[2], 1) * 0.7152 + unit(nums[3], 1) * 0.0722;
+    }
+    return Number.isFinite(l) ? l : null;
+  }
+
   function darkTheme(node) {
-    const rgb = getComputedStyle(node).color.match(/[\d.]+/g);
-    return rgb && (+rgb[0] * 0.2126 + +rgb[1] * 0.7152 + +rgb[2] * 0.0722) > 160;
+    for (let cur = element(node); cur; cur = parentOf(cur)) {
+      const l = colorLuminance(getComputedStyle(cur).backgroundColor);
+      if (l !== null) return l < 0.5;
+    }
+    const style = getComputedStyle(element(node) || document.documentElement);
+    if (style.colorScheme === "dark") return true;
+    const fg = colorLuminance(style.color);
+    return fg !== null && fg > 160 / 255;
   }
 
   function rendererFor(node) {
-    if (node.matches(".katex,.katex-display") || node.querySelector(".katex") || node.dataset.latexCopyEngine === "katex") return "katex";
+    if (node.matches(KATEX) || node.querySelector(".katex")) return "katex";
     const mjx = node.matches("mjx-container") ? node : node.querySelector("mjx-container");
-    if (mjx || node.matches(".MathJax,.MathJax_Display,.MathJax_SVG,.MathJax_SVG_Display") || node.dataset.latexCopyEngine?.startsWith("mathjax")) {
-      const format = mjx?.getAttribute("jax") || window.MathJax?.startup?.output?.name || node.dataset.latexCopyEngine;
+    const mjx2 = node.matches(MJX2) || node.querySelector(MJX2);
+    if (mjx || mjx2) {
+      const format = mjx?.getAttribute("jax") || window.MathJax?.startup?.output?.name;
       return /chtml/i.test(format || "") ? "mathjax-chtml" : "mathjax-svg";
     }
     if (node.matches(SVG_MATH)) return "svg";
+    if (node.localName === "math" || (node.matches(".mwe-math-element") && node.querySelector("math"))) return "mathml";
     if (window.katex?.render) return "katex";
     if (window.MathJax?.tex2chtmlPromise) return "mathjax-chtml";
     if (window.MathJax?.tex2svgPromise) return "mathjax-svg";
@@ -673,7 +1208,7 @@
   }
 
   function formulaStyle(node) {
-    const root = node.matches(".katex,.katex-display") ? node : node.querySelector(".katex-display,.katex") || node;
+    const root = node.matches(KATEX) ? node : node.querySelector(KATEX) || node;
     const visual = root.matches(".katex") ? root : root.querySelector(".katex") || root.querySelector("mjx-container,.MathJax,.MathJax_SVG") || root;
     const parent = node.parentElement || node.getRootNode().host || node;
     const size = parseFloat(getComputedStyle(visual).fontSize);
@@ -686,8 +1221,63 @@
       output: visual.querySelector(".katex-mathml") ? "htmlAndMathml" : "html",
       aliases: ["base", "strut", "sizing"].filter(name => namespaced && !visual.querySelector(`.${name}`)),
       fleqn: root.classList.contains("fleqn"), leqno: root.classList.contains("leqno"),
-      classes: [...root.classList].filter(name => !/^(katex(?:-display)?|fleqn|leqno|latex-copy-.*|mathjax_ignore|tex2jax_ignore)$/.test(name))
+      classes: [...root.classList].filter(name => !/^(katex(?:-display)?|fleqn|leqno|texpeel-.*|mathjax_ignore|tex2jax_ignore)$/.test(name))
     };
+  }
+
+  function unionRects(nodes) {
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    for (const el of nodes) {
+      const r = el?.getBoundingClientRect?.();
+      if (!r || (r.width <= 0 && r.height <= 0)) continue;
+      left = Math.min(left, r.left);
+      top = Math.min(top, r.top);
+      right = Math.max(right, r.right);
+      bottom = Math.max(bottom, r.bottom);
+    }
+    if (!Number.isFinite(left)) return null;
+    return { left, top, right, bottom, width: right - left, height: bottom - top };
+  }
+
+  function visualRect(node) {
+    if (!node?.getBoundingClientRect) return { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 };
+    const katexHtml = node.querySelector?.(".katex-html");
+    if (katexHtml) {
+      const direct = [...(katexHtml.children || [])].filter(c => c.classList?.contains("base") || c.classList?.contains("katex-base"));
+      const box = unionRects(direct.length ? direct : (katexHtml.querySelectorAll?.(".base,.katex-base") || []));
+      if (box) return box;
+    }
+    const mjx = node.matches?.("mjx-container") ? node : node.querySelector?.("mjx-container");
+    if (mjx) {
+      const inner = [...(mjx.children || [])].find(c => c.localName === "svg" || c.localName === "mjx-math") || mjx.querySelector?.("svg,mjx-math");
+      const box = inner && unionRects([inner]);
+      if (box) return box;
+    }
+    if (node.matches?.(MJX2)) {
+      const inner = node.querySelector?.("svg,.math,nobr");
+      const box = inner && unionRects([inner]);
+      if (box) return box;
+    }
+    const math = node.localName === "math" ? node : node.querySelector?.("math");
+    if (math) {
+      const container = [...(math.children || [])].find(c => c.localName === "semantics") || math;
+      const parts = [...(container.children || [])].filter(c => c.localName !== "annotation" && c.localName !== "annotation-xml");
+      const box = unionRects(parts);
+      if (box) return box;
+    }
+    return node.getBoundingClientRect();
+  }
+
+  function hitVisualBox(node, event) {
+    const x = event?.clientX, y = event?.clientY;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return true;
+    const ar = node.getBoundingClientRect?.();
+    const vr = visualRect(node);
+    if (!ar || !vr || vr.width <= 0 || vr.height <= 0) return true;
+    if (ar.width - vr.width <= 12) return true;
+    if (x < ar.left || x > ar.right || y < ar.top || y > ar.bottom) return true;
+    const padX = 8, padY = 6;
+    return x >= vr.left - padX && x <= vr.right + padX && y >= vr.top - padY && y <= vr.bottom + padY;
   }
 
   function feedback(node, text) {
@@ -695,29 +1285,14 @@
     toast?.remove();
     const host = document.createElement("span");
     toast = host;
-    host.className = "latex-copy-toast";
+    host.className = "texpeel-toast";
     host.setAttribute("role", "status");
     host.setAttribute("aria-live", "polite");
-    const rect = node.getBoundingClientRect();
+    host.setAttribute("data-theme", darkTheme(node) ? "dark" : "light");
+    const rect = visualRect(node);
     host.style.left = `${Math.max(42, Math.min(innerWidth - 42, rect.left + rect.width / 2))}px`;
     host.style.top = `${Math.max(32, rect.top - 7)}px`;
-    const dark = darkTheme(node);
-    const shadow = shadowUI(host, `
-      :host{pointer-events:none!important}
-      span{display:inline-flex;align-items:center;white-space:nowrap;
-        font:500 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-        letter-spacing:0.01em;padding:5px 9px;border-radius:5px;
-        color:${dark ? "#fafafa" : "#ffffff"};
-        background:${dark ? "#27272ae6" : "#0f172ae6"};
-        border:1px solid ${dark ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.08)"};
-        box-shadow:${dark ? "0 4px 14px rgba(0,0,0,0.45)" : "0 4px 14px rgba(15,23,42,0.16)"};
-        animation:toast-pop .95s cubic-bezier(0.16,1,0.3,1) both}
-      @keyframes toast-pop{
-        0%{opacity:0;transform:translateY(3px) scale(0.96)}
-        12%,70%{opacity:1;transform:translateY(0) scale(1)}
-        100%{opacity:0;transform:translateY(-3px) scale(0.98)}
-      }
-    `);
+    const shadow = shadowUI(host, "toast", TOAST_CSS);
     const label = document.createElement("span");
     label.textContent = text;
     shadow.append(label);
@@ -725,69 +1300,186 @@
     setTimeout(() => { host.remove(); if (toast === host) toast = null; }, 950);
   }
 
+  function computeHoverClips(node) {
+    const out = [];
+    if (!node || typeof getComputedStyle !== "function" || !document.documentElement) return out;
+    try {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const bodyStyle = document.body && getComputedStyle(document.body);
+      for (let cur = parentOf(node); cur; cur = parentOf(cur)) {
+        const style = getComputedStyle(cur);
+        const clip = elementClipsOverflow(cur, style, {
+          root: document.documentElement, body: document.body, rootStyle, bodyStyle
+        });
+        if (clip.x || clip.y) out.push({ node: cur, x: clip.x, y: clip.y });
+      }
+    } catch { /* Ignore incomplete DOM nodes in tests. */ }
+    return out;
+  }
+
+  function placeHover() {
+    if (!hovered || !hovered.isConnected || openEditors.has(hovered) || !document.documentElement) {
+      hoverBox?.remove();
+      hoverBox = null;
+      return;
+    }
+    const r = visualRect(hovered);
+    const vw = document.documentElement.clientWidth || innerWidth;
+    const vh = document.documentElement.clientHeight || innerHeight;
+    if (!r || r.width <= 0 || r.height <= 0) {
+      hoverBox?.remove();
+      hoverBox = null;
+      return;
+    }
+    let left = Math.max(0, r.left - 3);
+    let top = Math.max(0, r.top - 2);
+    let right = Math.min(vw, r.right + 3);
+    let bottom = Math.min(vh, r.bottom + 2);
+    for (const clip of hoverClips) {
+      const box = clip.node.getBoundingClientRect?.();
+      if (!box) continue;
+      if (clip.x) { left = Math.max(left, box.left); right = Math.min(right, box.right); }
+      if (clip.y) { top = Math.max(top, box.top); bottom = Math.min(bottom, box.bottom); }
+    }
+    if (right <= left || bottom <= top) {
+      hoverBox?.remove();
+      hoverBox = null;
+      return;
+    }
+    if (!hoverBox || !hoverBox.isConnected) {
+      hoverBox = document.createElement("span");
+      hoverBox.className = "texpeel-highlight mathjax_ignore tex2jax_ignore";
+      hoverBox.setAttribute("aria-hidden", "true");
+      document.documentElement.append(hoverBox);
+    }
+    hoverBox.dataset.theme = darkTheme(hovered) ? "dark" : "light";
+    hoverBox.style.left = `${left.toFixed(1)}px`;
+    hoverBox.style.top = `${top.toFixed(1)}px`;
+    hoverBox.style.width = `${(right - left).toFixed(1)}px`;
+    hoverBox.style.height = `${(bottom - top).toFixed(1)}px`;
+  }
+
+  function scheduleHover() {
+    if (!hovered || hoverRaf) return;
+    hoverRaf = requestAnimationFrame(() => {
+      hoverRaf = 0;
+      placeHover();
+    });
+  }
+
   function setHover(node) {
     if (node === hovered) return;
-    hovered?.classList.remove("latex-copy-hover");
+    hovered?.classList.remove("texpeel-hover");
     hovered = node;
-    hovered?.classList.add("latex-copy-hover");
+    hovered?.classList.add("texpeel-hover");
+    hoverClips = hovered ? computeHoverClips(hovered) : [];
+    placeHover();
   }
 
   window.addEventListener("pointerover", event => {
     if (event.pointerType === "touch") return;
     const target = element(event.composedPath()[0]);
     const node = mathAncestor(target);
-    if (node === hovered) return;
-    // Hover must stay cheap. Resolving a Markdown source can scan the page's
-    // JSON and component tree, so only do it on click/contextmenu — but start
-    // that scan in the background once a formula without a source is hovered.
     if (node && !hasInlineSource(node)) watchSources();
-    setHover(node && !target?.isContentEditable && !target?.closest(EDITOR) && !target?.closest("button") ? node : null);
+    const next = node && !blockedTarget(target) && hitVisualBox(node, event) ? node : null;
+    if (next !== hovered) setHover(next);
   }, true);
   window.addEventListener("pointerout", event => {
+    if (event.pointerType === "touch") return;
     if (hovered && mathAncestor(event.relatedTarget) !== hovered) setHover(null);
   }, true);
+  window.addEventListener("scroll", scheduleHover, { capture: true, passive: true });
+  window.addEventListener("resize", scheduleHover, { passive: true });
+  window.addEventListener("blur", () => setHover(null));
+  document.addEventListener("pointerleave", () => setHover(null));
 
+  function clearFallbackData(target) {
+    if (!target?.dataset) return;
+    for (const key of ["Request", "Display", "Fleqn", "Leqno", "Output", "Macros", "Status", "Error", "Tex"]) {
+      delete target.dataset[`texpeel${key}`];
+    }
+  }
+
+  function cancelFallbackRender(node) {
+    const scratch = pendingScratch.get(node);
+    if (scratch) {
+      pendingScratch.delete(node);
+      clearFallbackData(scratch);
+      scratch.dispatchEvent?.(new Event("texpeel-rendered"));
+      scratch.remove?.();
+    }
+    for (const target of [node, node?.querySelector?.(KATEX)]) {
+      if (target?.dataset?.texpeelRequest !== undefined) {
+        clearFallbackData(target);
+        target.dispatchEvent?.(new Event("texpeel-rendered"));
+      }
+    }
+  }
+
+  function readFallbackMacros(target) {
+    if (!target.dataset.texpeelMacros) return null;
+    try {
+      const parsed = JSON.parse(target.dataset.texpeelMacros);
+      if (!parsed || typeof parsed !== "object") return null;
+      const clean = Object.create(null);
+      let count = 0;
+      for (const [key, value] of Object.entries(parsed)) {
+        if (key.startsWith("\\") && key.length <= 64 && typeof value === "string" && value.length <= 2000) {
+          clean[key] = value;
+          if (++count >= 200) break;
+        }
+      }
+      return count ? clean : null;
+    } catch {
+      return null;
+    }
+  }
+
+  // The browser extension renders through a separate content script. This page
+  // already loads KaTeX, so the same dataset contract is applied in place.
   function fallbackRender(target) {
     return new Promise((resolve, reject) => {
-      const tex = target.dataset.latexCopyTex;
-      const displayMode = target.dataset.latexCopyDisplay === "true";
-      const fleqn = target.dataset.latexCopyFleqn === "true";
-      const leqno = target.dataset.latexCopyLeqno === "true";
-      const output = target.dataset.latexCopyOutput === "html" ? "html" : "htmlAndMathml";
-
-      delete target.dataset.latexCopyRequest;
-      delete target.dataset.latexCopyDisplay;
-      delete target.dataset.latexCopyFleqn;
-      delete target.dataset.latexCopyLeqno;
-      delete target.dataset.latexCopyOutput;
-      delete target.dataset.latexCopyStatus;
-      delete target.dataset.latexCopyError;
-      delete target.dataset.latexCopyTex;
-
-      const katexObj = window.katex || self.katex;
-      if (typeof katexObj?.render === "function") {
-        try {
-          katexObj.render(tex, target, {
-            displayMode,
-            output,
-            throwOnError: true,
-            trust: false,
-            fleqn,
-            leqno
-          });
-          resolve();
-        } catch (e) {
-          reject(e);
+      const request = String(++requestId);
+      target.dataset.texpeelRequest = request;
+      const finish = error => {
+        if (target.dataset.texpeelRequest !== request) {
+          reject(new Error("Rendering was cancelled."));
+          return;
         }
-      } else {
-        reject(new Error("KaTeX 渲染引擎未就绪。"));
+        clearFallbackData(target);
+        if (error) reject(error);
+        else resolve();
+      };
+      try {
+        if (!target.isConnected) {
+          finish(new Error("Rendering was cancelled."));
+          return;
+        }
+        const katex = window.katex || self.katex;
+        if (typeof katex?.render !== "function") {
+          finish(new Error("KaTeX is not ready on this page."));
+          return;
+        }
+        const output = target.dataset.texpeelOutput;
+        const macros = readFallbackMacros(target);
+        katex.render(target.dataset.texpeelTex, target, {
+          displayMode: target.dataset.texpeelDisplay === "true",
+          output: output === "html" || output === "mathml" ? output : "htmlAndMathml",
+          throwOnError: true, strict: "ignore", trust: false,
+          fleqn: target.dataset.texpeelFleqn === "true",
+          leqno: target.dataset.texpeelLeqno === "true",
+          ...(macros ? { macros } : {})
+        });
+        finish(null);
+      } catch (cause) {
+        finish(cause instanceof Error ? cause : new Error(cause?.message || "Could not render this formula."));
       }
     });
   }
 
   function finishKatex(target, style) {
     const root = target.firstElementChild;
-    if (!root?.matches(".katex,.katex-display")) throw new Error("网页的 KaTeX 接口没有返回可用的公式。");
+    if (!root?.matches(KATEX)) throw new Error("The page's KaTeX API did not return a usable formula.");
     target.classList.add(...root.classList, ...style.classes);
     for (const attr of root.attributes) {
       if (attr.name !== "class" && attr.name !== "style" && !target.hasAttribute(attr.name)) target.setAttribute(attr.name, attr.value);
@@ -799,78 +1491,146 @@
     }
     // Keep the page's original KaTeX structure and a single display margin.
     target.style.fontSize = target.matches(".katex") ? style.visualSize : style.fontSize;
-    if (target.matches(".katex-display")) target.querySelector(".katex").style.fontSize = style.mathSize;
+    if (target.matches(".katex-display")) {
+      const inner = target.querySelector(".katex");
+      if (inner) inner.style.fontSize = style.mathSize;
+    }
   }
 
-  async function renderEdited(target, source, engine, style) {
-    if (engine === "katex") {
-      const renderer = pageRenderers.get(target) || window.katex;
-      if (renderer?.render) {
-        await renderer.render(source.tex, target, {
-          displayMode: source.display, output: style.output, throwOnError: true, trust: false,
-          fleqn: style.fleqn, leqno: style.leqno
-        });
-      } else {
-        // The page may keep its KaTeX API private. Use the same HTML format and
-        // the page's existing KaTeX CSS/font faces, never native MathML layout.
-        target.dataset.latexCopyTex = source.tex;
-        target.dataset.latexCopyDisplay = String(source.display);
-        target.dataset.latexCopyFleqn = String(style.fleqn);
-        target.dataset.latexCopyLeqno = String(style.leqno);
-        target.dataset.latexCopyOutput = style.output;
-        await fallbackRender(target);
+  async function renderKatexMathML(owner, tex, display, isStale = () => false) {
+    const macros = macrosFor(owner);
+    const katex = katexApi(window.katex);
+    if (katex) {
+      const html = katex.renderToString(tex, {
+        displayMode: display, output: "mathml", throwOnError: true, strict: "ignore", trust: false,
+        ...(macros ? { macros } : {})
+      });
+      if (isStale()) return null;
+      const body = parseHtml(`<body>${html}`);
+      const math = body.querySelector?.("math") || null;
+      const markup = typeof math?.outerHTML === "string" ? math.outerHTML : "";
+      if (!math || /<\s*script\b|javascript:|\bon[a-z]+\s*=/i.test(markup)) {
+        throw new Error("KaTeX did not return usable MathML.");
       }
-      finishKatex(target, style);
-    } else if (engine.startsWith("mathjax-")) {
-      const method = engine === "mathjax-chtml" ? "tex2chtmlPromise" : "tex2svgPromise";
-      const fn = window.MathJax?.[method] || window.MathJax?.tex2chtmlPromise || window.MathJax?.tex2svgPromise;
-      if (fn) {
-        const result = await fn.call(window.MathJax, source.tex, { display: source.display });
-        const error = result.querySelector('[data-mml-node="merror"],merror');
-        if (error) throw new Error(error.getAttribute("data-mjx-error") || error.textContent || "公式语法有误。");
-        result.style.fontSize = "inherit";
-        target.style.fontSize = style.visualSize;
-        if (target.matches("mjx-container")) {
-          for (const attr of result.attributes) {
-            if (attr.name !== "style" && target.getAttribute(attr.name) !== attr.value) target.setAttribute(attr.name, attr.value);
-          }
-          target.replaceChildren(...result.childNodes);
+      return math;
+    }
+    const scratch = document.createElement("span");
+    scratch.className = "texpeel-highlight mathjax_ignore tex2jax_ignore";
+    scratch.style.cssText = "display:none!important";
+    scratch.dataset.texpeelTex = tex;
+    scratch.dataset.texpeelDisplay = String(display);
+    scratch.dataset.texpeelOutput = "mathml";
+    if (macros) scratch.dataset.texpeelMacros = JSON.stringify(macros);
+    document.documentElement.append(scratch);
+    pendingScratch.set(owner, scratch);
+    try {
+      await fallbackRender(scratch);
+      if (isStale()) return null;
+      return scratch.querySelector("math") || null;
+    } finally {
+      if (pendingScratch.get(owner) === scratch) pendingScratch.delete(owner);
+      scratch.remove();
+    }
+  }
+
+  async function renderEdited(target, source, engine, style, isStale = () => false) {
+    if (engine === "katex") {
+      const katexTarget = (!target.matches(KATEX) && target.querySelector(KATEX)) || target;
+      if (source.display) katexTarget.classList.remove("katex");
+      else katexTarget.classList.remove("katex-display");
+      const renderer = katexApi(pageRenderers.get(target) || pageRenderers.get(katexTarget) || window.katex);
+      const macros = macrosFor(target) || macrosFor(katexTarget);
+      editWriting++;
+      try {
+        if (renderer) {
+          await renderer.render(source.tex, katexTarget, {
+            displayMode: source.display, output: style.output, throwOnError: true, strict: "ignore", trust: false,
+            fleqn: style.fleqn, leqno: style.leqno,
+            ...(macros ? { macros } : {})
+          });
         } else {
-          target.append(result);
+          katexTarget.dataset.texpeelTex = source.tex;
+          katexTarget.dataset.texpeelDisplay = String(source.display);
+          katexTarget.dataset.texpeelFleqn = String(style.fleqn);
+          katexTarget.dataset.texpeelLeqno = String(style.leqno);
+          katexTarget.dataset.texpeelOutput = style.output;
+          if (macros) katexTarget.dataset.texpeelMacros = JSON.stringify(macros);
+          await fallbackRender(katexTarget);
         }
-        if (engine === "mathjax-chtml" && window.MathJax.chtmlStylesheet) {
-          const sheet = window.MathJax.chtmlStylesheet();
-          const previous = document.getElementById(sheet.id || "MJX-CHTML-styles");
-          if (previous) previous.replaceWith(sheet);
-          else document.head.append(sheet);
+        if (isStale()) return;
+        finishKatex(katexTarget, style);
+      } finally {
+        editWriting--;
+      }
+    } else if (engine.startsWith("mathjax-")) {
+      const preferredTex = engine === "mathjax-chtml" ? "tex2chtmlPromise" : "tex2svgPromise";
+      const altTex = preferredTex === "tex2chtmlPromise" ? "tex2svgPromise" : "tex2chtmlPromise";
+      let fn = await mathJaxApi(preferredTex) || await mathJaxApi(altTex);
+      let inputMode = "tex";
+      if (!fn) {
+        const preferredMml = engine === "mathjax-chtml" ? "mathml2chtmlPromise" : "mathml2svgPromise";
+        const altMml = preferredMml === "mathml2chtmlPromise" ? "mathml2svgPromise" : "mathml2chtmlPromise";
+        fn = await mathJaxApi(preferredMml) || await mathJaxApi(altMml);
+        if (fn) inputMode = "mathml";
+      }
+      if (fn) {
+        if (isStale()) return;
+        const input = inputMode === "mathml"
+          ? (await renderKatexMathML(target, source.tex, source.display, isStale))?.outerHTML
+          : source.tex;
+        if (!input || isStale()) return;
+        editWriting++;
+        try {
+          const result = await fn(input, { display: source.display });
+          if (isStale()) return;
+          const error = result.querySelector('[data-mml-node="merror"],merror');
+          if (error) throw new Error(error.getAttribute("data-mjx-error") || error.textContent || "Invalid formula syntax.");
+          result.style.fontSize = "inherit";
+          target.style.fontSize = style.visualSize;
+          if (target.matches("mjx-container")) {
+            for (const attr of result.attributes) {
+              if (attr.name === "style") continue;
+              let value = attr.value;
+              if (attr.name === "class") {
+                const kept = [...target.classList].filter(name => name.startsWith("texpeel-"));
+                if (kept.length) value = `${value ? `${value} ` : ""}${kept.join(" ")}`;
+              }
+              if (target.getAttribute(attr.name) !== value) target.setAttribute(attr.name, value);
+            }
+            target.replaceChildren(...result.childNodes);
+          } else {
+            target.append(result);
+          }
+          if (engine === "mathjax-chtml" && pinnedMathJax.chtmlStylesheet) {
+            const sheet = pinnedMathJax.chtmlStylesheet();
+            const previous = document.getElementById(sheet.id || "MJX-CHTML-styles");
+            if (previous) previous.replaceWith(sheet);
+            else document.head.append(sheet);
+          }
+        } finally {
+          editWriting--;
         }
         return;
       }
       const hub = window.MathJax?.Hub;
       if (hub?.Queue) {
-        const frame = target.matches(".MathJax,.MathJax_SVG") ? target : target.querySelector(".MathJax,.MathJax_SVG") || target;
-        let jax = hub.getJaxFor?.(frame);
-        if (!jax && frame.id) {
-          const script = document.getElementById(frame.id.replace(/-Frame$/, "")) || target.nextElementSibling;
-          if (script?.matches?.('script[type^="math/tex"]')) jax = hub.getJaxFor?.(script);
-        }
+        const { jax, script } = mathJax2Entry(target, hub);
         if (jax?.Text) {
-          const script = jax.SourceElement?.() ||
-            (frame.id && document.getElementById(frame.id.replace(/-Frame$/, ""))) ||
-            target.nextElementSibling;
           let errText = "";
-          await new Promise(resolve => {
-            hub.Queue(["Text", jax, source.tex], () => {
-              const prev = script?.previousElementSibling;
-              const err = (prev || target).querySelector?.(".MathJax_Error");
-              if (err) errText = err.textContent || "公式语法有误。";
-              resolve();
+          editWriting++;
+          try {
+            await new Promise(resolve => {
+              queueMathJax2Text(jax, hub, source.tex, () => {
+                const prev = script?.previousElementSibling;
+                const err = (prev || target).querySelector?.(".MathJax_Error");
+                if (err) errText = err.textContent || "Invalid formula syntax.";
+                resolve();
+              });
             });
-          });
-          const newTarget = (script?.previousElementSibling?.matches?.(MATH) && script.previousElementSibling) ||
-            (script?.id && document.getElementById(script.id + "-Frame")) ||
-            (target.id && document.getElementById(target.id)) ||
-            target;
+          } finally {
+            editWriting--;
+          }
+          const newTarget = mathJax2ResultNode(script, target);
           if (errText) {
             const err = new Error(errText);
             err.nextTarget = newTarget;
@@ -879,23 +1639,37 @@
           return newTarget;
         }
       }
-      throw new Error("当前网页未提供对应的 MathJax 渲染接口，已保留源码。");
+      throw new Error("This page does not expose the matching MathJax rendering API, so this formula cannot be re-rendered in place.");
+    } else if (engine === "mathml") {
+      const math = await renderKatexMathML(target, source.tex, source.display, isStale);
+      if (!math || isStale()) return;
+      const mathTarget = target.localName === "math" ? target : target.querySelector("math") || target;
+      editWriting++;
+      try {
+        mathTarget.replaceChildren(...math.childNodes);
+      } finally {
+        editWriting--;
+      }
     } else {
-      throw new Error(engine === "svg" ? "网页未开放 SVG 渲染接口，源码与原公式已保留。" : "无法识别当前公式的渲染引擎，已保留源码。");
+      throw new Error(engine === "svg" ? "The page does not expose an SVG rendering API, so this formula cannot be re-rendered in place." : "Could not identify the rendering engine for this formula, so it cannot be re-rendered in place.");
     }
   }
 
   function tetherEditor(host, anchor, lost, measure) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.classList.add("latex-copy-connector");
+    svg.classList.add("texpeel-connector");
     svg.setAttribute("aria-hidden", "true");
+    const boxFrame = document.createElementNS(svg.namespaceURI, "rect");
+    boxFrame.setAttribute("rx", "4");
+    boxFrame.setAttribute("ry", "4");
     const line = document.createElementNS(svg.namespaceURI, "line");
     const dot = document.createElementNS(svg.namespaceURI, "circle");
     dot.setAttribute("r", "2");
-    svg.append(line, dot);
+    svg.append(boxFrame, line, dot);
     svg.dataset.theme = darkTheme(anchor) ? "dark" : "light";
     document.documentElement.append(svg);
     let stopped = false;
+    let frozen = false;
     let offset = null;
     let drag = null;
     let manual = false;
@@ -907,34 +1681,50 @@
     const scrollRoots = new Set([window]);
     const rootStyle = getComputedStyle(document.documentElement);
     const bodyStyle = document.body && getComputedStyle(document.body);
-    const bodyOverflowIsViewport = document.documentElement.localName === "html" &&
-      rootStyle.overflowX === "visible" && rootStyle.overflowY === "visible" &&
-      rootStyle.contain === "none" && bodyStyle?.contain === "none" && bodyStyle.display !== "none";
-    let native = !anchor.matches(".MathJax,.MathJax_Display,.MathJax_SVG,.MathJax_SVG_Display") &&
-      anchor.getRootNode() === document && CSS.supports("anchor-name", "--latex-copy") && CSS.supports("top", "anchor(top)");
+    let native = !anchor.matches(MJX2) &&
+      anchor.getRootNode() === document && CSS.supports("anchor-name", "--texpeel") && CSS.supports("top", "anchor(top)");
     for (let node = anchor.parentElement || anchor.getRootNode().host; node; node = node.parentElement || node.getRootNode().host) {
       const style = getComputedStyle(node);
-      const x = /auto|scroll|hidden|clip/.test(style.overflowX);
-      const y = /auto|scroll|hidden|clip/.test(style.overflowY);
       // Root overflow, and body overflow propagated to the viewport, do not
       // clip to those elements' own boxes. A fixed app can leave body at 0px.
       // https://www.w3.org/TR/css-overflow-3/#overflow-propagation
-      const viewport = node === document.documentElement || (node === document.body && bodyOverflowIsViewport);
-      if ((x || y) && !viewport) clips.push({ node, x, y });
+      const clip = elementClipsOverflow(node, style, {
+        root: document.documentElement, body: document.body, rootStyle, bodyStyle
+      });
+      if (clip.x || clip.y) clips.push({ node, x: clip.x, y: clip.y });
       if (style.getPropertyValue("anchor-scope").trim() === "all") native = false;
       const root = node.getRootNode();
       if (root !== document) scrollRoots.add(root);
     }
-    const previousName = anchor.style.getPropertyValue("anchor-name");
-    const previousPriority = anchor.style.getPropertyPriority("anchor-name");
-    const name = `--latex-copy-${++requestId}`;
+    const viewport = () => {
+      const vv = window.visualViewport;
+      return {
+        vw: vv ? vv.width : (document.documentElement.clientWidth || innerWidth),
+        vh: vv ? vv.height : (document.documentElement.clientHeight || innerHeight),
+        vx: vv ? vv.offsetLeft : 0,
+        vy: vv ? vv.offsetTop : 0
+      };
+    };
+    const hideConnector = () => {
+      line.setAttribute("x1", "0");
+      line.setAttribute("y1", "0");
+      line.setAttribute("x2", "0");
+      line.setAttribute("y2", "0");
+      dot.setAttribute("visibility", "hidden");
+    };
+    let previousName = anchor.style.getPropertyValue("anchor-name");
+    let previousPriority = anchor.style.getPropertyPriority("anchor-name");
+    const name = `--texpeel-${++requestId}`;
+    const restoreAnchorStyle = target => {
+      if (native && target.style.getPropertyValue("anchor-name").includes(name)) {
+        if (previousName) target.style.setProperty("anchor-name", previousName, previousPriority);
+        else target.style.removeProperty("anchor-name");
+      }
+    };
     if (native) {
       const names = getComputedStyle(anchor).getPropertyValue("anchor-name").trim();
       anchor.style.setProperty("anchor-name", names && names !== "none" ? `${names}, ${name}` : name, "important");
-      for (const node of [host, svg]) {
-        node.dataset.nativeAnchor = "";
-        node.style.setProperty("position-anchor", name);
-      }
+      for (const node of [host, svg]) node.style.setProperty("position-anchor", name);
       svg.style.setProperty("left", "anchor(left)", "important");
       svg.style.setProperty("top", "anchor(top)", "important");
     } else {
@@ -943,7 +1733,6 @@
       host.style.setProperty("position", "absolute", "important");
       svg.style.setProperty("position", "absolute", "important");
     }
-    host.dataset.positioning = native ? "anchor" : "document";
     const visibility = r => {
       let left = Math.max(0, r.left), top = Math.max(0, r.top);
       let right = Math.min(document.documentElement.clientWidth || innerWidth, r.right);
@@ -958,7 +1747,7 @@
       svg.toggleAttribute("hidden", !visible);
       return visible;
     };
-    const paint = (r, w, h) => {
+    const paint = (ar, r, w, h) => {
       if (native) {
         const next = `${offset.x},${offset.y}`;
         if (next !== applied) {
@@ -967,38 +1756,40 @@
           applied = next;
         }
       } else {
-        host.style.setProperty("left", `${r.left + scrollX + offset.x}px`, "important");
-        host.style.setProperty("top", `${r.top + scrollY + offset.y}px`, "important");
-        svg.style.setProperty("left", `${r.left + scrollX}px`, "important");
-        svg.style.setProperty("top", `${r.top + scrollY}px`, "important");
+        host.style.setProperty("left", `${ar.left + scrollX + offset.x}px`, "important");
+        host.style.setProperty("top", `${ar.top + scrollY + offset.y}px`, "important");
+        svg.style.setProperty("left", `${ar.left + scrollX}px`, "important");
+        svg.style.setProperty("top", `${ar.top + scrollY}px`, "important");
+      }
+      const dxA = r.left - ar.left, dyA = r.top - ar.top;
+      if (r.width > 0 && r.height > 0) {
+        boxFrame.removeAttribute("visibility");
+        boxFrame.setAttribute("x", (dxA - 3).toFixed(1));
+        boxFrame.setAttribute("y", (dyA - 2).toFixed(1));
+        boxFrame.setAttribute("width", (r.width + 6).toFixed(1));
+        boxFrame.setAttribute("height", (r.height + 4).toFixed(1));
+      } else {
+        boxFrame.setAttribute("visibility", "hidden");
       }
       const ox = offset.x, oy = offset.y;
       const padA = 3.5;
-      const overlapW = Math.max(0, Math.min(r.width + padA, ox + w) - Math.max(-padA, ox));
-      const overlapH = Math.max(0, Math.min(r.height + padA, oy + h) - Math.max(-padA, oy));
+      const overlapW = Math.max(0, Math.min(dxA + r.width + padA, ox + w) - Math.max(dxA - padA, ox));
+      const overlapH = Math.max(0, Math.min(dyA + r.height + padA, oy + h) - Math.max(dyA - padA, oy));
       if (overlapW > 0 && overlapH > 0) {
-        line.setAttribute("x1", "0");
-        line.setAttribute("y1", "0");
-        line.setAttribute("x2", "0");
-        line.setAttribute("y2", "0");
-        dot.setAttribute("visibility", "hidden");
+        hideConnector();
         return;
       }
-      const cxA = r.width / 2, cyA = r.height / 2;
+      const cxA = dxA + r.width / 2, cyA = dyA + r.height / 2;
       const cxB = ox + w / 2, cyB = oy + h / 2;
       const dx = cxB - cxA, dy = cyB - cyA;
-      if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
-        dot.setAttribute("visibility", "hidden");
-        return;
-      }
       dot.removeAttribute("visibility");
       const hwA = r.width / 2 + padA, hhA = r.height / 2 + padA;
       const tA = Math.min(
         Math.abs(dx) > 1e-4 ? hwA / Math.abs(dx) : Infinity,
         Math.abs(dy) > 1e-4 ? hhA / Math.abs(dy) : Infinity
       );
-      const pxA = clamp(cxA + dx * tA, -padA + 1, r.width + padA - 1);
-      const pyA = clamp(cyA + dy * tA, -padA + 1, r.height + padA - 1);
+      const pxA = clamp(cxA + dx * tA, dxA - padA + 1, dxA + r.width + padA - 1);
+      const pyA = clamp(cyA + dy * tA, dyA - padA + 1, dyA + r.height + padA - 1);
       const hwB = w / 2, hhB = h / 2;
       const tB = Math.min(
         Math.abs(dx) > 1e-4 ? hwB / Math.abs(dx) : Infinity,
@@ -1008,14 +1799,9 @@
       const pyB = clamp(cyB - dy * tB, oy + 2, oy + h - 2);
       const dist = Math.hypot(pxB - pxA, pyB - pyA);
       if (dist < 4) {
-        dot.setAttribute("visibility", "hidden");
-        line.setAttribute("x1", "0");
-        line.setAttribute("y1", "0");
-        line.setAttribute("x2", "0");
-        line.setAttribute("y2", "0");
+        hideConnector();
         return;
       }
-      host.dataset.side = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "below" : "above");
       line.setAttribute("x1", pxA.toFixed(1));
       line.setAttribute("y1", pyA.toFixed(1));
       line.setAttribute("x2", pxB.toFixed(1));
@@ -1023,42 +1809,39 @@
       dot.setAttribute("cx", pxA.toFixed(1));
       dot.setAttribute("cy", pyA.toFixed(1));
     };
-    let scriptNode = (anchor.id && document.getElementById(anchor.id.replace(/-Frame$/, ""))) ||
-      (anchor.nextElementSibling?.matches?.('script[type^="math/tex"]') ? anchor.nextElementSibling : null);
+    let scriptNode = mathJax2Script(anchor);
     const checkAnchor = () => {
       if (!host.isConnected) return false;
       if (anchor.isConnected) return true;
-      const scriptId = scriptNode?.id || anchor.id?.replace(/-Frame$/, "");
       const fresh = (anchor.id && document.getElementById(anchor.id)) ||
-        (scriptId && document.getElementById(scriptId + "-Frame")) ||
-        (scriptNode?.isConnected && scriptNode.previousElementSibling?.matches?.(MATH) ? scriptNode.previousElementSibling : null);
+        (scriptNode?.isConnected ? mathJax2ResultNode(scriptNode) : null);
       if (fresh?.isConnected && fresh !== anchor) { reanchor(fresh); return true; }
       return Boolean(scriptNode?.isConnected);
     };
     const place = (fit = false) => {
-      if (stopped) return;
+      if (stopped || frozen) return;
       if (!checkAnchor()) { lost(); return; }
       if (!anchor.isConnected) return;
-      const r = anchor.getBoundingClientRect();
-      const vw = document.documentElement.clientWidth || innerWidth;
-      const vh = document.documentElement.clientHeight || innerHeight;
+      const ar = anchor.getBoundingClientRect();
+      const r = visualRect(anchor);
+      const { vw, vh, vx, vy } = viewport();
       const w = host.offsetWidth, h = host.offsetHeight, edge = 12, gap = 22;
       if (fit) {
-        const next = `${r.width},${r.height},${w},${h},${vw},${vh}`;
+        const next = `${(r.left - ar.left).toFixed(1)},${(r.top - ar.top).toFixed(1)},${r.width.toFixed(1)},${r.height.toFixed(1)},${w},${h},${vw},${vh}`;
         if (next !== fitDimensions) needsFit = true;
         fitDimensions = next;
       }
       const visible = visibility(r);
       if (!offset || (needsFit && visible && !drag)) {
-        let x = offset ? r.left + offset.x : 0, y = offset ? r.top + offset.y : 0;
+        let x = offset ? ar.left + offset.x : 0, y = offset ? ar.top + offset.y : 0;
         if (!manual) {
-          if (vw - r.right - gap - edge >= w) { x = r.right + gap; y = (r.top + r.bottom - h) / 2; }
-          else if (r.left - gap - edge >= w) { x = r.left - gap - w; y = (r.top + r.bottom - h) / 2; }
-          else if (vh - r.bottom - gap - edge >= h || vh - r.bottom >= r.top) { x = r.right - w; y = r.bottom + gap; }
+          if (vx + vw - r.right - gap - edge >= w) { x = r.right + gap; y = (r.top + r.bottom - h) / 2; }
+          else if (r.left - vx - gap - edge >= w) { x = r.left - gap - w; y = (r.top + r.bottom - h) / 2; }
+          else if (vy + vh - r.bottom - gap - edge >= h || vy + vh - r.bottom >= r.top - vy) { x = r.right - w; y = r.bottom + gap; }
           else { x = r.right - w; y = r.top - gap - h; }
         }
-        x = clamp(x, edge, vw - w - edge);
-        y = clamp(y, edge, vh - h - edge);
+        x = clamp(x, vx + edge, vx + vw - w - edge);
+        y = clamp(y, vy + edge, vy + vh - h - edge);
         if (!offset) {
           const occupied = [...openEditors.values()].filter(editor => editor.host !== host && !editor.host.hasAttribute("data-out-of-view"))
             .map(editor => editor.host.getBoundingClientRect());
@@ -1071,29 +1854,29 @@
           const startX = x, startY = y;
           let best = score(x, y), distance = 0;
           for (const [px, py] of positions.slice(1)) {
-            const nextX = clamp(px, edge, vw - w - edge), nextY = clamp(py, edge, vh - h - edge);
+            const nextX = clamp(px, vx + edge, vx + vw - w - edge), nextY = clamp(py, vy + edge, vy + vh - h - edge);
             const area = score(nextX, nextY);
             const move = Math.hypot(nextX - startX, nextY - startY);
             if (area < best || (area === best && move < distance)) { x = nextX; y = nextY; best = area; distance = move; }
           }
         }
-        offset = { x: x - r.left, y: y - r.top };
+        offset = { x: x - ar.left, y: y - ar.top };
         needsFit = false;
       }
       if (offset && visible && !manual) {
         // Keep an automatically placed panel on screen while its formula moves
         // through the viewport. A manually dragged panel keeps its own offset.
-        const x = clamp(r.left + offset.x, edge, vw - w - edge);
-        const y = clamp(r.top + offset.y, edge, vh - h - edge);
-        if (x !== r.left + offset.x || y !== r.top + offset.y) {
-          offset = { x: x - r.left, y: y - r.top };
+        const x = clamp(ar.left + offset.x, vx + edge, vx + vw - w - edge);
+        const y = clamp(ar.top + offset.y, vy + edge, vy + vh - h - edge);
+        if (x !== ar.left + offset.x || y !== ar.top + offset.y) {
+          offset = { x: x - ar.left, y: y - ar.top };
         }
       }
-      paint(r, w, h);
+      paint(ar, r, w, h);
     };
     let frame = 0, pendingFit = false;
     const schedule = fit => {
-      if (stopped) return;
+      if (stopped || frozen) return;
       pendingFit ||= fit;
       if (frame) return;
       frame = requestAnimationFrame(() => {
@@ -1105,17 +1888,20 @@
       });
     };
     const scrolled = () => {
-      if (stopped) return;
+      if (stopped || frozen) return;
       if (!checkAnchor()) { lost(); return; }
       if (!anchor.isConnected) return;
       if (native && offset) {
-        if (visibility(anchor.getBoundingClientRect()) && needsFit) schedule(true);
+        if (visibility(visualRect(anchor)) && needsFit) schedule(true);
       } else schedule(false);
     };
-    const resized = () => { measure(); schedule(true); };
-    const changed = () => schedule(true);
+    const resized = () => { if (stopped || frozen) return; measure(); schedule(true); };
+    const changed = () => { if (!frozen) schedule(true); };
     const startDrag = event => {
       if (event.button !== 0 || !offset || event.composedPath().some(node => node.matches?.("textarea,input,button,select,a,[role=alert]"))) return;
+      // pointerdown on the frame is cancelled so it can drag. Focus the host
+      // anyway: otherwise Esc only works after a click inside the field.
+      if (document.activeElement !== host) host.focus({ preventScroll: true });
       const r = anchor.getBoundingClientRect();
       drag = { id: event.pointerId, x: event.clientX, y: event.clientY, ax: r.left, ay: r.top, ox: offset.x, oy: offset.y };
       host.setAttribute("data-dragging", "");
@@ -1128,18 +1914,14 @@
       const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
       if (!manual && Math.abs(dx) + Math.abs(dy) < 3) return;
       manual = true;
-      const r = anchor.getBoundingClientRect();
+      const ar = anchor.getBoundingClientRect();
       const w = host.offsetWidth, h = host.offsetHeight;
-      const vp = getViewport();
-      const minX = vp.left + 8;
-      const maxX = vp.right - w - 8;
-      const minY = vp.top + 8;
-      const maxY = vp.bottom - h - 8;
+      const { vw, vh, vx, vy } = viewport();
       offset = {
-        x: clamp(drag.ax + drag.ox + dx, minX, maxX) - r.left,
-        y: clamp(drag.ay + drag.oy + dy, minY, maxY) - r.top
+        x: clamp(drag.ax + drag.ox + dx, vx + 8, vx + vw - w - 8) - ar.left,
+        y: clamp(drag.ay + drag.oy + dy, vy + 8, vy + vh - h - 8) - ar.top
       };
-      paint(r, w, h);
+      paint(ar, visualRect(anchor), w, h);
       event.preventDefault();
       event.stopPropagation();
     };
@@ -1158,7 +1940,8 @@
     const observer = new ResizeObserver(resized);
     observer.observe(host);
     observer.observe(anchor);
-    if (anchor.parentElement) observer.observe(anchor.parentElement);
+    let observedParent = anchor.parentElement;
+    if (observedParent) observer.observe(observedParent);
     // Inline math has no observable resize box. Watch only its ancestor chain
     // for removals/replacements, rather than observing the entire page subtree.
     const changes = new MutationObserver(changed);
@@ -1184,32 +1967,41 @@
       host.removeEventListener("pointerup", endDrag);
       host.removeEventListener("pointercancel", endDrag);
       host.removeEventListener("lostpointercapture", endDrag);
-      if (native && anchor.style.getPropertyValue("anchor-name").includes(name)) {
-        if (previousName) anchor.style.setProperty("anchor-name", previousName, previousPriority);
-        else anchor.style.removeProperty("anchor-name");
-      }
+      restoreAnchorStyle(anchor);
       svg.remove();
     };
     const reanchor = newAnchor => {
       if (!newAnchor || newAnchor === anchor || stopped) return;
+      restoreAnchorStyle(anchor);
       if (native) {
-        if (anchor.style.getPropertyValue("anchor-name").includes(name)) {
-          if (previousName) anchor.style.setProperty("anchor-name", previousName, previousPriority);
-          else anchor.style.removeProperty("anchor-name");
-        }
+        previousName = newAnchor.style.getPropertyValue("anchor-name");
+        previousPriority = newAnchor.style.getPropertyPriority("anchor-name");
         const names = getComputedStyle(newAnchor).getPropertyValue("anchor-name").trim();
         newAnchor.style.setProperty("anchor-name", names && names !== "none" ? `${names}, ${name}` : name, "important");
       }
       try { observer.unobserve(anchor); } catch {}
+      if (observedParent && observedParent !== newAnchor.parentElement) {
+        try { observer.unobserve(observedParent); } catch {}
+      }
       anchor = newAnchor;
-      scriptNode = (anchor.id && document.getElementById(anchor.id.replace(/-Frame$/, ""))) ||
-        (anchor.nextElementSibling?.matches?.('script[type^="math/tex"]') ? anchor.nextElementSibling : scriptNode);
+      observedParent = anchor.parentElement;
+      scriptNode = mathJax2Script(anchor) || scriptNode;
       try { observer.observe(anchor); } catch {}
+      if (observedParent) { try { observer.observe(observedParent); } catch {} }
       changes.disconnect();
       for (let node = anchor; node; node = node.parentNode || node.host) changes.observe(node, { childList: true });
-      schedule(true);
+      if (!frozen) schedule(true);
     };
-    return { connector: svg, disconnect, reanchor };
+    const freeze = active => {
+      frozen = Boolean(active);
+      if (frozen) {
+        if (frame) { cancelAnimationFrame(frame); frame = 0; }
+        pendingFit = false;
+      } else if (!stopped) {
+        schedule(true);
+      }
+    };
+    return { connector: svg, disconnect, reanchor, refresh: () => schedule(true), freeze };
   }
 
   function stackEditors() {
@@ -1241,6 +2033,98 @@
     node.replaceChildren(...[...saved.childNodes].map(child => child.cloneNode(true)));
   }
 
+  const EDITOR_CSS = `
+    :host{
+      --bg:#ffffff;--surface-subtle:#f8fafc;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;
+      --border:#e2e8f0;--line-focus:#475569;--hover-bg:#f1f5f9;
+      --primary:#0f172a;--primary-hover:#1e293b;--primary-ink:#ffffff;
+      --shadow:0 6px 22px -2px rgba(15,23,42,0.09),0 2px 6px -1px rgba(15,23,42,0.04);
+      --alert-bg:#fef2f2;--alert-border:#fee2e2;--alert-ink:#991b1b;
+      --scroll-thumb:rgba(15,23,42,0.18);--scroll-thumb-hover:rgba(15,23,42,0.35);
+      color:var(--ink);color-scheme:light;
+    }
+    :host([data-theme=dark]){
+      --bg:#18181b;--surface-subtle:#202024;--ink:#f4f4f5;--muted:#a1a1aa;--faint:#71717a;
+      --border:#2e2e33;--line-focus:#71717a;--hover-bg:#27272a;
+      --primary:#f4f4f5;--primary-hover:#e4e4e7;--primary-ink:#18181b;
+      --shadow:0 8px 28px -4px rgba(0,0,0,0.45),0 2px 8px -1px rgba(0,0,0,0.25);
+      --alert-bg:#2b1717;--alert-border:#4c1d1d;--alert-ink:#fca5a5;
+      --scroll-thumb:rgba(255,255,255,0.22);--scroll-thumb-hover:rgba(255,255,255,0.38);
+      color-scheme:dark;
+    }
+    *{box-sizing:border-box}
+    section{
+      padding:9px 11px 10px;border:1px solid var(--border);border-radius:8px;
+      background:var(--bg);box-shadow:var(--shadow);cursor:grab;touch-action:none;user-select:none;
+    }
+    :host([data-dragging]), :host([data-dragging]) section, :host([data-dragging]) header, :host([data-dragging]) footer, :host([data-dragging]) .hint{cursor:grabbing!important}
+    header{
+      display:flex;align-items:center;justify-content:space-between;padding:1px 2px 7px;
+      cursor:grab;touch-action:none;user-select:none;
+    }
+    .meta{display:flex;align-items:center;gap:6px}
+    .title{font:600 11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:0.02em;color:var(--muted)}
+    .badge{font:400 11px/1.2 system-ui,-apple-system,sans-serif;color:var(--faint)}
+    button.close{
+      display:flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;
+      border:0;border-radius:4px;background:transparent;color:var(--muted);cursor:default;
+      touch-action:manipulation;transition:color .12s,background .12s;
+    }
+    button.close:hover{color:var(--ink);background:var(--hover-bg)}
+    button.close:focus-visible{outline:1.5px solid var(--line-focus);outline-offset:1px}
+    textarea{
+      display:block;width:100%;min-height:46px;max-height:min(260px,45vh);padding:7px 9px;
+      border:1px solid var(--border);border-radius:5px;
+      font:12.5px/1.6 "JetBrains Mono",SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+      color:var(--ink);background:var(--surface-subtle);resize:none;cursor:text;outline:none;tab-size:2;
+      touch-action:auto;user-select:text;transition:border-color .15s ease;
+      overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent;
+    }
+    textarea:focus{border-color:var(--line-focus)}
+    textarea::-webkit-scrollbar,[role=alert]::-webkit-scrollbar{width:5px;height:5px}
+    textarea::-webkit-scrollbar-track,[role=alert]::-webkit-scrollbar-track{background:transparent}
+    textarea::-webkit-scrollbar-thumb,[role=alert]::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:999px}
+    textarea::-webkit-scrollbar-thumb:hover,[role=alert]::-webkit-scrollbar-thumb:hover{background:var(--scroll-thumb-hover)}
+    footer{
+      display:flex;justify-content:space-between;align-items:center;padding-top:8px;
+      margin-top:2px;cursor:grab;user-select:none;
+    }
+    .hint{font:11px/1.4 system-ui,-apple-system,sans-serif;color:var(--faint);cursor:grab}
+    .actions{display:flex;gap:6px;align-items:center}
+    footer button{
+      padding:4px 9px;border:0;border-radius:4px;background:transparent;color:var(--muted);
+      font:500 12px/1.4 system-ui,-apple-system,sans-serif;cursor:default;touch-action:manipulation;
+      transition:color .12s,background .12s;
+    }
+    footer button:hover:not(:disabled){color:var(--ink);background:var(--hover-bg)}
+    footer button:focus-visible{outline:1.5px solid var(--line-focus);outline-offset:1px}
+    footer button.primary{color:var(--primary-ink);background:var(--primary);font-weight:500}
+    footer button.primary:hover:not(:disabled){background:var(--primary-hover)}
+    footer button:disabled{opacity:.4}
+    [role=alert]{
+      margin-top:8px;max-height:80px;overflow:auto;padding:6px 9px;border-radius:5px;
+      background:var(--alert-bg);border:1px solid var(--alert-border);color:var(--alert-ink);
+      font:11.5px/1.5 system-ui,-apple-system,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;
+      cursor:text;user-select:text;touch-action:auto;
+    }
+    @media (pointer:coarse){
+      section{padding:11px 13px 12px}
+      button.close{width:28px;height:28px}
+      textarea{font-size:16px;line-height:1.5;padding:9px 11px}
+      footer button{padding:7px 13px;font-size:13.5px}
+      .hint{display:none}
+      footer{justify-content:flex-end}
+    }
+    [hidden]{display:none!important}
+  `;
+
+  function formatRenderError(cause) {
+    const msg = cause?.message || "Could not render this formula.";
+    const match = msg.match(/Undefined control sequence:\s*(\\[a-zA-Z@]+)/);
+    if (!match) return msg;
+    return `${msg}\nHint: ${match[1]} may be a page-defined custom macro or unsupported extension. Expand it to standard LaTeX or define it inline (e.g. \\def${match[1]}{...}).`;
+  }
+
   function editFormula(hit) {
     const existing = openEditors.get(hit.node);
     if (existing) { existing.focus(); return; }
@@ -1249,7 +2133,7 @@
     const style = formulaStyle(original);
     const engine = rendererFor(original);
     const renderer = engine === "katex" ? privateKatex(original) : null;
-    // Snapshot before the first live render: later sessions reuse it, so 还原
+    // Snapshot before the first live render: later sessions reuse it, so Restore
     // always returns to what the page itself rendered.
     const pristine = formulaMarkup.get(original) || captureFormula(original);
     const pristineSource = pristineSources.get(original) || { tex: hit.math.tex, display: hit.math.display };
@@ -1259,152 +2143,85 @@
     let previousFocus = document.activeElement;
     while (previousFocus?.shadowRoot?.activeElement) previousFocus = previousFocus.shadowRoot.activeElement;
     const host = document.createElement("span");
-    host.className = "latex-copy-editor mathjax_ignore tex2jax_ignore";
+    host.className = "texpeel-editor mathjax_ignore tex2jax_ignore";
     host.setAttribute("role", "dialog");
-    host.setAttribute("aria-label", "编辑公式");
+    host.setAttribute("aria-label", "Edit formula");
     host.setAttribute("aria-modal", "false");
+    host.tabIndex = -1;
     host.dataset.theme = darkTheme(original) ? "dark" : "light";
     host.dataset.display = String(hit.math.display);
-    const shadow = shadowUI(host, `
-      :host{
-        --bg:#ffffff;--surface-subtle:#f8fafc;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;
-        --border:#e2e8f0;--line-focus:#475569;--hover-bg:#f1f5f9;
-        --primary:#0f172a;--primary-hover:#1e293b;--primary-ink:#ffffff;
-        --shadow:0 6px 22px -2px rgba(15,23,42,0.09),0 2px 6px -1px rgba(15,23,42,0.04);
-        --alert-bg:#fef2f2;--alert-border:#fee2e2;--alert-ink:#991b1b;
-        --scroll-thumb:rgba(15,23,42,0.18);--scroll-thumb-hover:rgba(15,23,42,0.35);
-        color:var(--ink);color-scheme:light;
-      }
-      :host([data-theme=dark]){
-        --bg:#18181b;--surface-subtle:#202024;--ink:#f4f4f5;--muted:#a1a1aa;--faint:#71717a;
-        --border:#2e2e33;--line-focus:#71717a;--hover-bg:#27272a;
-        --primary:#f4f4f5;--primary-hover:#e4e4e7;--primary-ink:#18181b;
-        --shadow:0 8px 28px -4px rgba(0,0,0,0.45),0 2px 8px -1px rgba(0,0,0,0.25);
-        --alert-bg:#2b1717;--alert-border:#4c1d1d;--alert-ink:#fca5a5;
-        --scroll-thumb:rgba(255,255,255,0.22);--scroll-thumb-hover:rgba(255,255,255,0.38);
-        color-scheme:dark;
-      }
-      *{box-sizing:border-box}
-      section{
-        padding:9px 11px 10px;border:1px solid var(--border);border-radius:8px;
-        background:var(--bg);box-shadow:var(--shadow);cursor:grab;touch-action:none;user-select:none;
-      }
-      :host([data-dragging]), :host([data-dragging]) section, :host([data-dragging]) header, :host([data-dragging]) footer, :host([data-dragging]) .hint{cursor:grabbing!important}
-      header{
-        display:flex;align-items:center;justify-content:space-between;padding:1px 2px 7px;
-        cursor:grab;touch-action:none;user-select:none;
-      }
-      .meta{display:flex;align-items:center;gap:6px}
-      .title{font:600 11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:0.02em;color:var(--muted)}
-      .badge{font:400 11px/1.2 system-ui,-apple-system,sans-serif;color:var(--faint)}
-      button.close{
-        display:flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;
-        border:0;border-radius:4px;background:transparent;color:var(--muted);cursor:default;
-        touch-action:manipulation;transition:color .12s,background .12s;
-      }
-      button.close:hover{color:var(--ink);background:var(--hover-bg)}
-      button.close:focus-visible{outline:1.5px solid var(--line-focus);outline-offset:1px}
-      textarea{
-        display:block;width:100%;min-height:46px;max-height:min(260px,45vh);padding:7px 9px;
-        border:1px solid var(--border);border-radius:5px;
-        font:12.5px/1.6 "JetBrains Mono",SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-        color:var(--ink);background:var(--surface-subtle);resize:none;cursor:text;outline:none;tab-size:2;
-        touch-action:auto;user-select:text;transition:border-color .15s ease;
-        overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent;
-      }
-      textarea:focus{border-color:var(--line-focus)}
-      textarea::-webkit-scrollbar,[role=alert]::-webkit-scrollbar{width:5px;height:5px}
-      textarea::-webkit-scrollbar-track,[role=alert]::-webkit-scrollbar-track{background:transparent}
-      textarea::-webkit-scrollbar-thumb,[role=alert]::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:999px}
-      textarea::-webkit-scrollbar-thumb:hover,[role=alert]::-webkit-scrollbar-thumb:hover{background:var(--scroll-thumb-hover)}
-      footer{
-        display:flex;justify-content:space-between;align-items:center;padding-top:8px;
-        margin-top:2px;cursor:grab;user-select:none;
-      }
-      .hint{font:11px/1.4 system-ui,-apple-system,sans-serif;color:var(--faint);cursor:grab}
-      .actions{display:flex;gap:6px;align-items:center}
-      footer button{
-        padding:4px 9px;border:0;border-radius:4px;background:transparent;color:var(--muted);
-        font:500 12px/1.4 system-ui,-apple-system,sans-serif;cursor:default;touch-action:manipulation;
-        transition:color .12s,background .12s;
-      }
-      footer button:hover{color:var(--ink);background:var(--hover-bg)}
-      footer button:focus-visible{outline:1.5px solid var(--line-focus);outline-offset:1px}
-      footer button.primary{color:var(--primary-ink);background:var(--primary);font-weight:500}
-      footer button.primary:hover{background:var(--primary-hover)}
-      footer button:disabled{opacity:.4}
-      [role=alert]{
-        margin-top:8px;max-height:80px;overflow:auto;padding:6px 9px;border-radius:5px;
-        background:var(--alert-bg);border:1px solid var(--alert-border);color:var(--alert-ink);
-        font:11.5px/1.5 system-ui,-apple-system,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;
-        cursor:text;user-select:text;touch-action:auto;
-      }
-      [hidden]{display:none!important}
-      @media (pointer: coarse), (max-width: 768px) {
-        button.close {
-          width: 28px !important;
-          height: 28px !important;
-        }
-        button.close svg {
-          width: 14px !important;
-          height: 14px !important;
-        }
-        textarea {
-          font-size: 16px !important;
-          line-height: 1.45 !important;
-        }
-        footer button {
-          padding: 6px 12px !important;
-          font-size: 13px !important;
-        }
-        .hint {
-          display: none !important;
-        }
-      }
-    `);
+    const shadow = shadowUI(host, "editor", EDITOR_CSS);
     const panel = document.createElement("section");
     const header = document.createElement("header");
     const meta = document.createElement("div");
     meta.className = "meta";
-    const isLive = engine === "katex";
+    const hasMathJaxV3 = engine.startsWith("mathjax-") && Boolean(
+      pinnedMathJax.tex2chtmlPromise || pinnedMathJax.tex2svgPromise ||
+      pinnedMathJax.mathml2chtmlPromise || pinnedMathJax.mathml2svgPromise ||
+      window.MathJax?.tex2chtmlPromise || window.MathJax?.tex2svgPromise ||
+      window.MathJax?.mathml2chtmlPromise || window.MathJax?.mathml2svgPromise
+    );
+    const isLive = engine === "katex" || engine === "mathml" || hasMathJaxV3;
+    const canRender = isLive || (engine.startsWith("mathjax-") && Boolean(
+      window.MathJax?.Hub?.Queue && mathJax2Entry(original, window.MathJax.Hub).jax?.Text
+    ));
     const title = document.createElement("span");
     title.className = "title";
-    title.textContent = engine === "katex" ? "KaTeX" : engine.startsWith("mathjax-") ? "MathJax" : "LaTeX";
+    title.textContent = engine === "katex" ? "KaTeX" : engine.startsWith("mathjax-") ? "MathJax" : engine === "mathml" ? "MathML" : "LaTeX";
     const badge = document.createElement("span");
     badge.className = "badge";
-    badge.textContent = hit.math.display ? "块级公式" : "行内公式";
+    badge.textContent = hit.math.display ? "Block formula" : "Inline formula";
     meta.append(title, badge);
     const closeBtn = document.createElement("button");
     closeBtn.type = "button";
     closeBtn.className = "close";
-    closeBtn.title = "关闭 (Esc)";
-    closeBtn.setAttribute("aria-label", "关闭 (Esc)");
-    closeBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+    closeBtn.title = "Close (Esc)";
+    closeBtn.setAttribute("aria-label", "Close (Esc)");
+    const closeSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    closeSvg.setAttribute("width", "12");
+    closeSvg.setAttribute("height", "12");
+    closeSvg.setAttribute("viewBox", "0 0 12 12");
+    closeSvg.setAttribute("fill", "none");
+    const closePath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    closePath.setAttribute("d", "M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5");
+    closePath.setAttribute("stroke", "currentColor");
+    closePath.setAttribute("stroke-width", "1.3");
+    closePath.setAttribute("stroke-linecap", "round");
+    closeSvg.append(closePath);
+    closeBtn.append(closeSvg);
     header.append(meta, closeBtn);
     const input = document.createElement("textarea");
-    input.setAttribute("aria-label", "LaTeX 源码");
+    input.setAttribute("aria-label", "LaTeX source");
     input.spellcheck = false;
     input.value = hit.math.tex;
     input.rows = Math.max(2, Math.min(8, input.value.split("\n").length));
     const footer = document.createElement("footer");
     const hint = document.createElement("span");
     hint.className = "hint";
-    const isMobile = ("ontouchstart" in window || navigator.maxTouchPoints > 0) && window.innerWidth <= 768;
-    hint.textContent = isLive ? (isMobile ? "点击 × 关闭" : "Esc 关闭") : (isMobile ? "点击渲染" : "Ctrl+Enter 渲染");
+    hint.textContent = canRender && !isLive ? "Ctrl/⌘+Enter to render" : "Esc to close";
     const actions = document.createElement("div");
     actions.className = "actions";
-    const restore = document.createElement("button");
-    restore.type = "button";
-    restore.textContent = "还原";
-    restore.title = "恢复最初渲染的公式";
-    actions.append(restore);
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.textContent = "Copy";
+    copyBtn.title = "Copy LaTeX source";
+    if (!canRender) copyBtn.className = "primary";
+    actions.append(copyBtn);
+    let restore = null;
+    if (canRender) {
+      restore = document.createElement("button");
+      restore.type = "button";
+      restore.textContent = "Restore";
+      restore.title = "Restore the originally rendered formula";
+      actions.append(restore);
+    }
     let renderBtn = null;
-    if (!isLive) {
+    if (canRender && !isLive) {
       renderBtn = document.createElement("button");
       renderBtn.type = "button";
       renderBtn.className = "primary";
-      renderBtn.textContent = "渲染";
-      renderBtn.title = "渲染并关闭 (Ctrl/⌘+Enter)";
+      renderBtn.textContent = "Render";
+      renderBtn.title = "Render and close (Ctrl/⌘+Enter)";
       actions.append(renderBtn);
     }
     footer.append(hint, actions);
@@ -1413,7 +2230,7 @@
     error.hidden = true;
     panel.append(header, input, footer, error);
     shadow.append(panel);
-    original.classList.add("latex-copy-editing");
+    original.classList.add("texpeel-editing");
     document.documentElement.append(host);
     let inputWidth = 0;
     const fitInput = () => {
@@ -1424,25 +2241,30 @@
     };
     fitInput();
     const display = hit.math.display;
+    const syncRestore = () => {
+      if (!restore) return;
+      const s = normalize({ tex: input.value, display });
+      restore.disabled = !editedSources.has(original) && s.tex === pristineSource.tex && s.display === pristineSource.display;
+    };
+    syncRestore();
     let paintTimer = 0;
     let paintToken = 0;
     let painting = false;
     let paintAgain = false;
-    const paint = async () => {
+    const cancelFallback = () => { if (painting) cancelFallbackRender(original); };
+    const paint = async (keepFrozen = false) => {
       const token = ++paintToken;
       const source = normalize({ tex: input.value, display });
       if (!source.tex.trim()) {
-        error.textContent = "请输入公式。";
+        error.textContent = "Enter a formula.";
         error.hidden = false;
         return false;
       }
       const backup = captureFormula(original);
-      if (source.display) original.classList.remove("katex");
-      else original.classList.remove("katex-display");
       const adoptTarget = nextTarget => {
         if (!nextTarget || nextTarget === original) return;
-        original.classList.remove("latex-copy-editing");
-        nextTarget.classList.add("latex-copy-editing");
+        original.classList.remove("texpeel-editing");
+        nextTarget.classList.add("texpeel-editing");
         openEditors.delete(original);
         openEditors.set(nextTarget, editor);
         editor.original = nextTarget;
@@ -1451,20 +2273,36 @@
         tether?.reanchor(nextTarget);
         original = nextTarget;
       };
+      const previousTarget = original;
+      tether?.freeze(true);
       try {
-        const nextTarget = await renderEdited(original, source, engine, style);
-        if (token !== paintToken) return false;
+        const nextTarget = await renderEdited(original, source, engine, style, () => token !== paintToken);
+        if (token !== paintToken) {
+          if (!keepFrozen) tether?.freeze(false);
+          return false;
+        }
         adoptTarget(nextTarget);
+        if (previousTarget !== original) {
+          editedSources.delete(previousTarget);
+          editHolds.get(previousTarget)?.disconnect();
+        }
         editedSources.set(original, source);
+        syncRestore();
+        holdEdited(original, source, pristine, engine, style);
+        if (!keepFrozen) tether?.freeze(false);
         if (isLive && shadow.activeElement !== input) input.focus({ preventScroll: true });
         error.hidden = true;
         return true;
       } catch (cause) {
-        if (token !== paintToken) return false;
+        if (token !== paintToken) {
+          if (!keepFrozen) tether?.freeze(false);
+          return false;
+        }
         if (cause?.nextTarget) adoptTarget(cause.nextTarget);
         restoreFormula(original, backup);
+        tether?.freeze(false);
         if (shadow.activeElement !== input) input.focus({ preventScroll: true });
-        error.textContent = cause.message || "无法渲染这段公式。";
+        error.textContent = formatRenderError(cause);
         error.hidden = false;
         return false;
       }
@@ -1482,7 +2320,7 @@
           if (paintAgain) { paintAgain = false; schedulePaint(); }
         }
       };
-      paintTimer = setTimeout(run, 180);
+      paintTimer = setTimeout(run, hasMathJaxV3 ? 300 : 180);
     };
     const commit = async () => {
       if (disposed || painting) return;
@@ -1494,28 +2332,36 @@
       }
       painting = true;
       if (renderBtn) renderBtn.disabled = true;
+      tether?.freeze(true);
       try {
-        if (await paint()) close();
+        if (await paint(true)) close();
       } finally {
         painting = false;
-        if (renderBtn && !disposed) renderBtn.disabled = false;
+        if (!disposed) {
+          tether?.freeze(false);
+          if (renderBtn) renderBtn.disabled = false;
+        }
       }
     };
     input.addEventListener("input", () => {
       fitInput();
+      syncRestore();
       if (isLive) schedulePaint();
       else error.hidden = true;
     });
     let disposed = false;
     let tether = null;
+    let copyReset = 0;
     const finish = () => {
       const focused = document.activeElement === host;
       clearTimeout(paintTimer);
+      clearTimeout(copyReset);
       paintToken++;
       paintAgain = false;
+      cancelFallback();
       tether?.disconnect();
       host.remove();
-      original.classList.remove("latex-copy-editing");
+      original.classList.remove("texpeel-editing");
       openEditors.delete(original);
       editors.delete(host);
       stackEditors();
@@ -1536,29 +2382,33 @@
     const revert = () => {
       if (disposed) return;
       disposed = true;
-      clearTimeout(paintTimer);
       paintToken++;
-      editedSources.delete(original);
-      restoreFormula(original, pristine);
+      cancelFallback();
+      editHolds.get(original)?.disconnect();
       const hub = window.MathJax?.Hub;
-      if (hub?.Queue && engine.startsWith("mathjax-")) {
-        const frame = original.matches(".MathJax,.MathJax_SVG") ? original : original.querySelector(".MathJax,.MathJax_SVG") || original;
-        const scriptId = frame.id?.replace(/-Frame$/, "");
-        const script = (scriptId && document.getElementById(scriptId)) || original.nextElementSibling;
-        const jax = hub.getJaxFor?.(frame) || (script?.matches?.('script[type^="math/tex"]') && hub.getJaxFor?.(script));
-        if (jax?.Text) {
-          hub.Queue(["Text", jax, pristineSource.tex], () => {
-            const restoredNode = (script?.previousElementSibling?.matches?.(MATH) && script.previousElementSibling) ||
-              (script?.id && document.getElementById(script.id + "-Frame"));
-            if (restoredNode) editedSources.delete(restoredNode);
-          });
-        }
+      const { jax, script } = hub?.Queue && engine.startsWith("mathjax-") ? mathJax2Entry(original, hub) : { jax: null, script: null };
+      editedSources.delete(original);
+      editWriting++;
+      try {
+        restoreFormula(original, pristine);
+      } finally {
+        editWriting--;
+      }
+      if (hub?.Queue && jax?.Text) {
+        queueMathJax2Text(jax, hub, pristineSource.tex, () => {
+          const restoredNode = mathJax2ResultNode(script);
+          if (restoredNode) {
+            editedSources.delete(restoredNode);
+            editHolds.get(restoredNode)?.disconnect();
+            restoredNode.classList.remove("texpeel-editing");
+          }
+        });
       }
       finish();
     };
     const editor = {
       host, original, close,
-      submit: () => { if (isLive) close(); else commit(); },
+      submit: () => { if (isLive || !canRender) close(); else commit(); },
       focus: () => { raiseEditor(editor); input.focus({ preventScroll: true }); }
     };
     openEditors.set(original, editor);
@@ -1567,7 +2417,19 @@
     editor.connector = tether.connector;
     raiseEditor(editor);
     input.focus({ preventScroll: true });
-    restore.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); revert(); });
+    copyBtn.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const text = input.value.trim();
+      if (!text) return;
+      void copyFormula(text).then(success => {
+        if (disposed) return;
+        clearTimeout(copyReset);
+        copyBtn.textContent = success ? "Copied" : "Failed";
+        copyReset = setTimeout(() => { if (!disposed) copyBtn.textContent = "Copy"; }, 950);
+      });
+    });
+    restore?.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); revert(); });
     renderBtn?.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); commit(); });
     closeBtn.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); close(); });
   }
@@ -1589,123 +2451,168 @@
     if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); editor.submit(); }
   }, true);
 
-  let longPressTimer = null;
-  let longPressed = false;
-  let preventNextClick = false;
-
-  function cancelLongPress() {
-    if (longPressTimer) {
-      clearTimeout(longPressTimer);
-      longPressTimer = null;
+  let suppressClickUntil = 0;
+  let suppressedNode = null;
+  const suppressNextClick = node => {
+    suppressClickUntil = Date.now() + 500;
+    suppressedNode = node;
+  };
+  const clearPressTimer = () => {
+    if (press?.timer) {
+      clearTimeout(press.timer);
+      press.timer = 0;
     }
-  }
+  };
 
   window.addEventListener("pointerdown", event => {
     const host = event.composedPath().find(node => editors.has(node));
-    if (host) raiseEditor(editors.get(host));
-    cancelLongPress();
-    longPressed = false;
-    if (event.pointerType === "touch") setHover(null);
-    if (event.button !== 0) {
-      press = null;
-      return;
+    if (host) { raiseEditor(editors.get(host)); return; }
+    if (suppressedNode && !suppressedNode.contains(element(event.composedPath()[0]))) {
+      suppressClickUntil = 0;
+      suppressedNode = null;
     }
-    const hit = clickedFormula(event);
-    press = {
-      id: event.pointerId,
-      pointerType: event.pointerType,
-      x: event.clientX,
-      y: event.clientY,
-      dragged: false,
-      hit
-    };
-    if (hit) {
-      const isTouch = event.pointerType === "touch" || event.pointerType === "pen";
-      const delay = isTouch ? 460 : 550;
-      longPressTimer = setTimeout(() => {
-        longPressTimer = null;
-        if (!press || press.dragged) return;
-        longPressed = true;
-        preventNextClick = true;
-        try {
-          if (typeof navigator.vibrate === "function") navigator.vibrate(35);
-        } catch {}
-        try {
-          const sel = window.getSelection();
-          if (sel && !sel.isCollapsed) sel.removeAllRanges();
-        } catch {}
-        editFormula(hit);
-      }, delay);
+    clearPressTimer();
+    if (event.button !== 0 && event.pointerType !== "touch") { press = null; return; }
+    const isTouch = event.pointerType === "touch";
+    const state = { id: event.pointerId, x: event.clientX, y: event.clientY, isTouch, dragged: false, longPressed: false, timer: 0 };
+    if (isTouch) {
+      const target = element(event.composedPath()[0]);
+      const node = mathAncestor(target);
+      if (node && !hasInlineSource(node)) watchSources();
+      const hit = node ? clickedFormula(event) : null;
+      if (hit) {
+        state.timer = setTimeout(() => {
+          state.timer = 0;
+          if (press !== state || state.dragged) return;
+          state.longPressed = true;
+          suppressNextClick(hit.node);
+          window.getSelection()?.removeAllRanges();
+          editFormula(hit);
+        }, 460);
+      }
     }
+    press = state;
   }, true);
 
   window.addEventListener("pointermove", event => {
+    if (!press && event.pointerType !== "touch") {
+      if (hovered && !hitVisualBox(hovered, event)) {
+        setHover(null);
+      } else if (!hovered) {
+        const target = element(event.composedPath()[0]);
+        const node = mathAncestor(target);
+        if (node && !blockedTarget(target) && hitVisualBox(node, event)) setHover(node);
+      }
+    }
     if (!press || event.pointerId !== press.id) return;
-    const dx = event.clientX - press.x;
-    const dy = event.clientY - press.y;
-    const isTouch = press.pointerType === "touch" || press.pointerType === "pen";
-    const threshold = isTouch ? 10 : 4;
-    if (Math.hypot(dx, dy) > threshold) {
+    const limit = press.isTouch ? 10 : 4;
+    if ((press.isTouch || (event.buttons & 1)) &&
+        (Math.abs(event.clientX - press.x) > limit || Math.abs(event.clientY - press.y) > limit)) {
       press.dragged = true;
-      cancelLongPress();
+      setHover(null);
+      clearPressTimer();
     }
   }, true);
 
-  window.addEventListener("pointerup", cancelLongPress, true);
-  window.addEventListener("pointercancel", () => {
-    cancelLongPress();
-    press = null;
-    longPressed = false;
+  window.addEventListener("pointerup", event => {
+    if (press && event.pointerId === press.id) {
+      clearPressTimer();
+      const ended = press;
+      setTimeout(() => { if (press === ended) press = null; }, 0);
+    }
   }, true);
 
-  window.addEventListener("scroll", () => {
-    cancelLongPress();
-    if (press) press.dragged = true;
-  }, { passive: true, capture: true });
+  window.addEventListener("pointercancel", () => {
+    clearPressTimer();
+    press = null;
+  }, true);
 
   window.addEventListener("click", event => {
-    cancelLongPress();
-    if (preventNextClick || longPressed) {
-      preventNextClick = false;
-      longPressed = false;
-      press = null;
+    const gesture = press;
+    clearPressTimer();
+    press = null;
+    const target = element(event.composedPath()[0]);
+    if (gesture?.longPressed || (Date.now() < suppressClickUntil && (!suppressedNode || suppressedNode.contains(target)))) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
     }
-    const gesture = press;
-    press = null;
-    if (event.button !== 0 || event.detail > 1 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.button !== 0 || event.detail > 1 || event.ctrlKey || event.metaKey || event.shiftKey) return;
     // Finishing a text selection must not overwrite the clipboard.
     if (gesture?.dragged || (!gesture && !window.getSelection()?.isCollapsed)) return;
-    const hit = gesture?.hit || clickedFormula(event);
+    const hit = clickedFormula(event);
     if (!hit) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    void copyFormula(hit.math.tex).then(success => feedback(hit.node, success ? "Copied!" : "复制失败"));
+    const text = event.altKey ? delimit(hit.math).text : hit.math.tex;
+    const label = event.altKey ? (hit.math.display ? "Copied $$...$$" : "Copied $...$") : "Copied!";
+    void copyFormula(text).then(success => feedback(hit.node, success ? label : "Copy failed"));
   }, true);
+
+  function selectionCovers(node) {
+    const selection = window.getSelection();
+    if (!selection || selection.isCollapsed || !selection.rangeCount) return false;
+    for (let i = 0; i < selection.rangeCount; i++) {
+      if (rangeIntersects(selection.getRangeAt(i), node)) return true;
+    }
+    return false;
+  }
 
   window.addEventListener("contextmenu", event => {
-    cancelLongPress();
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const hit = clickedFormula(event);
-    if (hit) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      preventNextClick = true;
-      try {
-        const sel = window.getSelection();
-        if (sel && !sel.isCollapsed) sel.removeAllRanges();
-      } catch {}
-      if (!longPressed) {
-        longPressed = true;
-        editFormula(hit);
-      }
-    } else if (longPressed || preventNextClick) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
+    if (!hit || selectionCovers(hit.node)) return;
+    clearPressTimer();
+    if (press) {
+      press.longPressed = true;
+      suppressNextClick(hit.node);
     }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.getSelection()?.removeAllRanges();
+    editFormula(hit);
   }, true);
 
+  // Selection without formulas returns to native copy. A selection that
+  // contains formulas is written as Markdown: headings, emphasis, code, links,
+  // lists and quotes stay, and formulas become $...$ or $$...$$.
+  function rangeIntersects(range, node) {
+    if (range.intersectsNode(node)) return true;
+    let current = node;
+    while (current) {
+      const tree = current.getRootNode?.();
+      if (!(tree instanceof ShadowRoot)) return false;
+      if (hostCovered(range, tree.host)) return true;
+      current = tree.host;
+    }
+    return false;
+  }
+
+  function hostCovered(range, host) {
+    if (!host?.shadowRoot) return false;
+    try {
+      const hostRange = document.createRange();
+      hostRange.selectNode(host);
+      return range.compareBoundaryPoints(Range.START_TO_START, hostRange) <= 0 &&
+        range.compareBoundaryPoints(Range.END_TO_END, hostRange) >= 0;
+    } catch {
+      return false;
+    }
+  }
+
+  function containsMath(range, root) {
+    if (root.nodeType === Node.ELEMENT_NODE && root.matches(MATH)) return true;
+    if (root.shadowRoot && rangeIntersects(range, root) && containsMath(range, root.shadowRoot)) return true;
+    const accept = NodeFilter.FILTER_ACCEPT ?? 1;
+    const reject = NodeFilter.FILTER_REJECT ?? 2;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, node => (rangeIntersects(range, node) ? accept : reject));
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!rangeIntersects(range, node)) continue;
+      if (node.matches(MATH)) return true;
+      if (node.shadowRoot && containsMath(range, node.shadowRoot)) return true;
+    }
+    return false;
+  }
   function serialize(range, root, items) {
     let text = "";
     let count = 0, total = 0;
@@ -1728,8 +2635,120 @@
       text += value;
     }
 
-    function visit(node, whiteSpace = "normal") {
-      if (!range.intersectsNode(node)) return;
+    function capture(produce) {
+      const saved = text;
+      text = "";
+      produce();
+      const captured = text;
+      text = saved;
+      return captured;
+    }
+
+    function className(node) {
+      return typeof node.className === "string" ? node.className : [...(node.classList || [])].join(" ");
+    }
+
+    function destination(href) {
+      return /[\s)]/.test(href) ? `<${href.replaceAll(">", "%3E")}>` : href;
+    }
+
+    function tickWrap(value) {
+      if (!value) return "";
+      let size = 1;
+      while (value.includes("`".repeat(size))) size++;
+      const ticks = "`".repeat(size);
+      const pad = /^`|`$|^ | $/.test(value) ? " " : "";
+      return ticks + pad + value + pad + ticks;
+    }
+
+    function wrapMark(mark, chunk) {
+      const match = chunk.match(/^(\s*)([\s\S]*?)(\s*)$/);
+      if (!match?.[2]) return chunk;
+      return match[1] + mark + match[2] + mark + match[3];
+    }
+
+    function inlineMark(node) {
+      const name = node.localName;
+      if (name === "strong" || name === "b") return "**";
+      if (name === "em" || name === "i") return "*";
+      if (name === "del" || name === "s" || name === "strike") return "~~";
+      if (name !== "span") return "";
+      const tokens = new Set(className(node).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+      if (tokens.has("bold") || tokens.has("strong")) return "**";
+      if (tokens.has("italic")) return "*";
+      if (tokens.has("strikethrough") || tokens.has("strike") || tokens.has("linethrough")) return "~~";
+      return "";
+    }
+
+    function codeLanguage(node) {
+      const bits = [className(node)];
+      for (const child of node.children || []) if (child.localName === "code") bits.push(className(child));
+      const match = bits.join(" ").match(/(?:^|\s)(?:language|lang)-(\S+)/);
+      return match ? match[1] : "";
+    }
+
+    function listDepth(node) {
+      let depth = 0;
+      for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+        if (parent.localName === "ul" || parent.localName === "ol") depth++;
+      }
+      return Math.max(0, depth - 1);
+    }
+
+    function listMarker(node) {
+      const list = node.parentElement;
+      let marker = "- ";
+      if (list?.localName !== "ol" && list?.localName !== "ul") return marker;
+      if (list.localName === "ol") {
+        const start = Number.parseInt(list.getAttribute("start") ?? "1", 10);
+        let index = 0;
+        for (let previous = node.previousElementSibling; previous; previous = previous.previousElementSibling) {
+          if (previous.localName === "li") index++;
+        }
+        const value = Number.parseInt(node.getAttribute("value") ?? "", 10);
+        marker = `${Number.isFinite(value) ? value : (Number.isFinite(start) ? start : 1) + index}. `;
+      }
+      const box = node.firstElementChild ?? node.children?.[0];
+      if (box?.localName === "input" && (box.getAttribute("type") || box.type) === "checkbox") {
+        marker += box.checked ? "[x] " : "[ ] ";
+      }
+      return marker;
+    }
+
+    function markdownTable(node) {
+      const rows = [];
+      const walk = parent => {
+        for (const child of parent.children || []) {
+          if (!rangeIntersects(range, child)) continue;
+          if (child.localName === "tr") rows.push(child);
+          else if (/^(thead|tbody|tfoot)$/.test(child.localName)) walk(child);
+        }
+      };
+      walk(node);
+      const rendered = rows.map(row => [...(row.children || [])]
+        .filter(cell => cell.localName === "td" || cell.localName === "th")
+        .map(cell => capture(() => walkChildren(cell, "normal", false)).replace(/\|/g, "\\|").replace(/\s+/g, " ").trim()));
+      if (!rendered.length) return "";
+      const width = Math.max(0, ...rendered.map(row => row.length));
+      if (!width) return "";
+      const pad = row => {
+        const cells = row.slice();
+        while (cells.length < width) cells.push("");
+        return `| ${cells.join(" | ")} |`;
+      };
+      return [pad(rendered[0]), `| ${Array(width).fill("---").join(" | ")} |`, ...rendered.slice(1).map(pad)]
+        .filter(Boolean).join("\n");
+    }
+
+    function walkChildren(node, whiteSpace, literal) {
+      for (const child of node.childNodes) visit(child, whiteSpace, literal);
+      if (node.shadowRoot && rangeIntersects(range, node)) {
+        for (const child of node.shadowRoot.childNodes) visit(child, whiteSpace, literal);
+      }
+    }
+
+    function visit(node, whiteSpace = "normal", literal = false) {
+      if (!rangeIntersects(range, node)) return;
       if (node.nodeType === Node.TEXT_NODE) {
         const from = node === range.startContainer ? range.startOffset : 0;
         const to = node === range.endContainer ? range.endOffset : node.length;
@@ -1737,7 +2756,7 @@
         return;
       }
       if (node.nodeType !== Node.ELEMENT_NODE ||
-          node.matches(`${SKIP},${EDITOR},button,.latex-copy-editor,.latex-copy-toast,[aria-hidden="true"]`) ||
+          node.matches(`${IGNORE_UI},[aria-hidden="true"]`) ||
           node.hidden) return;
       const style = getComputedStyle(node);
       if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse") return;
@@ -1762,28 +2781,88 @@
         text += "\n";
         return;
       }
-      const block = /^(block|flow-root|list-item|flex|grid|table|table-row|table-caption)$/.test(style.display);
-      const spacing = /^(p|h[1-6]|blockquote|pre)$/.test(node.localName) ? 2 : 1;
-      if (block) line(spacing);
-      if (node.localName === "li") {
-        const list = node.parentElement;
-        if (list?.localName === "ol" || list?.localName === "ul") {
-          let marker = "- ";
-          if (list.localName === "ol") {
-            const start = Number.parseInt(list.getAttribute("start") ?? "1", 10);
-            let index = 0;
-            for (let previous = node.previousElementSibling; previous; previous = previous.previousElementSibling) {
-              if (previous.localName === "li") index++;
-            }
-            const value = Number.parseInt(node.getAttribute("value") ?? "", 10);
-            marker = `${Number.isFinite(value) ? value : (Number.isFinite(start) ? start : 1) + index}. `;
-          }
-          text += marker;
-          const box = node.firstElementChild;
-          if (box?.matches('input[type="checkbox"]')) text += box.checked ? "[x] " : "[ ] ";
+      if (literal) {
+        walkChildren(node, whiteSpace, true);
+        return;
+      }
+
+      const name = node.localName;
+      if (name === "hr") {
+        line(2);
+        text += "---";
+        line(2);
+        return;
+      }
+      if (name === "img") {
+        const src = node.getAttribute("src") || "";
+        if (!src || (src.startsWith("data:") && src.length > 180)) return;
+        text += `![${(node.getAttribute("alt") || "").replace(/]/g, "\\]")}](${destination(src)})`;
+        return;
+      }
+      if (name === "pre") {
+        const body = capture(() => walkChildren(node, "pre", true)).replace(/^\n+/, "").replace(/\n+$/, "");
+        let size = 3;
+        for (const m of body.matchAll(/`+/g)) size = Math.max(size, m[0].length + 1);
+        const fence = "`".repeat(size);
+        line(2);
+        text += fence + codeLanguage(node) + "\n" + body + "\n" + fence;
+        line(2);
+        return;
+      }
+      if (name === "code") {
+        const spacing = /^(pre|pre-wrap|break-spaces)$/.test(style.whiteSpace) ? style.whiteSpace : "normal";
+        text += tickWrap(capture(() => walkChildren(node, spacing, true)).replace(/^\n+/, "").replace(/\n+$/, ""));
+        return;
+      }
+      if (name === "table") {
+        const table = markdownTable(node);
+        if (!table) return;
+        line(2);
+        text += table;
+        line(2);
+        return;
+      }
+      if (name === "blockquote") {
+        const inner = capture(() => walkChildren(node, style.whiteSpace, false)).replace(/^\n+/, "").replace(/\n+$/, "");
+        if (!inner) return;
+        line(2);
+        text += inner.split("\n").map(part => part ? `> ${part}` : ">").join("\n");
+        line(2);
+        return;
+      }
+      if (/^h[1-6]$/.test(name)) {
+        const inner = capture(() => walkChildren(node, style.whiteSpace, false)).replace(/^\s+/, "").replace(/\s+$/, "");
+        if (!inner) return;
+        line(2);
+        text += `${"#".repeat(Number(name[1]))} ${inner}`;
+        line(2);
+        return;
+      }
+      if (name === "a") {
+        const href = node.getAttribute("href");
+        if (href && !/^\s*javascript:/i.test(href)) {
+          const inner = capture(() => walkChildren(node, style.whiteSpace, false)).replace(/\s+/g, " ").trim();
+          text += `[${(inner || href).replace(/\\/g, "\\\\").replace(/]/g, "\\]")}](${destination(href)})`;
+          return;
         }
       }
-      for (const child of node.childNodes) visit(child, style.whiteSpace);
+      if (name === "li") {
+        const inner = capture(() => walkChildren(node, style.whiteSpace, false)).replace(/^\n+/, "").replace(/\n+$/, "");
+        line(1);
+        text += "  ".repeat(listDepth(node)) + listMarker(node) + inner;
+        line(1);
+        return;
+      }
+      const mark = inlineMark(node);
+      if (mark) {
+        text += wrapMark(mark, capture(() => walkChildren(node, style.whiteSpace, false)));
+        return;
+      }
+
+      const block = /^(block|flow-root|list-item|flex|grid|table|table-row|table-caption)$/.test(style.display);
+      const spacing = name === "p" ? 2 : 1;
+      if (block) line(spacing);
+      walkChildren(node, style.whiteSpace, false);
       if (block) line(spacing);
       if (style.display === "table-cell") text += "\t";
     }
@@ -1807,11 +2886,18 @@
     if (!selection || selection.isCollapsed || !selection.rangeCount) return;
     const chunks = [];
     let count = 0, total = 0;
+    const targets = [];
+    let hasMath = false;
     try {
       for (let i = 0; i < selection.rangeCount; i++) {
         const range = selection.getRangeAt(i);
         const root = selectionRoot(range);
         if (!root || root.closest(EDITOR) || root.isContentEditable) return;
+        if (!hasMath && containsMath(range, root)) hasMath = true;
+        targets.push([range, root]);
+      }
+      if (!hasMath) return;
+      for (const [range, root] of targets) {
         const result = serialize(range, root, mathJaxItems(root));
         chunks.push(result.text);
         count += result.count;
@@ -1823,7 +2909,9 @@
       event.clipboardData.clearData();
       event.clipboardData.setData("text/plain", chunks.join("\n\n"));
       event.preventDefault();
-      // Keep page copy handlers from adding the rendered math a second time.
+      // Page handlers run later on document and would replace this Markdown
+      // with the rendered glyphs.
+      event.stopPropagation();
       event.stopImmediatePropagation();
     } catch {
       // An unsupported page keeps the browser's normal copy behavior.
@@ -1841,15 +2929,16 @@
 
   // Optional hook for the local Node fixtures. It is inert unless a test page
   // installs the callback before this script runs.
-  if (typeof globalThis.__latexCopyTestHook === "function") {
-    globalThis.__latexCopyTestHook({ markdownMath, pageSignature, sourceSignature });
+  if (typeof globalThis.__texpeelTestHook === "function") {
+    globalThis.__texpeelTestHook({ markdownMath, pageSignature, sourceSignature, normalize, delimit, chooseOwnerSource, katexApi, katexMarkupSafe, mathJaxApi, mathJaxNodeSafe, rememberMathJax2, queueMathJax2Text, renderEdited, holdEdited, editHolds, frameworkReset, elementClipsOverflow, hasInlineSource, needsPageSources, scriptMarkdown, darkTheme, containsMath, serialize, visualRect, hitVisualBox, macrosFor, formatRenderError });
   }
 
-  // Close open formula editor panels and clear hover on Material for MkDocs instant loading
+  // Material for MkDocs instant loading swaps the article without unloading
+  // this script. Drop editors and the hover box that still point at the old page.
   if (typeof window.document$ !== "undefined" && typeof window.document$.subscribe === "function") {
     window.document$.subscribe(() => {
       for (const editor of [...openEditors.values()]) {
-        try { editor.close(); } catch {}
+        try { editor.close(); } catch { /* The panel may already be detached. */ }
       }
       setHover(null);
     });
