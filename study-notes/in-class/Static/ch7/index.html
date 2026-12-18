@@ -5264,7 +5264,45 @@
 <li><span class="arithmatex">\(F\)</span> ~ Fields，字段集合</li>
 <li><span class="arithmatex">\(O\)</span> ~ Objects，抽象对象集合（进行了堆抽象）</li>
 </ul>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-16"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-16T19:13:27.379894+08:00">2026-12-16</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-18"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-18T14:28:15.049674+08:00">2026-12-18</time></span></div></div></div>
+<p>比如</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">class</span> <span class="nc">A</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">A</span><span class="w"> </span><span class="n">f</span><span class="p">;</span>
+<span class="w">    </span><span class="n">A</span><span class="w"> </span><span class="n">g</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">A</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">A</span><span class="p">();</span><span class="w">    </span><span class="c1">// o1</span>
+<span class="w">    </span><span class="n">A</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">A</span><span class="p">();</span><span class="w">    </span><span class="c1">// o2</span>
+<span class="w">    </span><span class="n">A</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="n">x</span><span class="p">.</span><span class="na">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<div class="arithmatex">\[
+V=\{x,y,z\}
+\\
+F=\{f,g\}
+\\
+O=\{o_1,o_2\}
+\]</div>
+<p>为了描述不同分配点下各自的字段，我们用笛卡尔积表示抽象对象的实例字段</p>
+<div class="arithmatex">\[
+o_i.f\in O\times F
+\]</div>
+<p>最终，我们可以完整的表示 Pointer 集合</p>
+<div class="arithmatex">\[
+Pointer = \underbrace{V\vphantom{(}}_{\text{Variables}} \cup \underbrace{(O \times F)}_{\text{Instance Fields}}
+\]</div>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-16"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-16T19:13:27.379894+08:00">2026-12-16</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-18"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-18T14:39:05.630345+08:00">2026-12-18</time></span></div></div></div>
 
 
 

@@ -5703,11 +5703,11 @@ MayAlias(p,q)
 </code></pre></div></td></tr></tbody></table></div>
 <p>由于循环与递归的存在，静态分析阶段通常无法为对象数量确定一个有限的上界，因为它的执行次数不固定。如果我们尝试为每一个运行时对象都建立一个独立的 Points-to Relation，那么状态空间可能会爆炸</p>
 <p>因此我们需要堆抽象，将数量可能无界的具体对象抽象为有限数量的抽象对象</p>
-<p>对于这门课的选择，我们将每一个对象分配点（Allocation Site）对应一个抽象对象，该分配点在运行时创建的所有具体对象都由这个抽象对象 <span class="arithmatex">\(o_1\)</span> 表示
-$$
-pt(a)={o_1}
-$$
-Allocation-site Abstraction 只对相同分配点创建的对象合并</p>
+<p>对于这门课的选择，我们将每一个对象分配点（Allocation Site）对应一个抽象对象，该分配点在运行时创建的所有具体对象都由这个抽象对象 <span class="arithmatex">\(o_1\)</span> 表示</p>
+<div class="arithmatex">\[
+pt(a)=\{o_1\}
+\]</div>
+<p>Allocation-site Abstraction 只对相同分配点创建的对象合并</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="mi">1</span><span class="w">  </span><span class="n">A</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">A</span><span class="p">();</span>
@@ -5753,15 +5753,15 @@ Allocation-site Abstraction 只对相同分配点创建的对象合并</p>
 <span class="p">}</span>
 </code></pre></div></td></tr></tbody></table></div>
 <p>如果上下文不敏感的话，<span class="arithmatex">\(pt(x)=pt(y)=\{o_1,o_2\}\)</span>，因为此时两个实参 <span class="arithmatex">\(a,b\)</span> 都传播给同一个形参 <span class="arithmatex">\(p\)</span>，没有根据上下文进行额外的区分，而 <span class="arithmatex">\(pt(p)=pt(a)\cup pt(b)=\{o_1,o_2\}\)</span></p>
-<p>引入上下文敏感后，我们可以使用 Call Site 作为上下文
-$$
-pt(cs_1:p)={o_1},\; pt(cs_2:p)={o_2}
-$$
-这样我们就可以区分 <span class="arithmatex">\(pt(x)=\{o_1\},\; pt(y)=\{o_2\}\)</span> 了</p>
+<p>引入上下文敏感后，我们可以使用 Call Site 作为上下文</p>
+<div class="arithmatex">\[
+pt(cs_1:p)=\{o_1\},\; pt(cs_2:p)=\{o_2\}
+\]</div>
+<p>这样我们就可以区分 <span class="arithmatex">\(pt(x)=\{o_1\},\; pt(y)=\{o_2\}\)</span> 了</p>
 <h3 id="flow-sensitivity">Flow Sensitivity</h3>
 <p>之前所提到的所有数据流分析，都是 Flow-Sensitive 的，因为它们在每一个程序点维护不同的分析状态（比如 IN/OUT）</p>
 <p>对于流敏感的指针分析，指向集合可以表示为 <span class="arithmatex">\(pt_n(p)\)</span>，表示在程序点 <span class="arithmatex">\(n\)</span>，指针 <span class="arithmatex">\(p\)</span> 可能指向的对象；相对的，流不敏感分析只把程序看作语句的集合，只维护一份全局的 Points-to Relations <span class="arithmatex">\(pt(p)\)</span></p>
-<p>比如 </p>
+<p>比如</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
@@ -5880,7 +5880,7 @@ $$
 </tbody>
 </table>
 <p>即使是更复杂的语句，我们也可以通过转化为若干条 3AC，归约到上面五种类型</p>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-17"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-17T23:46:58.782350+08:00">2026-12-17</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-18"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-18T14:28:26.367857+08:00">2026-12-18</time></span></div></div></div>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-17"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-17T23:46:58.782350+08:00">2026-12-17</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-18"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-18T14:39:01.468262+08:00">2026-12-18</time></span></div></div></div>
 
 
 
