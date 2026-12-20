@@ -5710,9 +5710,9 @@
 </details>
 <p>上下文切换是操作系统保存当前进程的状态，并恢复另一个进程状态的过程，目的是实现并发效果。下图表示的就是通过 shell 运行 hello 程序时，hello 程序和 shell 程序的系统上下文切换</p>
 <p><a class="glightbox" data-type="image" data-width="80%" data-height="auto" href="../images/image-20251226200313804.png" data-desc-position="bottom"><img alt="image-20251226200313804" src="../images/image-20251226200313804.png"></a></p>
-<p>在一个进程的完整生命周期中，运行时消耗的时间可以分为用户时间和系统时间，分别代表在用户态执行代码的时间和在系统态执行代码的时间，加和在一起为实际时间 / 挂钟时间。</p>
+<p>在一个进程的完整生命周期中，CPU 运行消耗的时间可以分为用户时间和系统时间，分别代表在用户态执行代码的时间和在内核态执行代码的时间（二者之和为 CPU 时间；实际时间 / 挂钟时间 <code>real</code> 还受等待 I/O、调度阻塞及多核并行的影响，并不一定等于二者之和）。</p>
 <blockquote>
-<p>比如之后我们会提到 <code>printf</code> 函数调用，<code>printf</code> 调用系统函数 <code>write</code> 期间属于用户时间，而从 <code>write</code> 函数执行 <code>int $0x80</code>，切换到内核态执行 <code>syscall</code> 等指令开始，这部分时间属于系统时间</p>
+<p>比如之后我们会提到 <code>printf</code> 函数调用，<code>printf</code> 调用封装函数 <code>write</code> 期间属于用户时间，而从 <code>write</code> 执行 <code>int $0x80</code>（x86-64 下为 <code>syscall</code>）陷入内核态执行系统调用处理程序开始，这部分时间属于系统时间</p>
 <p>可以使用 <code>time ./program</code> 指令获取这三种时间（图中演示的是朴素实现的求斐波那契数列的第 10w 项并取模，这是一个用户时间远大于系统时间的计算密集型程序）</p>
 <p><a class="glightbox" data-type="image" data-width="80%" data-height="auto" href="../images/image-20251226204901531.png" data-desc-position="bottom"><img alt="image-20251226204901531" src="../images/image-20251226204901531.png"></a></p>
 </blockquote>
@@ -5830,7 +5830,7 @@
 <p>程序状态字保存程序的运行状态，存放在程序状态字寄存器 PSWR 中，比如 IA-32 的 PSWR 就是 EFLAGS。</p>
 <p>对于支持嵌套处理的处理器，断点和程序状态字存储在栈上，否则存入特定的寄存器中</p>
 <blockquote>
-<p>关中断（仅中断，不包括异常）</p>
+<p>关中断（取决于是否使用中断门，部分异常如缺页也会使用中断门）</p>
 </blockquote>
 <p>中断使能位指示当前是否接受新的（可屏蔽）中断响应，对于 IA-32，中断使能位为 <code>EFLAGS.IF</code>。当 <code>IF = 0</code> 时表示关中断，当 <code>IF = 1</code> 时表示开中断</p>
 <p>为了避免在处理已有中断时被新的中断打扰，我们需要在接手当前中断后关中断，来”专心完成这一件事“</p>
@@ -5883,7 +5883,7 @@
 </details>
 <p>门描述符分为中断门描述符、陷阱门描述符、任务门描述符</p>
 <blockquote>
-<p>其中陷阱门描述符对故障都使用，任务门描述符只在双重故障发生时使用</p>
+<p>其中故障多使用陷阱门描述符（部分如缺页故障使用中断门），任务门描述符只在双重故障发生时使用</p>
 </blockquote>
 <p><a class="glightbox" data-type="image" data-width="80%" data-height="auto" href="../images/image-20251227154951061.png" data-desc-position="bottom"><img alt="image-20251227154951061" src="../images/image-20251227154951061.png"></a></p>
 <p>P = Present，Linux 总会置为 1</p>
@@ -6034,8 +6034,8 @@
 <span class="w">    </span><span class="n">raise_intr</span><span class="p">(</span><span class="n">intr_no</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></tbody></table></div>
-<p>接下来 NEMU 进入内核态，这里 NEMU 简化了这一实现，<strong>对于真实的 IA-32，我们从用户态切换到内核态需要额外处理，用 MSR 寄存器存放内核代码段的 CS、EIP、ESP</strong></p>
-<p>在 <code>do_irq.S</code> 中，我们为每一个中断号定义了一个入口，其中 <strong><code>int $0x80</code> 调用系统服务对应的是 <code>versys</code> 入口</strong>：</p>
+<p>接下来 NEMU 进入内核态，这里 NEMU 简化了这一实现，<strong>对于真实的 IA-32，<code>int $0x80</code> 从用户态切换到内核态需从 IDT 获取内核 CS/EIP、从 TSS 获取内核 SS/ESP（MSR 寄存器用于 <code>sysenter</code> 快速系统调用）</strong></p>
+<p>在 <code>do_irq.S</code> 中，我们为每一个中断号定义了一个入口，其中 <strong><code>int $0x80</code> 调用系统服务对应的是 <code>vecsys</code> 入口</strong>：</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>

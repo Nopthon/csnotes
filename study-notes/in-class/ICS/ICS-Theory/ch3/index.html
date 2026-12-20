@@ -5909,7 +5909,7 @@
 </ul>
 </li>
 <li>对齐指示符：确保数据或代码在内存中满足特定的地址对齐要求<ul>
-<li><code>.align m</code> <code>.balign n</code> 表示从此处开始内存按照 <span class="arithmatex">\(2^m\)</span> / <span class="arithmatex">\(n\)</span> 字节对齐</li>
+<li><code>.align n</code>（x86 GAS 中按 <span class="arithmatex">\(n\)</span> 字节对齐；按 <span class="arithmatex">\(2^m\)</span> 字节对齐用 <code>.p2align m</code>）、<code>.balign n</code> 表示从此处开始内存按指定字节对齐</li>
 </ul>
 </li>
 </ul>
@@ -5921,7 +5921,7 @@
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">};</span>
 <span class="k">volatile</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">1.0</span><span class="p">};</span>
 </code></pre></div></td></tr></tbody></table></div>
-<p>其中 <code>a</code> 和 <code>b</code> 本质都是指针，存入 <code>.data</code> 段；初始值 <code>1</code> 存入 <code>.data</code> 段，但是初始值 <code>1.0</code> 字面量会被存入 <code>.rodata</code> 段，原因是整数常量在汇编中可以立即数嵌入指令，而 double 常量通常不能直接嵌入，需要单独存储。</p>
+<p><code>a</code> 和 <code>b</code> 是数组对象（不是指针）：若为全局变量，初始值 <code>1</code> 和 <code>1.0</code> 均直接存入 <code>.data</code> 段；若为函数内局部变量，数组分配在栈上，初始化 <code>1</code> 以立即数嵌入指令，而 <code>1.0</code> 字面量会被存入 <code>.rodata</code> 段再加载，原因是 double 常量通常不能直接作为立即数嵌入指令。</p>
 </details>
 <p><br></p>
 <h2 id="_2">汇编格式</h2>
@@ -6274,7 +6274,7 @@
 <p><br></p>
 <p>IA-32 的 6 个段寄存器都是 16 位，CPU 借助段寄存器的内容与寻址方式获取有效地址，最终生成操作数的存储地址。不同的段寄存器有不同的内部作用，并且实模式和保护模式下，段寄存器的作用不一样，之后也会说明</p>
 <p><a class="glightbox" data-type="image" data-width="80%" data-height="auto" href="../images/image-20251219230438937.png" data-desc-position="bottom"><img alt="image-20251219230438937" src="../images/image-20251219230438937.png"></a></p>
-<p>在 x86-64 中，CS/SS/DS/ES 被废弃使用，因为取消了内存的分段模型；FS/GS 只在部分情况下作为基址寄存器使用，比如<a href="https://learn.microsoft.com/zh-cn/cpp/parallel/thread-local-storage-tls?view=msvc-170">线程本地存储 (TLS)</a>，用于为多线程进程中的每个线程分配特定于线程的数据存储位置</p>
+<p>在 x86-64 中，DS/ES/SS 的段基址与界限被忽略（CS 仍用于指示运行模式和当前特权级 CPL）；FS/GS 只在部分情况下作为基址寄存器使用，比如<a href="https://learn.microsoft.com/zh-cn/cpp/parallel/thread-local-storage-tls?view=msvc-170">线程本地存储 (TLS)</a>，用于为多线程进程中的每个线程分配特定于线程的数据存储位置</p>
 <p><br></p>
 <h3 id="_6">浮点寄存器栈 &amp; 多媒体扩展寄存器组</h3>
 <p>IA-32 的浮点处理架构有两种：</p>
@@ -6334,14 +6334,13 @@
 <p>我们考虑实模式下的段式虚拟存储机制：</p>
 <p>每个段的大小（最大地址空间）固定为 64 KB，物理地址 = 段地址 × 16 + 偏移地址，其中段地址存储在对应的段寄存器（比如 CS 是代码段寄存器，SS 是堆栈段寄存器），偏移地址由其他寄存器提供</p>
 <div class="admonition quote">
-<p class="admonition-title">对段地址 × 16 ，也就是 &lt;&lt; 4，使得获得的地址可以扩展为 20 位，其他寄存器提供低 4 位</p>
+<p class="admonition-title">对段地址 × 16 ，也就是 &lt;&lt; 4，扩展为 20 位后再与 16 位偏移寄存器相加</p>
 </div>
 <blockquote>
 <p>举例：取指令操作，指令的物理地址为 CS * 16 + IP</p>
 <p>数据读写操作，操作数的物理地址为 DS * 16 + 指令本身给出的地址（也就是上文基础寻址方式得到的地址），即有效地址</p>
 <p>栈上 push/pop 操作，栈的物理地址 SS * 16  + SP</p>
 </blockquote>
-<p>需要注意的是：上面的段寄存器</p>
 <h3 id="_10">保护模式</h3>
 <p>为了实现在多任务模式下，将不同任务使用的虚拟存储空间进行完全隔离，80286 之后的系统会在实模式完成初始化后切换到保护模式。保护模式下处理器采用虚拟存储管理方式，这个之后再说</p>
 <p><br></p>
@@ -6461,12 +6460,12 @@
 <p>jmp 是无条件跳转</p>
 <p><a class="glightbox" data-type="image" data-width="80%" data-height="auto" href="../images/image-20251220190607236.png" data-desc-position="bottom"><img alt="image-20251220190607236" src="../images/image-20251220190607236.png"></a></p>
 <p>通常结合 <code>cmp b, a</code> 指令使用，注意 <code>cmp</code> 运算的是目的操作数 - 源操作数，所以我交换了 <code>a</code> 和 <code>b</code> 的位置，这样就符合上表的内容了</p>
-<p>对于无符号整数，我们通过助记符第二个字母为 a / b 表示 a / b 是二者更大的</p>
+<p>对于无符号整数，我们通过助记符第二个字母为 a / b 表示高于（above）或低于（below）</p>
 <p>对于有符号整数，我们通过助记符第二个字母为 g / l 表示 a 比 b 更大（greater）或更小（less）</p>
 <p>助记符第三个字母 e 表示是否加等号</p>
 <h3 id="_18">条件指令</h3>
 <p>除了条件跳转指令，还有其他常用的条件指令</p>
-<p>条件设置指令 <code>set__</code> 指定将一个通用寄存器的值设置为 1 / 0，其助记符后两个字母的设置与 <code>j</code> 系列指令一样</p>
+<p>条件设置指令 <code>set__</code> 将一个 8 位寄存器或 1 字节内存单元设置为 1 / 0（不清零寄存器高位），其条件后缀的设置与 <code>j</code> 系列指令一样</p>
 <p>条件传送指令 <code>cmov__</code> 相当于为传输指令添加了条件操作，要求目的操作数必须是 16/32/64 位寄存器（因为 <code>cmov</code> 指令没有了大小后缀，因此只能由寄存器大小来辅助判断操作数大小）</p>
 <h3 id="_19">其他指令</h3>
 <p><code>call</code> 指令也是无条件跳转，其先将当前的 EIP / RIP 的内容（下一条指令的地址）入栈，然后将被调用的子函数的地址写入 EIP / RIP，相当于 C 语言调用子函数</p>

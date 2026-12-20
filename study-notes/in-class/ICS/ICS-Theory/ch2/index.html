@@ -5666,7 +5666,7 @@
 \]</div>
 <h3 id="r_1">十进制转 R 进制</h3>
 <p>对于整数部分，不断将整数除以 R，取得的余数从低位到高位排列，保留商继续计算，直到商为 0</p>
-<p>对于小数部分，不断将整数乘以 R，取得的整数从高位到低位排列，保留小数部分继续计算，直到小数部分为 0</p>
+<p>对于小数部分，不断将小数乘以 R，取得的整数从高位到低位排列，保留小数部分继续计算，直到小数部分为 0</p>
 <p>比如：<span class="arithmatex">\(({123.45})_{10}\)</span> 拆分为整数部分 <span class="arithmatex">\(123\)</span> 和小数部分 <span class="arithmatex">\(0.45\)</span></p>
 <div class="arithmatex">\[
 123 \div 2 = 61 \cdots {{\color{orange}1}} \newline
@@ -5688,7 +5688,7 @@
 0.80 \times 2 = {\color{orange}1} + 0.60 \newline
 \cdots\;\cdots
 \]</div>
-<p>因此 <span class="arithmatex">\(0.45 = 01\overline{1100}\)</span>，其中 <span class="arithmatex">\(\overline{1100}\)</span> 是无限循环小数的循环节</p>
+<p>因此 <span class="arithmatex">\(0.45 = 0.01\overline{1100}\)</span>，其中 <span class="arithmatex">\(\overline{1100}\)</span> 是无限循环小数的循环节</p>
 <p>最终得到 <span class="arithmatex">\(123.45 = (1111011.01\overline{1100})_2\)</span> </p>
 <h3 id="leftrightarrow">二进制 <span class="arithmatex">\(\leftrightarrow\)</span> 十六进制</h3>
 <p>按照 “四位二进制数 = 一位十六进制数” 的方式进行转换即可，注意二进制转换为十六进制时，对于不满四位的部分，整数部分向高位补零，小数部分向低位补零</p>
@@ -5747,7 +5747,7 @@ Value = (-1)^s \times (1 + F) \times 2^{E - bias},\quad bias = 127
 <p>原码通常用于浮点数的尾数部分</p>
 <p><strong>2- 补码</strong></p>
 <p>由符号位后跟真值的模 <span class="arithmatex">\(2^n\)</span> 补码构成（因此同一个真值在不同位数的补码表示中对应的机器数可能不同）。C 语言的整型数据的存储方式就是补码</p>
-<p>从数值计算上简单来说：正数的补码与原码相同，负数的补码是取绝对值的原码取反后加 1，并且对补码还原为原码，同样是进行一次“<strong>取反加一</strong>”操作</p>
+<p>从数值计算上简单来说：正数的补码与原码相同，负数的补码是原码符号位不变、数值位取反后加 1，并且对负数补码还原为原码，同样是保持符号位不变、数值位进行一次“<strong>取反加一</strong>”操作</p>
 <div class="admonition example">
 <p class="admonition-title">比如：<span class="arithmatex">\(-5\)</span> 转二进制 <span class="arithmatex">\((10000101)_{2}\)</span>，对数值位取反 <span class="arithmatex">\((11111010)_{2}\)</span> 加一 <span class="arithmatex">\((11111011)_{2}\)</span> 得到补码</p>
 </div>
@@ -5849,7 +5849,7 @@ Value = (-1)^s \times (1 + F) \times 2^{E - bias},\quad bias = 127
 <tr>
 <td style="text-align: left;">Gb/s</td>
 <td style="text-align: left;">Gbps</td>
-<td style="text-align: left;"><span class="arithmatex">\(10^7\)</span> bps</td>
+<td style="text-align: left;"><span class="arithmatex">\(10^9\)</span> bps</td>
 </tr>
 <tr>
 <td style="text-align: left;">Tb/s</td>
@@ -5873,7 +5873,7 @@ Value = (-1)^s \times (1 + F) \times 2^{E - bias},\quad bias = 127
 <h2 id="_6">数据的运算</h2>
 <p>移位运算包含逻辑移位和算术移位。对于逻辑右移，高位始终补零，而对于算术移位，高位始终补符号位；左移在机器数层面没有区别</p>
 <p>类型转换时可能涉及扩展操作，零扩展高位补零，符号扩展高位补符号位。C 语言默认对无符号数进行零扩展，对带符号数进行符号扩展，这会导致机器数两个相同的数扩展后的值不同</p>
-<p>除了扩展还有截断操作，截断后的值即使丢失位信息也属于“实现定义行为”</p>
+<p>除了扩展还有截断操作，无符号整数截断为模 <span class="arithmatex">\(2^n\)</span> 运算（标准定义），带符号整数溢出截断属于“实现定义行为”</p>
 <p>对于 ALU 运算，我们根据运算结果得到相应的符号位信息：</p>
 <p>ZF = 1 表示计算结果为 0</p>
 <p>OF = 1 表示两个带符号数的计算出现正/负溢出，比如两个符号相同的数相加，如果计算结果的符号相反，说明发生溢出</p>
@@ -5882,9 +5882,9 @@ Value = (-1)^s \times (1 + F) \times 2^{E - bias},\quad bias = 127
 <hr>
 <p>ALU 进行乘法计算的开销比较大，因此编译器在处理相应的运算程序时，会对整数乘法进行优化：用移位操作和加减法操作代替乘法操作</p>
 <blockquote>
-<p>比如：<code>x*63 == x &lt;&lt; 6 - x</code></p>
+<p>比如：<code>x*63 == (x &lt;&lt; 6) - x</code></p>
 </blockquote>
-<p>除法运算因为会产生小数部分，因此不方便优化。但是对于除数为 2 的幂，会采用右移进行优化</p>
+<p>除法运算因为会产生小数部分，因此不方便优化。但是对于除数为 <span class="arithmatex">\(2^k\)</span> 的幂，无符号数可直接右移 <span class="arithmatex">\(k\)</span> 位优化，带符号负数需先加偏置 <span class="arithmatex">\((2^k - 1)\)</span> 再算术右移</p>
 <hr>
 <p>定点数运算有时会出现溢出情况，下面的图形象的表现了模-2 补码表示下，加法运算溢出的情况：</p>
 <p><a class="glightbox" data-type="image" data-width="80%" data-height="auto" href="../images/image-20251219224005616.png" data-desc-position="bottom"><img alt="image-20251219224005616" src="../images/image-20251219224005616.png"></a></p>
@@ -5900,10 +5900,10 @@ Value = (-1)^s \times (1 + F) \times 2^{E - bias},\quad bias = 127
 <p>4- 尾数舍入：在对阶和尾数右规操作中，可能会对尾数进行右移而损失精度。通常会保留溢出的一部分低位参与中间运算，最后再进行摄入操作</p>
 <p>针对尾数舍入操作，为了维护一定的精度，我们在浮点数尾数右侧紧跟着设置保护位、舍入位和粘位，其中保护位和舍入位保存最后被溢出的两位中间结果，粘位是所有被移出的位的逻辑或，也就是说只要存在 1 从舍入位被进一步右移，那么粘位就是 1</p>
 <p>舍入方式也有很多方式：向偶数舍入、向上舍入、向下舍入、朝 0 舍入（即截断）</p>
-<p>向偶数舍入也就是 0 舍 1 入的过程，结合粘位使用可以达到较好的近似效果</p>
-<p>右规和舍入操作可能会使阶码全为 1，发生阶码上溢；左规操作可能会是阶码全为 0，此时考虑从规格化表示转为非规格化表示，尾数不变，阶码全为 0</p>
+<p>向偶数舍入是在恰好处于中点时向末位为偶数（0）的方向舍入，结合粘位使用可以达到较好的近似效果</p>
+<p>右规和舍入操作可能会使阶码全为 1，发生阶码上溢；左规操作可能会使阶码减至 0，此时转为非规格化表示（阶码全 0、真值指数仍为 <span class="arithmatex">\(1 - bias\)</span>），需停止左移（若已左移出前导 1 则右移 1 位放回尾数高位）</p>
 <p><br></p>
-<p>浮点数乘除运算不需要经历对阶操作，因为尾数和指数分别进行乘法计算，之后的规格化和舍入是一样的</p>
+<p>浮点数乘除运算不需要经历对阶操作，因为尾数相乘/相除、指数相加/相减（并修正偏置），之后的规格化和舍入是一样的</p>
 <p><br></p>
 <p>浮点运算因为精度限制可能会出现各种非预期结果，最主要的体现就是 “大数舍去小数”，比如：</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -5920,7 +5920,7 @@ Value = (-1)^s \times (1 + F) \times 2^{E - bias},\quad bias = 127
 
 <span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.5e-30f</span><span class="p">;</span>
 <span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="n">INF</span><span class="p">;</span><span class="w">        </span><span class="c1">// true</span>
-<span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">-1.5e30f</span><span class="p">;</span><span class="w">    </span><span class="c1">// true</span>
+<span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">-3.375e30f</span><span class="p">;</span><span class="w">  </span><span class="c1">// true</span>
 </code></pre></div></td></tr></tbody></table></div>
 <div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-03-16"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-03-16T13:15:52+08:00">2026-03-16</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-05-08"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-05-09T02:28:10+08:00">2026-05-08</time></span></div></div></div>
 

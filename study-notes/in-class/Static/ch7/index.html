@@ -5229,6 +5229,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#pointer-flow-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pointer Flow Graph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dynamic-construction-of-pfg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamic Construction of PFG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#algorithm-for-pa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithm for PA
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5255,7 +5288,7 @@
                   
 
 <h1 id="ch7-pointer-analysis-foundations">Ch7. Pointer Analysis - Foundations</h1>
-<p>我们已经了解了指针分析的 What&amp;Why，并且简单构造了抽象</p>
+<p>我们已经了解了指针分析的 What &amp; Why，并且简单构造了抽象</p>
 <p>这一讲主要分析的是 How，即如何形式化的描述指针分析，并进一步设计求解 Points-to Set 的算法</p>
 <h2 id="rules">Rules</h2>
 <p>在进行指针分析之前，我们需要设计数学模型：</p>
@@ -5302,7 +5335,315 @@ o_i.f\in O\times F
 <div class="arithmatex">\[
 Pointer = \underbrace{V\vphantom{(}}_{\text{Variables}} \cup \underbrace{(O \times F)}_{\text{Instance Fields}}
 \]</div>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-16"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-16T19:13:27.379894+08:00">2026-12-16</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-18"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-18T14:39:05.630345+08:00">2026-12-18</time></span></div></div></div>
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" style="width: 100%; max-width: 680px; height: auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <rect x="10" y="10" width="660" height="370" rx="18" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"></rect>
+  <text x="340" y="52" text-anchor="middle" fill="currentColor" font-size="28" font-weight="500">Pointer</text>
+  <rect x="34" y="76" width="224" height="278" rx="16" fill="#3b63f5" fill-opacity="0.06" stroke="#3b63f5" stroke-width="2"></rect>
+  <text x="146" y="118" text-anchor="middle" fill="#3b63f5" font-size="26" font-weight="500">V</text>
+  <g fill="#3b63f5" fill-opacity="0.1" stroke="#3b63f5" stroke-opacity="0.7" stroke-width="1.8">
+    <rect x="78" y="144" width="136" height="50" rx="10"></rect>
+    <rect x="78" y="210" width="136" height="50" rx="10"></rect>
+    <rect x="78" y="276" width="136" height="50" rx="10"></rect>
+  </g>
+  <g fill="currentColor" font-size="24" text-anchor="middle">
+    <text x="146" y="177">x</text>
+    <text x="146" y="243">y</text>
+    <text x="146" y="309">z</text>
+  </g>
+  <rect x="280" y="76" width="366" height="278" rx="16" fill="#2d8f82" fill-opacity="0.06" stroke="#2d8f82" stroke-width="2"></rect>
+  <text x="463" y="118" text-anchor="middle" fill="#2d8f82" font-size="26" font-weight="500">O × F</text>
+  <g fill="#2d8f82" fill-opacity="0.1" stroke="#2d8f82" stroke-opacity="0.7" stroke-width="1.8">
+    <rect x="304" y="150" width="146" height="72" rx="10"></rect>
+    <rect x="476" y="150" width="146" height="72" rx="10"></rect>
+    <rect x="304" y="244" width="146" height="72" rx="10"></rect>
+    <rect x="476" y="244" width="146" height="72" rx="10"></rect>
+  </g>
+  <g fill="currentColor" font-size="24" text-anchor="middle">
+    <text x="377" y="194">o<tspan dy="5" font-size="16">1</tspan><tspan dy="-5">.f</tspan></text>
+    <text x="549" y="194">o<tspan dy="5" font-size="16">1</tspan><tspan dy="-5">.g</tspan></text>
+    <text x="377" y="288">o<tspan dy="5" font-size="16">2</tspan><tspan dy="-5">.f</tspan></text>
+    <text x="549" y="288">o<tspan dy="5" font-size="16">2</tspan><tspan dy="-5">.g</tspan></text>
+  </g>
+</svg>
+</div>
+
+<hr>
+<p>接下来是 Points-to Relations，由于一个指针可能指向的对象有多个，因此我们引入幂集（即抽象对象集合 <span class="arithmatex">\(O\)</span>，及其所有子集的集合，包括空集）</p>
+<div class="arithmatex">\[
+\mathcal P(O)=\{S\mid S\subseteq O\}
+\]</div>
+<p>对应的定义为</p>
+<div class="arithmatex">\[
+pt:Pointer\to\mathcal P(O)
+\]</div>
+<p>说白了就是 Pointer -&gt; Points-to Set 的映射关系可能是一对多的</p>
+<hr>
+<p>回顾五类涉及指针的语句</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Statement</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New</td>
+<td><code>x = new T()</code></td>
+<td>创建对象</td>
+</tr>
+<tr>
+<td>Assign</td>
+<td><code>x = y</code></td>
+<td>复制引用</td>
+</tr>
+<tr>
+<td>Store</td>
+<td><code>x.f = y</code></td>
+<td>写入对象字段</td>
+</tr>
+<tr>
+<td>Load</td>
+<td><code>y = x.f</code></td>
+<td>读取对象字段</td>
+</tr>
+<tr>
+<td>Call</td>
+<td><code>r = x.k(a, ...)</code></td>
+<td>方法调用</td>
+</tr>
+</tbody>
+</table>
+<p>我们先假设整个程序只有一个方法，不考虑 Call</p>
+<details class="tip" open="open">
+<summary>我们使用 Inference Rules 描述语句对 Points-to Relations 的影响</summary>
+<div class="arithmatex">\[
+\frac{\text{Premises}}{\text{Conclusion}}
+\]</div>
+<p>即：如果横线上方的所有前提条件 Premises 成立，则下面的结果 Conclusion 可推导。即逻辑蕴含</p>
+</details>
+<ul>
+<li>New 语句 <code>x = new T();</code></li>
+</ul>
+<p>其推导规则为</p>
+<div class="arithmatex">\[
+\frac{}{o_i\in pt(x)}
+\]</div>
+<p>无条件得到结论</p>
+<p>更新为 <span class="arithmatex">\(pt(x)\gets pt(x)\cup\{o_i\}\)</span></p>
+<ul>
+<li>Assign 语句 <code>x = y;</code></li>
+</ul>
+<p>其推导规则为</p>
+<div class="arithmatex">\[
+\frac{o_i\in pt(y)}
+{o_i\in pt(x)}
+\]</div>
+<p>对于 <span class="arithmatex">\(y\)</span> 可能指向的任意抽象对象 <span class="arithmatex">\(o_i\)</span>，<span class="arithmatex">\(x\)</span> 也可能指向该对象，即 <span class="arithmatex">\(pt(y)\subseteq pt(x)\)</span></p>
+<p>更新为 <span class="arithmatex">\(pt(x)\gets pt(x)\cup pt(y)\)</span></p>
+<ul>
+<li>Store 语句 <code>x.f = y</code></li>
+</ul>
+<p>其推导规则为</p>
+<div class="arithmatex">\[
+\frac{o_i\in pt(x),\quad o_j\in pt(y)}
+{o_j\in pt(o_i.f)}
+\]</div>
+<p>相当于 <span class="arithmatex">\(\forall o_i\in pt(x),\; pt(y)\subseteq pt(o_i.f)\)</span>，我们找到 <span class="arithmatex">\(x\)</span> 可能指向的所有对象，然后把 <span class="arithmatex">\(y\)</span> 的指向信息传播给这些对象的字段</p>
+<p>更新为 <span class="arithmatex">\(\forall o_i\in pt(x),\;
+pt(o_i.f)\gets pt(o_i.f)\cup pt(y)\)</span></p>
+<details class="example">
+<summary>例如</summary>
+<p>如果</p>
+<div class="arithmatex">\[
+pt(x)=\{o_1,o_2\},\quad pt(y)=\{o_3,o_4\}
+\]</div>
+<p>那么 <code>x.f = y</code> 分别更新：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+pt(o_1.f)&amp;\gets pt(o_1.f)\cup\{o_3,o_4\}\\
+pt(o_2.f)&amp;\gets pt(o_2.f)\cup\{o_3,o_4\}
+\end{aligned}
+\]</div>
+</details>
+<ul>
+<li>Load 语句 <code>y = x.f</code></li>
+</ul>
+<p>其推导规则为</p>
+<div class="arithmatex">\[
+\dfrac{o_i\in pt(x),\,o_j\in pt(o_i.f)}{o_j\in pt(y)}
+\]</div>
+<p>相当于 <span class="arithmatex">\(\forall o_i\in pt(x):pt(o_i.f)\subseteq pt(y)\)</span>，我们找到 <span class="arithmatex">\(x\)</span> 可能指向的所有对象，读取字段 <span class="arithmatex">\(f\)</span>，然后全部合并给 <span class="arithmatex">\(y\)</span></p>
+<p>更新为 <span class="arithmatex">\(\forall o_i\in pt(x),\;
+pt(y)\gets pt(y)\cup pt(o_i.f)\)</span></p>
+<details class="example">
+<summary>例如</summary>
+<p>如果</p>
+<div class="arithmatex">\[
+\begin{aligned}
+pt(x)&amp;=\{o_1,o_2\}\\
+pt(o_1.f)&amp;=\{o_3\}\\
+pt(o_2.f)&amp;=\{o_4,o_5\}
+\end{aligned}
+\]</div>
+<p>那么 <code>y = x.f</code> 更新：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+pt(y)&amp;\gets pt(y)\cup pt(o_1.f)\cup pt(o_2.f)\\
+&amp;=pt(y)\cup\{o_3,o_4,o_5\}
+\end{aligned}
+\]</div>
+</details>
+<details class="success" open="open">
+<summary>如果你看迷糊了</summary>
+<p>Assign / Store / Load 都是把等号右侧（展开后所有指针）指向的对象，全部加到等号左侧（展开后每一个指针）的指向集合</p>
+<p>没那么高级</p>
+</details>
+<h2 id="pointer-flow-graph">Pointer Flow Graph</h2>
+<p>类比 CFG，我们引入 PFG</p>
+<p>刚刚的总结中我们已经发现了，所有的传播规则都可以表示为</p>
+<div class="arithmatex">\[
+pt(dst)\gets pt(dst)\cup pt(src)
+\]</div>
+<p>的形式。因此，我们可以将所有 Pointer 抽象为图中的节点，将 Points-to Information 的传播关系抽象为有向边，开始建图。这就是 PFG 图</p>
+<p>我们将 PFG 符号表示为 <span class="arithmatex">\(PFG=(N,E)\)</span>，其中 <span class="arithmatex">\(N=Pointer=V\cup(O\times F)\)</span> 表示点，<span class="arithmatex">\(E\subseteq N\times N\)</span> 表示边</p>
+<p>对于任意的一条边 <span class="arithmatex">\(x\to y\)</span>，表示指向包含约束 <span class="arithmatex">\(pt(x)\subseteq pt(y)\)</span>（不是指针）</p>
+<details class="warning" open="open">
+<summary>Point-to Graph 才是描述 Pointer 指向哪些 Object 的，PFG 描述的是 Pointer 之间的信息传播关系</summary>
+<p>换句话说 PFG 的节点只可能是 Pointer 不可能是 Object</p>
+</details>
+<hr>
+<p>PFG Edge Construction 是非常明确的：</p>
+<ul>
+<li>New 语句 <code>x = new T();</code>，更新为 <span class="arithmatex">\(pt(x)\gets pt(x)\cup\{o_i\}\)</span></li>
+</ul>
+<p>对应到 PFG 新增一个点 <span class="arithmatex">\(x\)</span>（准确来说是初始化节点的指向信息，因为节点 <span class="arithmatex">\(N=Pointer\)</span> 是确定的）</p>
+<ul>
+<li>Assign 语句 <code>x = y;</code>，更新为 <span class="arithmatex">\(pt(x)\gets pt(x)\cup pt(y)\)</span></li>
+</ul>
+<p>对应到 PFG 新增一条边 <span class="arithmatex">\(y\to x\)</span></p>
+<ul>
+<li>Store 语句 <code>x.f = y</code>，更新为 <span class="arithmatex">\(\forall o_i\in pt(x),\;
+    pt(o_i.f)\gets pt(o_i.f)\cup pt(y)\)</span></li>
+</ul>
+<p>对应到 <span class="arithmatex">\(x\)</span> 的所有对象 <span class="arithmatex">\(o_i\)</span> 都新增一条边 <span class="arithmatex">\(y\to o_i.f\)</span></p>
+<ul>
+<li>Load 语句 <code>y = x.f</code>，更新为 <span class="arithmatex">\(\forall o_i\in pt(x),\;
+    pt(y)\gets pt(y)\cup pt(o_i.f)\)</span></li>
+</ul>
+<p>对应到 <span class="arithmatex">\(x\)</span> 的所有对象 <span class="arithmatex">\(o_i\)</span> 都新增一条边 <span class="arithmatex">\(o_i.f \to y\)</span></p>
+<h2 id="dynamic-construction-of-pfg">Dynamic Construction of PFG</h2>
+<p>注意到 Store / Load 的传播关系必须依赖当前已经获得的 Points-to Set，这就体现出了 PFG 和 CFG 的一个区别：</p>
+<ul>
+<li>CFG 的结构可以在数据流分析前确定</li>
+<li>PFG 的结构需要随着指针分析的进行同步确定<ul>
+<li>所以有这样的关系</li>
+</ul>
+</li>
+</ul>
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" style="width: 100%; max-width: 600px; height: auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4f74ff"></path>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2d8f82"></path>
+    </marker>
+  </defs>
+  <rect x="30" y="65" width="180" height="90" rx="14" fill="#3b63f5" fill-opacity="0.07" stroke="#4f74ff" stroke-width="2"></rect>
+  <text x="120" y="106" text-anchor="middle" fill="currentColor" font-size="22" font-weight="500">Points-to Sets</text>
+  <text x="120" y="132" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="14">指向集</text>
+  <rect x="390" y="65" width="180" height="90" rx="14" fill="#2d8f82" fill-opacity="0.07" stroke="#2d8f82" stroke-width="2"></rect>
+  <text x="480" y="106" text-anchor="middle" fill="currentColor" font-size="22" font-weight="500">PFG</text>
+  <text x="480" y="132" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-size="14">传播图</text>
+  <path d="M 120 65 L 120 42 Q 120 34 128 34 L 472 34 Q 480 34 480 42 L 480 58" fill="none" stroke="#4f74ff" stroke-width="2.2" marker-end="url(#arrow-blue)"></path>
+  <text x="300" y="24" text-anchor="middle" fill="#4f74ff" font-size="16" font-weight="500">发现新边</text>
+  <path d="M 480 155 L 480 178 Q 480 186 472 186 L 128 186 Q 120 186 120 178 L 120 162" fill="none" stroke="#2d8f82" stroke-width="2.2" marker-end="url(#arrow-teal)"></path>
+  <text x="300" y="209" text-anchor="middle" fill="#2d8f82" font-size="16" font-weight="500">传播指向集</text>
+</svg>
+</div>
+
+<p>直到二者均不再发生变化，达到 Fixed Point，分析才可能是完成的</p>
+<h2 id="algorithm-for-pa">Algorithm for PA</h2>
+<p>接下来到了最核心的部分：借助 Worklist 进行优化，我们先直接给出完整的指针分析算法，并在接下来的讲解中对每一步进行详细的分析</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Solve</span><span class="p">(</span><span class="n">m_entry</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">WL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[]</span><span class="p">;</span>
+<span class="w">    </span><span class="n">PFG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">∅</span><span class="p">;</span>
+<span class="w">    </span><span class="n">CG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">∅</span><span class="p">;</span>
+<span class="w">    </span><span class="n">RM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">∅</span><span class="p">;</span>
+<span class="w">    </span><span class="n">S</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">∅</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">each</span><span class="w"> </span><span class="n">pointer</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="err">∈</span><span class="w"> </span><span class="n">Pointer</span><span class="p">)</span>
+<span class="w">        </span><span class="n">pt</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">∅</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">AddReachable</span><span class="p">(</span><span class="n">m_entry</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">WL</span><span class="w"> </span><span class="err">≠</span><span class="w"> </span><span class="err">∅</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Pick</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">remove</span><span class="w"> </span><span class="err">⟨</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">pts</span><span class="err">⟩</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">WL</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">Δ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pts</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pt</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Propagate</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">Δ</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="n">represents</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">variable</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">each</span><span class="w"> </span><span class="n">o_i</span><span class="w"> </span><span class="err">∈</span><span class="w"> </span><span class="n">Δ</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">                </span><span class="err">#</span><span class="w"> </span><span class="n">Store</span>
+<span class="w">                </span><span class="nf">for</span><span class="w"> </span><span class="p">(</span><span class="n">each</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="na">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="err">∈</span><span class="w"> </span><span class="n">S</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">AddEdge</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">o_i</span><span class="p">.</span><span class="na">f</span><span class="p">);</span>
+
+<span class="w">                </span><span class="err">#</span><span class="w"> </span><span class="n">Load</span>
+<span class="w">                </span><span class="nf">for</span><span class="w"> </span><span class="p">(</span><span class="n">each</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="na">f</span><span class="w"> </span><span class="err">∈</span><span class="w"> </span><span class="n">S</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">AddEdge</span><span class="p">(</span><span class="n">o_i</span><span class="p">.</span><span class="na">f</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span>
+
+<span class="w">                </span><span class="err">#</span><span class="w"> </span><span class="n">Call</span>
+<span class="w">                </span><span class="nf">ProcessCall</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">o_i</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">pt</span><span class="p">,</span><span class="w"> </span><span class="n">CG</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-16"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-16T19:13:27.379894+08:00">2026-12-16</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-18"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-19T03:29:03.170475+08:00">2026-12-18</time></span></div></div></div>
 
 
 

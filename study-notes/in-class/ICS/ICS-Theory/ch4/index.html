@@ -5815,7 +5815,7 @@
  low addr
 </code></pre></div></td></tr></tbody></table></div>
 <p>我们记每个过程开辟的栈空间为<strong>栈帧</strong>，EBP 为当前所在栈帧的栈底，ESP 为栈顶</p>
-<p>这里需要额外指出一点，GCC 为了保证 x86 架构中数据的严格对齐，其 ABI 规定每个函数的栈帧大小必须是 16 Bytes 的倍数，所以 <code class="highlight"><span class="nf">sub</span><span class="w"> </span><span class="no">esp</span><span class="p">,</span><span class="w"> </span><span class="no">N</span></code> 这里的 N 一定是 16 的倍数</p>
+<p>这里需要额外指出一点，GCC 为了保证 x86 架构中数据的严格对齐，其 ABI 规定执行 <code>call</code> 指令前栈指针必须是 16 Bytes 对齐的（IA-32 下 <code>call</code> 和 <code>push %ebp</code> 共压入 8 Bytes，故 <code class="highlight"><span class="nf">sub</span><span class="w"> </span><span class="no">$N</span><span class="p">,</span><span class="w"> </span><span class="nv">%esp</span></code> 中的 N 通常是 <span class="arithmatex">\(16k + 8\)</span>）</p>
 <blockquote>
 <p>④ 执行 Q 的函数体部分</p>
 </blockquote>
@@ -5827,7 +5827,7 @@
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nf">mov</span><span class="w"> </span><span class="nv">%ebp</span><span class="p">,</span><span class="w"> </span><span class="nv">%esp</span><span class="w">          </span><span class="c1"># Q 的 EBP 还原为 P 的 ESP </span>
 <span class="c1"># 或者写 add $N, %esp</span>
-<span class="nf">pop</span><span class="w"> </span><span class="no">ebp</span>
+<span class="nf">pop</span><span class="w"> </span><span class="nv">%ebp</span>
 </code></pre></div></td></tr></tbody></table></div>
 <p>现在的情况和 ③ 一样了</p>
 <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
@@ -5889,7 +5889,7 @@
  low addr
 </code></pre></div></td></tr></tbody></table></div>
 <p>最后根据 <code>cdecl</code> 约定，调用者 P 还要将为 Q 准备的入口参数清理掉：</p>
-<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nf">add</span><span class="w"> </span><span class="no">esp</span><span class="p">,</span><span class="w"> </span><span class="no">$12</span><span class="w">            </span><span class="c1"># a, b, c 的大小为 12 Bytes</span>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nf">add</span><span class="w"> </span><span class="no">$12</span><span class="p">,</span><span class="w"> </span><span class="nv">%esp</span><span class="w">           </span><span class="c1"># a, b, c 的大小为 12 Bytes</span>
 </code></pre></div></td></tr></tbody></table></div>
 <p><br></p>
 <h3 id="ia-32_1">IA-32 寄存器约定</h3>
@@ -5897,7 +5897,7 @@
 <p>保存 GPRs 的值既可以让 P 在转移控制权至 Q 之前完成，也可以在 Q 获取控制权之后立刻完成。据此我们将通用寄存器分为<strong>调用者保存寄存器</strong>和<strong>被调用者保存寄存器</strong></p>
 <p>调用者保存寄存器 (Caller-saved registers) 的内容由外层过程 P 进行维护，内层过程 Q 在拿到控制权后可以随意使用，ret 回到 P 后会进行恢复</p>
 <p>被调用者保存寄存器 (Callee-saved registers) 的内容由内层过程 Q 进行维护，需要确保 Q 在开始与结束阶段分别保存和恢复这些寄存器的值</p>
-<p>EAX ECX EDX 都是 Caller-saved；EBX ESI EDI EDP 都是 Callee-saved</p>
+<p>EAX ECX EDX 都是 Caller-saved；EBX ESI EDI EBP 都是 Callee-saved</p>
 <details class="question">
 <summary>为什么要这样设计呢？</summary>
 <p>首先，EAX 通常约定为存储函数调用的返回值，它必须是 caller</p>
@@ -5976,7 +5976,7 @@
 <p>但是在存储非静态局部变量（而不是入口参数）时，我们发现有时单个 8 Bytes 栈空间内存入了多个变量，比如图中的 RSP+24 处：</p>
 <p><a class="glightbox" data-type="image" data-width="80%" data-height="auto" href="../images/image-20251221153851984.png" data-desc-position="bottom"><img alt="image-20251221153851984" src="../images/image-20251221153851984.png"></a></p>
 <p>这是编译器栈空间优化的结果，这些变量（不是栈上的参数变量）对对齐的要求较小，因此编译器选择较为紧凑的排列方式</p>
-<p>（比如将多个局部变量按照从大到小的顺序紧凑存入栈上，这是完全可以的，因为 <strong>C 标准规范中没有规定必须按照特定的顺序为非静态局部变量进行存储分配</strong>，这是未定义行为）</p>
+<p>（比如将多个局部变量按照从大到小的顺序紧凑存入栈上，这是完全可以的，因为 <strong>C 标准规范中没有规定必须按照特定的顺序为非静态局部变量进行存储分配</strong>，这是未指明行为）</p>
 <p><br></p>
 <h3 id="_8">数组</h3>
 <p>数组连续存储，元素按序存放，占据空间相同</p>
@@ -6000,19 +6000,19 @@
 <span class="w">    </span><span class="nf">subq</span><span class="w">    </span><span class="no">$48</span><span class="p">,</span><span class="w"> </span><span class="nv">%rsp</span><span class="w">           </span><span class="c1"># 16 * 3</span>
 
 <span class="w">    </span><span class="c1"># 如果有初始化，按顺序初始化数组元素</span>
-<span class="w">    </span><span class="nf">movl</span><span class="w">    </span><span class="no">$10</span><span class="p">,</span><span class="w"> </span><span class="mi">-48</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span><span class="w">      </span><span class="c1"># a[0] = 10（低地址）</span>
-<span class="w">    </span><span class="nf">movl</span><span class="w">    </span><span class="no">$20</span><span class="p">,</span><span class="w"> </span><span class="mi">-40</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span><span class="w">      </span><span class="c1"># a[1] = 20</span>
-<span class="w">    </span><span class="nf">movl</span><span class="w">    </span><span class="no">$30</span><span class="p">,</span><span class="w"> </span><span class="mi">-32</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span><span class="w">      </span><span class="c1"># a[2] = 30</span>
-<span class="w">    </span><span class="nf">movl</span><span class="w">    </span><span class="no">$40</span><span class="p">,</span><span class="w"> </span><span class="mi">-24</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span><span class="w">      </span><span class="c1"># a[3] = 40</span>
-<span class="w">    </span><span class="nf">movl</span><span class="w">    </span><span class="no">$50</span><span class="p">,</span><span class="w"> </span><span class="mi">-16</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span><span class="w">      </span><span class="c1"># a[4] = 50</span>
-<span class="w">    </span><span class="nf">movl</span><span class="w">    </span><span class="no">$60</span><span class="p">,</span><span class="w"> </span><span class="mi">-8</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span><span class="w">       </span><span class="c1"># a[5] = 60（高地址）</span>
+<span class="w">    </span><span class="nf">movq</span><span class="w">    </span><span class="no">$10</span><span class="p">,</span><span class="w"> </span><span class="mi">-48</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span><span class="w">      </span><span class="c1"># a[0] = 10（低地址）</span>
+<span class="w">    </span><span class="nf">movq</span><span class="w">    </span><span class="no">$20</span><span class="p">,</span><span class="w"> </span><span class="mi">-40</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span><span class="w">      </span><span class="c1"># a[1] = 20</span>
+<span class="w">    </span><span class="nf">movq</span><span class="w">    </span><span class="no">$30</span><span class="p">,</span><span class="w"> </span><span class="mi">-32</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span><span class="w">      </span><span class="c1"># a[2] = 30</span>
+<span class="w">    </span><span class="nf">movq</span><span class="w">    </span><span class="no">$40</span><span class="p">,</span><span class="w"> </span><span class="mi">-24</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span><span class="w">      </span><span class="c1"># a[3] = 40</span>
+<span class="w">    </span><span class="nf">movq</span><span class="w">    </span><span class="no">$50</span><span class="p">,</span><span class="w"> </span><span class="mi">-16</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span><span class="w">      </span><span class="c1"># a[4] = 50</span>
+<span class="w">    </span><span class="nf">movq</span><span class="w">    </span><span class="no">$60</span><span class="p">,</span><span class="w"> </span><span class="mi">-8</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span><span class="w">       </span><span class="c1"># a[5] = 60（高地址）</span>
 </code></pre></div></td></tr></tbody></table></div>
 <p><br></p>
 <h3 id="_9">结构体</h3>
 <p>结构体在内存中一定是按照声明顺序依次存储的，但为了对齐需要进行一些填充来实现对齐</p>
 <p><strong>对于 <u>x86-64</u> System V ABI</strong>，结构体对齐满足下面的条件：</p>
 <ul>
-<li>结构体<strong>起始地址</strong>对齐到其<strong>最宽基本类型成员大小</strong>的整数倍（也就是说会出现开头填充）。</li>
+<li>结构体<strong>起始地址</strong>对齐到其<strong>最宽基本类型成员大小</strong>的整数倍（结构体内部首成员偏移恒为 0，仅嵌套或排布在其他变量后时可能在其前方填充）。</li>
 <li>每个成员放在<strong>其类型大小整数倍</strong>的偏移地址上（也就是说会出现中间填充）。</li>
 <li>结构体总大小为其最宽成员大小的整数倍（也就是说会出现尾部填充）。</li>
 </ul>
@@ -6076,7 +6076,7 @@
 </div>
 <p><br></p>
 <h3 id="_10">联合体</h3>
-<p>联合体的所有成员共享同一段内存，大小为<strong>最大成员的大小</strong>，并按照最宽成员对齐。访问不同成员时，机器级代码使用相同的起始地址，但可能使用不同的数据宽度和寄存器。</p>
+<p>联合体的所有成员共享同一段内存，按照最宽基本成员对齐，大小为<strong>不小于最大成员大小且满足对齐要求的最小整数倍</strong>。访问不同成员时，机器级代码使用相同的起始地址，但可能使用不同的数据宽度和寄存器。</p>
 <p>注意机器级代码并不区分联合体内存中存储的数据是什么类型，本质上都是 0/1 序列，因此如果对一个 <code>union {float f; int i}</code> 初始化为单精度浮点数 <code>f</code>，然后访问 <code>i</code>，实际上是将 IEEE 754 浮点数的 32 位值强行以 int 值的形式访问，而不是取整操作</p>
 <div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-03-16"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-03-16T13:15:52+08:00">2026-03-16</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-05-08"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-05-09T02:28:10+08:00">2026-05-08</time></span></div></div></div>
 

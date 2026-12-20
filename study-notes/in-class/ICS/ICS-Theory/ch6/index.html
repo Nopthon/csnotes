@@ -5918,7 +5918,7 @@
 <span class="normal">4</span>
 <span class="normal">5</span>
 <span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#define BLOCK_SIZE (64)         </span><span class="c1">// 因为 64-bit = 8 Byte 通常也是一个主存块的大小</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#define BLOCK_SIZE (64)         </span><span class="c1">// 64 Byte 通常是一个主存块（cache 行）的大小</span>
 
 <span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">BLOCK_SIZE</span><span class="p">];</span><span class="w">   </span><span class="c1">// 数据位：实际存储数据的数据块</span>
@@ -5977,10 +5977,10 @@ cache \text{ 行号} = \text{ 主存块号} \bmod cache \text{ 行数}
 </blockquote>
 <p>▲ 先进先出算法 FIFO：总是替换最早进入 cache 的主存块</p>
 <p>容易实现，但是不能正确反映访问局部性，因为最先进入的主存块也可能是经常访问的</p>
-<p>▲ 最近最少用算法 LRU：总是替换<strong>近期</strong>最少使用的主存块</p>
+<p>▲ 最近最少用算法 LRU：总是替换<strong>最长时间未被使用</strong>的主存块</p>
 <p>正确反映访问局部性，但是不容易实现</p>
-<p>▲ 最不经常用算法 LFU：总是替换访问次数最少的主存块</p>
-<p>和上一种算法差不多</p>
+<p>▲ 最不经常用算法 LFU：总是替换<strong>访问次数最少</strong>的主存块</p>
+<p>按访问频次而非最近访问时间替换，与 LRU 策略不同</p>
 <p>▲ 随机替换算法：字面意思，性能还不错，实现简单</p>
 <p><br></p>
 <blockquote>
@@ -5991,7 +5991,7 @@ cache \text{ 行号} = \text{ 主存块号} \bmod cache \text{ 行数}
 <p>缺点是对主存的写操作较慢</p>
 <p>通写法通常会搭配非写分配：当写缺失时，只写主存，不使用 cache（也就是说只有读操作才会触发 cache 的新主存块加入）</p>
 <p>▲ 回写法：CPU 写数据时，只写 cache 不写主存</p>
-<p>缺点是需要额外维护 cache 槽的脏位，在向 cache 槽写入新的主存块时，脏位置 0；在 CPU 写入 cache 行时，该位置零</p>
+<p>缺点是需要额外维护 cache 槽的脏位，在向 cache 槽写入新的主存块时，脏位置 0；在 CPU 写入 cache 行时，该位置 1</p>
 <p>回写法通常会搭配写分配：当写缺失时，先从主存把块调入 cache，再写 cache</p>
 <p><br></p>
 <p>（多级 cache 略，我赌考试不考）</p>
