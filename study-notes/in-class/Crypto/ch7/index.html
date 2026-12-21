@@ -6,6 +6,10 @@
       
       
       
+        <link rel="prev" href="../ch6/">
+      
+      
+        <link rel="next" href="../ch8/">
       
       
         
@@ -23,7 +27,7 @@
     
     
       
-        <title>Lecture 7. Message Authentication - CSNote</title>
+        <title>Message Authentication - CSNote</title>
       
     
     
@@ -145,7 +149,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Lecture 7. Message Authentication
+              Message Authentication
             
           </span>
         </div>
@@ -231,10 +235,12 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
+      <li class="md-tabs__item md-tabs__item--active">
         <a href="../../../" class="md-tabs__link">
           
   
@@ -334,6 +340,8 @@
       
   
   
+    
+  
   
   
     
@@ -369,14 +377,17 @@
     
     
       
+        
+        
+      
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked="">
         
           
           <div class="md-nav__link md-nav__container">
@@ -398,13 +409,13 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
@@ -674,6 +685,8 @@
                 
   
   
+    
+  
   
   
     
@@ -695,6 +708,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -702,11 +721,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked="">
         
           
           <div class="md-nav__link md-nav__container">
@@ -734,7 +753,7 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2_3">
             <span class="md-nav__icon md-icon"></span>
             
@@ -902,6 +921,265 @@
     
   
     Block Cipher
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Authentication
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#mac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MAC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MAC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mac-forge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mac-forge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replay-attack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replay Attack
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constructing-secure-macs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructing Secure MACs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Constructing Secure MACs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domain Extension
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cbc-mac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CBC-MAC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CBC-MAC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#improvement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Improvement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cca-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CCA Security
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unforgeability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unforgeability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authenticated-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authenticated Encryption
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hash Functions and Applications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-Way Functions and Hard-Core Predicates
   
 
     
@@ -5227,6 +5505,123 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="MAC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mac-forge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mac-forge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replay-attack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replay Attack
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constructing-secure-macs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructing Secure MACs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Constructing Secure MACs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domain Extension
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cbc-mac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CBC-MAC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CBC-MAC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#improvement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Improvement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cca-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CCA Security
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unforgeability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unforgeability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authenticated-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authenticated Encryption
+      
+    </span>
+  </a>
+  
 </li>
       
     </ul>
@@ -5247,6 +5642,64 @@
   
 
 
+  <nav class="md-path" aria-label="Navigation">
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    intro
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Course-notes
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Crypto
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
               
               
               
@@ -5260,8 +5713,482 @@
 <p>攻击者在不知道原始明文和密钥的情况下，可以通过修改密文，使解密得到的明文发生某种可预测的变化。我们称这个加密方案具有可延展性</p>
 </blockquote>
 <h2 id="mac">MAC</h2>
-<p>因此我们需要一个 Message Authentication Code，为每条信息附加只有接发双方可以正确生成的防伪标签 Tag。Tag 由消息 <span class="arithmatex">\(m\)</span> 和密钥 <span class="arithmatex">\(k\)</span> 通过 MAC 算法生成，并可以通过 <span class="arithmatex">\((m,k)\)</span> 验证</p>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-20"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-20T16:19:30.924644+08:00">2026-12-20</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-20"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-20T17:13:25.701886+08:00">2026-12-20</time></span></div></div></div>
+<p>因此我们需要一个 Message Authentication Code，为每条信息附加只有接发双方可以正确生成的防伪标签 Tag。Tag 由消息 <span class="arithmatex">\(m\)</span> 和密钥 <span class="arithmatex">\(k\)</span> 通过 MAC 算法生成，并可以通过 <span class="arithmatex">\((k,m,t)\)</span> 验证</p>
+<p>形式化的，一个 MAC 方案由三个多项式算法组成，其中 <span class="arithmatex">\(n\)</span> 依旧是安全参数</p>
+<div class="arithmatex">\[
+\Pi=(\operatorname{Gen},\operatorname{Mac},\operatorname{Vrfy})
+\]</div>
+<table>
+<thead>
+<tr>
+<th>算法</th>
+<th>输入</th>
+<th>输出</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gen</td>
+<td><span class="arithmatex">\(1^n\)</span></td>
+<td><span class="arithmatex">\(k\)</span></td>
+<td>生成密钥</td>
+</tr>
+<tr>
+<td>Mac</td>
+<td><span class="arithmatex">\(k,m\)</span></td>
+<td><span class="arithmatex">\(t\)</span></td>
+<td>生成认证标签</td>
+</tr>
+<tr>
+<td>Vrfy</td>
+<td><span class="arithmatex">\(k,m,t\)</span></td>
+<td><span class="arithmatex">\(0\)</span> 或 <span class="arithmatex">\(1\)</span></td>
+<td>验证标签</td>
+</tr>
+</tbody>
+</table>
+<p>Vrfy 必须是确定性的，并且满足 <span class="arithmatex">\(\operatorname{Vrfy}_k
+(m,\operatorname{Mac}_k(m))=1\)</span></p>
+<h3 id="mac-forge">Mac-forge</h3>
+<p>攻击者 <span class="arithmatex">\(A\)</span> 尝试在不知道 <span class="arithmatex">\(k\)</span> 的情况下伪造一条可以通过 MAC 验证的消息，它可以随意选择一条信息，向 Oracle 获取合法的 MAC 标签</p>
+<p>如果攻击者最终可以提交这样的一对 <span class="arithmatex">\((m^*,t^*)\)</span>，满足：</p>
+<ul>
+<li><span class="arithmatex">\(\operatorname{Vrfy}_k(m^*,t^*)=1\)</span></li>
+<li><span class="arithmatex">\(m^*\)</span> 从未被查询过</li>
+</ul>
+<p>那么攻击者攻击成功，记 <span class="arithmatex">\(\operatorname{Mac\text{-}forge}_{A,\Pi}(n) = 1\)</span></p>
+<p>由此我们引入安全 MAC 的正式定义：对于任意 PPT Attacker <span class="arithmatex">\(A\)</span>，都有</p>
+<div class="arithmatex">\[
+\Pr[\operatorname{Mac\text{-}forge}_{A,\Pi}(n)=1]
+\leq\operatorname{negl}(n)
+\]</div>
+<p>这被称为 EUF-CMA（选择消息攻击下的存在性不可伪造性）</p>
+<p>此外，还有 Strong-MAC，它和安全 MAC 只有一个区别</p>
+<ul>
+<li>攻击者提交的 <span class="arithmatex">\(m^*\)</span> 可以被查询过，只要攻击者提交的 <span class="arithmatex">\((m^{\ast}, t^{\ast})\)</span> 没有被查询过即可。换句话说，如果攻击者找到了旧消息的新合法标签，也算攻击成功（这要求存在“一条信息有多个合法标签”）</li>
+</ul>
+<p>比较显然地，如果采用下面的方式（规范验证）进行 verify</p>
+<div class="arithmatex">\[
+\operatorname{Vrfy}_k(m,t)=
+\begin{cases}
+1 &amp; t=\operatorname{Mac}_k(m)\\
+0 &amp; \text{otherwise}
+\end{cases}
+\]</div>
+<p>那么每条消息只有一个合法标签，此时安全 MAC 一定也是 Strong MAC</p>
+<h3 id="replay-attack">Replay Attack</h3>
+<p>注意到当前的 MAC 实现对于相同的 <span class="arithmatex">\((m,t)\)</span> 给出相同的校验结果，因此攻击者可以进行 Replay Attack（重放攻击），向接收方重复发送被发送过的信息</p>
+<p>解决方法包括：在消息中加入序列号 / 时间戳 / Nonce，标签由接收方记录并进行 Freshness 检查（足够新鲜且没有被重复使用）</p>
+<h2 id="constructing-secure-macs">Constructing Secure MACs</h2>
+<p>回忆一下伪随机函数 PRF</p>
+<div class="arithmatex">\[
+F_k:\{0,1\}^n\rightarrow\{0,1\}^n
+\]</div>
+<p>它满足</p>
+<ul>
+<li>对于固定密钥和相同输入，输出始终相同</li>
+<li>对于不知道密钥的 PPT Attacker，PRF 与真正的随机函数是计算不可区分的</li>
+</ul>
+<p>所以有一个非常直接的 MAC 构造</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\operatorname{Gen}(1^n)&amp;:\quad k\xleftarrow{\$}\{0,1\}^n\\
+\operatorname{Mac}_k(m)&amp;:=F_k(m)\\
+\operatorname{Vrfy}_k(m,t)&amp;:=[t=F_k(m)]
+\end{aligned}
+\]</div>
+<p>直接把 PRF 的输出作为消息的 Tag。可以通过规约证明证明它是 EUF-CMA 的</p>
+<ul>
+<li>Step 1: 如果将 <span class="arithmatex">\(F_k\)</span> 替换为真随机函数 <span class="arithmatex">\(f\)</span>，则对于安全参数 <span class="arithmatex">\(n\)</span>，标签有 <span class="arithmatex">\(2^n\)</span> 种可能性，且是独立随机均匀产生的</li>
+</ul>
+<div class="arithmatex">\[
+\Pr[\operatorname{Mac\text{-}forge}_{A,\widetilde{\Pi}}(n)=1] = p_{\mathrm{ideal}}
+\leq 2^{-n}
+\]</div>
+<p>后者是一个可忽略函数，满足 EUF-CMA 的定义</p>
+<ul>
+<li>Step 2: 将 <span class="arithmatex">\(f\)</span> 替换回 <span class="arithmatex">\(F_k\)</span>。根据定义，任何 PPT 攻击者都不能以不可忽略的优势区分 PRF 和真正的随机函数。换言之，给出两个实验，一个使用 <span class="arithmatex">\(f\)</span>，一个使用 <span class="arithmatex">\(F_k\)</span>，攻击者能够区分出这两个实验的额外优势是 <span class="arithmatex">\(\operatorname{negl}(n)\)</span> 的</li>
+</ul>
+<div class="arithmatex">\[
+|p_{\mathrm{real}}-p_{\mathrm{ideal}}|\leq\operatorname{negl}(n)
+\]</div>
+<p>因此</p>
+<div class="arithmatex">\[
+\begin{aligned}
+p_{\mathrm{real}}
+&amp;\leq p_{\mathrm{ideal}}+\operatorname{negl}(n)\\
+&amp;\leq 2^{-n}+\operatorname{negl}(n)
+\end{aligned}
+\]</div>
+<p>这个 MAC 算法是安全的</p>
+<blockquote>
+<p>如果需要具体的 PRF 区分器 <span class="arithmatex">\(D\)</span> 的构造思路：</p>
+<ol>
+<li><span class="arithmatex">\(D\)</span> 得到一个未知类型的函数 Oracle <span class="arithmatex">\(O\)</span>，它可能是 PRF，也可能是真正的随机函数</li>
+<li><span class="arithmatex">\(D\)</span> 运行 MAC 攻击者 <span class="arithmatex">\(A\)</span></li>
+<li>当 <span class="arithmatex">\(A\)</span> 查询消息 <span class="arithmatex">\(m\)</span> 的标签时，<span class="arithmatex">\(D\)</span> 查询 <span class="arithmatex">\(O(m)\)</span> 并将结果返回给 <span class="arithmatex">\(A\)</span></li>
+<li>当 <span class="arithmatex">\(A\)</span> 提交伪造结果 <span class="arithmatex">\((m^*,t^*)\)</span> 时，<span class="arithmatex">\(D\)</span> 检查消息是否是新的，以及 <span class="arithmatex">\(O(m^*)=t^*\)</span> 是否成立</li>
+<li>若伪造成功，则输出 1，否则输出 0</li>
+</ol>
+<p>区分器 <span class="arithmatex">\(D\)</span> 的区分优势等于两个 MAC 实验的伪造成功概率之差</p>
+</blockquote>
+<h3 id="domain-extension">Domain Extension</h3>
+<p>上述构造中的 <span class="arithmatex">\(\operatorname{Mac}_k(m)=F_k(m)\)</span>，而 PRF 的输入长度是固定的，因此它只能认证固定长度的消息</p>
+<p>对于更长的消息和固定的 PRF，我们需要对消息进行处理（比如分块）才能进行计算。下面给出三种<strong>不安全的构造</strong>，以及对应的攻击方式</p>
+<ul>
+<li>Trial 1：对每个消息块分别计算 <span class="arithmatex">\(t_i=\operatorname{Mac}_k(m_i)\)</span>，输出 <span class="arithmatex">\(t=t_1\Vert t_2\Vert\cdots\Vert t_d\)</span></li>
+</ul>
+<p>采用 Block Reordering Attack（块重排攻击）。我们只要按照分块大小对 <span class="arithmatex">\(m,t\)</span> 进行块重排即可</p>
+<blockquote>
+<p>比如：攻击者向 Oracle 提交任意 <span class="arithmatex">\(m=m_1\Vert m_2\)</span>，得到 <span class="arithmatex">\(t=t_1\Vert t_2\)</span>，则 <span class="arithmatex">\((m_2\Vert m_1,\;t_2\Vert t_1)\)</span> 就是一个可用于攻击的构造</p>
+</blockquote>
+<p>被攻击的原因很显然：MAC 没有认证每个消息块所在的位置</p>
+<ul>
+<li>Trial 2：在 Trial 1 的基础上，加入位置编码 <span class="arithmatex">\(t_i=\operatorname{Mac}_k(i\Vert m_i)\)</span>，输出 <span class="arithmatex">\(t=t_1\Vert t_2\Vert\cdots\Vert t_d\)</span></li>
+</ul>
+<p>采用 Truncation Attack（截断攻击），即直接把分块的后面部分删去</p>
+<blockquote>
+<p>比如：攻击者向 Oracle 提交任意 <span class="arithmatex">\(m=m_1\Vert m_2\)</span>，得到 <span class="arithmatex">\(t=t_1\Vert t_2\)</span>，则 <span class="arithmatex">\((m_1,\;t_1)\)</span> 就是一个可用于攻击的构造</p>
+</blockquote>
+<p>被攻击的原因也很显然：MAC 没有认证原始消息的总长度</p>
+<ul>
+<li>Trial 3：在 Trial 2 的基础上，加入消息总长度（总块数 <span class="arithmatex">\(d\)</span>）<span class="arithmatex">\(t_i=\operatorname{Mac}_k(d\Vert i\Vert m_i)\)</span>，输出 <span class="arithmatex">\(t=t_1\Vert t_2\Vert\cdots\Vert t_d\)</span></li>
+</ul>
+<p>采用 Mix-and-Match Attack（混合拼接攻击），获取两组<u>等长</u>有效的 <span class="arithmatex">\((m,t)\)</span> 对后，各取一段拼成新的攻击组</p>
+<blockquote>
+<p>比如：攻击者向 Oracle 提交任意不同 <span class="arithmatex">\(m=m_1\Vert m_2,\; m'=m'_1\Vert m'_2\)</span>，得到 <span class="arithmatex">\(t=t_1\Vert t_2,\;t'=t_1'\Vert t_2'\)</span>，则 <span class="arithmatex">\((m^*=m_1\Vert m'_2,\;t^*=t_1\Vert t'_2)\)</span> 就是一个可用于攻击的构造</p>
+</blockquote>
+<p>被攻击的原因依旧显然：MAC 没有将每个分组与其所属的完整消息绑定</p>
+<h3 id="cbc-mac">CBC-MAC</h3>
+<p>由此我们引入 CBC-MAC</p>
+<blockquote>
+<p>回顾：CBC（Cipher Block Chaining）通过将上一分组的密文与当前明文异或，再输入分组密码，使不同分组之间产生关联</p>
+</blockquote>
+<p>Basic CBC-MAC 是最基本的。设消息被划分为 <span class="arithmatex">\(l\)</span> 个长度为 <span class="arithmatex">\(n\)</span> 的分组：<span class="arithmatex">\(m=m_1\Vert m_2\Vert\cdots\Vert m_l\)</span></p>
+<p>初始化一个全零变量 <span class="arithmatex">\(t_0=0^n\)</span>，依次计算 <span class="arithmatex">\(t_i=F_k(t_{i-1}\oplus m_i)\)</span>，最后输出 <span class="arithmatex">\(t=t_l\)</span></p>
+<div align="center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" width="460" height="250" font-family="system-ui, -apple-system, sans-serif">
+  <g fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.5">
+    <rect x="55" y="12" width="90" height="32" rx="6"></rect>
+    <rect x="205" y="12" width="90" height="32" rx="6"></rect>
+    <rect x="355" y="12" width="90" height="32" rx="6"></rect>
+    <rect x="55" y="122" width="90" height="36" rx="6"></rect>
+    <rect x="205" y="122" width="90" height="36" rx="6"></rect>
+    <rect x="355" y="122" width="90" height="36" rx="6"></rect>
+    <circle cx="100" cy="84" r="12"></circle>
+    <circle cx="250" cy="84" r="12"></circle>
+    <circle cx="400" cy="84" r="12"></circle>
+  </g>
+  <rect x="355" y="204" width="90" height="34" rx="6" fill="#4caf50" fill-opacity="0.14" stroke="#4caf50" stroke-width="1.5"></rect>
+  <g fill="none" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 88 84 H 112 M 100 72 V 96 M 238 84 H 262 M 250 72 V 96 M 388 84 H 412 M 400 72 V 96"></path>
+    <path d="M 100 44 V 72 M 100 96 V 122 M 250 44 V 72 M 250 96 V 122 M 400 44 V 72 M 400 96 V 122 M 400 158 V 204"></path>
+    <path d="M 16 84 H 88"></path>
+    <path d="M 100 158 V 184 H 175 V 84 H 237 M 231 80 L 237 84 L 231 88"></path>
+    <path d="M 250 158 V 184 H 325 V 84 H 387 M 381 80 L 387 84 L 381 88"></path>
+  </g>
+  <g fill="currentColor" font-size="13.5" text-anchor="middle">
+    <text x="100" y="33">m1</text>
+    <text x="250" y="33">m2</text>
+    <text x="400" y="33">m3</text>
+    <text x="100" y="145" font-size="15" font-weight="600">F<tspan font-size="10.5" dy="3">k</tspan></text>
+    <text x="250" y="145" font-size="15" font-weight="600">F<tspan font-size="10.5" dy="3">k</tspan></text>
+    <text x="400" y="145" font-size="15" font-weight="600">F<tspan font-size="10.5" dy="3">k</tspan></text>
+    <text x="400" y="226">Tag = t<tspan font-size="10" dy="3">3</tspan></text>
+    <text x="20" y="75" font-size="13" text-anchor="start">0<tspan font-size="9.5" dy="-5">n</tspan></text>
+    <text x="118" y="177" font-size="13">t1</text>
+    <text x="268" y="177" font-size="13">t2</text>
+    <text x="416" y="185" font-size="13">t3</text>
+  </g>
+</svg>
+</div>
+
+<p>注意到和 CBC 加密相比，CBC-MAC 使用了全零 IV。如果我们真的使用随机的 IV，并且从 <span class="arithmatex">\(t_1=F_k(IV\oplus m_1)\)</span> 开始计算，那么攻击者可以同时修改 IV 和第一个消息块</p>
+<div class="arithmatex">\[
+\begin{aligned}
+IV'&amp;=IV\oplus\Delta\\
+m'_1&amp;=m_1\oplus\Delta
+\end{aligned}
+\]</div>
+<p>那么 <span class="arithmatex">\(IV'\oplus m'_1=IV\oplus\Delta\oplus m_1\oplus\Delta=IV\oplus m_1\)</span>，导致 PRF 的输入不变化，这导致 MAC 算法可被攻击</p>
+<p>可以证明：如果 <span class="arithmatex">\(F\)</span> 是一个安全的 PRF，那么 Basic CBC-MAC 对于具有相同固定分组数的消息是安全的</p>
+<h4 id="improvement">Improvement</h4>
+<p>分组数必须是相同的，否则假设允许不同的消息长度为不同的分组，先查询只有一个分组的信息得到 <span class="arithmatex">\((m,t)\)</span>，然后构造包含两个分组的新信息 <span class="arithmatex">\(m^*=m\Vert(m\oplus t)\)</span>，即可用 <span class="arithmatex">\((m^\ast,t)\)</span> 进行攻击</p>
+<p>有什么允许变长消息长度的改进方法？假设消息长度是分组长度 <span class="arithmatex">\(n\)</span> 的整数倍，给出两种：</p>
+<ul>
+<li>在消息<strong>开头</strong>额外添加消息长度的消息块</li>
+</ul>
+<p>即把 <span class="arithmatex">\(m'=|m|\Vert m\)</span> 作为实际的输入交给 CBC-MAC 算法。注意到 CBC-MAC 算法是从前往后链式得到的，而将消息长度放在开头，能够使编码后的消息集合具有 Prefix-free 性质，即任意一条合法编码后的消息都不是另一条合法编码后的消息的真前缀。因此，攻击者无法直接将一条合法编码消息作为另一条合法编码消息的前缀，实施 Basic CBC-MAC 的延长攻击</p>
+<blockquote>
+<p><span class="arithmatex">\(|m|\)</span> 不能放在末尾，否则将一条已经完成认证的编码消息作为另一条消息的前缀时，其前缀计算结果（CBC 链的前面部分）是完全相同的。此时攻击者就可以设计攻击了：</p>
+<p>任选两个不同的单分组消息 <span class="arithmatex">\(a,b\)</span>，向 Oracle 查询对应的标签 <span class="arithmatex">\(u,v\)</span>，其中把长度 <span class="arithmatex">\(L_1\)</span> 编码进了消息尾端。任选一个长度为 <span class="arithmatex">\(n\)</span> 的分组 <span class="arithmatex">\(x\)</span>，构造</p>
+<div class="arithmatex">\[
+M=a\Vert L_1\Vert(u\oplus x),\quad
+M'=b\Vert L_1\Vert(v\oplus x)
+\]</div>
+<p>可以算出，它们在处理第三个分组时的计算结果分别为</p>
+<div class="arithmatex">\[
+\begin{aligned}
+F_k(u\oplus(u\oplus x))&amp;=F_k(x)\\
+F_k(v\oplus(v\oplus x))&amp;=F_k(x)
+\end{aligned}
+\]</div>
+<p>由于两条消息的长度相同，在末尾加入相同的长度编码 <span class="arithmatex">\(L_3\)</span> 后，它们的最终标签均为 <span class="arithmatex">\(F_k(F_k(x)\oplus L_3)\)</span></p>
+<p>因此只需要向 Oracle 查询 <span class="arithmatex">\(M\)</span> 得到标签 <span class="arithmatex">\(t\)</span>，即可用 <span class="arithmatex">\((M',t)\)</span> 进行伪造。这一构造的基础基于 CBC 链式计算的前缀性质，以及异或运算的消去性质</p>
+</blockquote>
+<ul>
+<li>用额外的密钥对 CBC-MAC 的结果进行一次 PRF 运算，只输出 PRF 处理后的结果</li>
+</ul>
+<p>之前攻击 Basic CBC-MAC 的关键在于攻击者能够获得内部状态 <span class="arithmatex">\(t\)</span>，进而利用异或抵消这个状态。在对 <span class="arithmatex">\(t\)</span> 进行随机化后，攻击者就不能用原方法进行攻击</p>
+<p>可以证明这种构造具有变长消息认证的安全性</p>
+<h2 id="cca-security">CCA Security</h2>
+<p>话说我们刚刚提到的 MAC 似乎没有涉及加密，此处我们将加密和 MAC 融合。</p>
+<p>让我们从攻击模型开始设计。我们之前提到过两种攻击模型</p>
+<ul>
+<li>EAV（Eavesdropping Attack）：攻击者可以窃听挑战密文</li>
+<li>CPA（Chosen-Plaintext Attack）：攻击者还可以任意选择明文，向加密用 Oracle 获得对应的密文</li>
+</ul>
+<p>现在我们引入更困难的攻击模型</p>
+<ul>
+<li>CCA（Chosen-Ciphertext Attack）：攻击者不仅可以访问加密 Oracle，还可以访问解密 Oracle，只要不向解密 Oracle 查询挑战密文本身就是允许的</li>
+</ul>
+<p>显然 <span class="arithmatex">\(\text{CCA Security}\Rightarrow\text{CPA Security}\Rightarrow\text{EAV Security}\)</span></p>
+<blockquote>
+<p>以 <span class="arithmatex">\(\operatorname{Enc}_k(m)=(r,F_k(r)\oplus m),\;\operatorname{Dec}_k(r,s)=F_k(r)\oplus s\)</span> 的 CPA 安全加密方案为例，攻击者可以构造任意非零的异或向量 <span class="arithmatex">\(\Delta\)</span> 施加于 <span class="arithmatex">\(c\)</span>，通过解密 Oracle 得到解密结果后再异或一次 <span class="arithmatex">\(\Delta\)</span>，即可恢复原文</p>
+<p>它和 MAC 一样都需要预防篡改</p>
+</blockquote>
+<p>形式化地，对于 <span class="arithmatex">\(\operatorname{PrivK}^{\mathrm{cca}}_{A,\Pi}(n)\)</span> 实验：</p>
+<ol>
+<li>挑战者生成密钥 <span class="arithmatex">\(k\)</span></li>
+<li>攻击者可以访问 <span class="arithmatex">\(\operatorname{Enc}_k(\cdot)\)</span> 和 <span class="arithmatex">\(\operatorname{Dec}_k(\cdot)\)</span></li>
+<li>攻击者提交两条等长消息 <span class="arithmatex">\(m_0,m_1\)</span></li>
+<li>挑战者随机选择 <span class="arithmatex">\(b\in\{0,1\}\)</span>，返回挑战密文 <span class="arithmatex">\(c^*=\operatorname{Enc}_k(m_b)\)</span></li>
+<li>攻击者继续访问两个 Oracle，但不能请求解密 <span class="arithmatex">\(c^*\)</span></li>
+<li>攻击者输出猜测 <span class="arithmatex">\(b'\)</span>。如果 <span class="arithmatex">\(b'=b\)</span>，攻击成功</li>
+</ol>
+<p>若对于任意 PPT 攻击者 <span class="arithmatex">\(A\)</span>，存在可忽略函数 <span class="arithmatex">\(\operatorname{negl}\)</span>，使得</p>
+<div class="arithmatex">\[
+\Pr[\operatorname{PrivK}^{\mathrm{cca}}_{A,\Pi}(n)=1]
+\leq \frac12+\operatorname{negl}(n)
+\]</div>
+<p>那么它满足 CCA 安全。CCA 安全蕴含不可延展性（定义可参考笔记开头）</p>
+<h2 id="unforgeability">Unforgeability</h2>
+<p>CCA 安全性解决的是一种更强攻击模型下的机密性问题，不过似乎缺少了保护性相关的内容。因此我们再引入一个安全实验：Enc-Forge 实验</p>
+<ol>
+<li>挑战者运行 <span class="arithmatex">\(\operatorname{Gen}(1^n)\)</span>，生成秘密密钥 <span class="arithmatex">\(k\)</span></li>
+<li>攻击者获得加密 Oracle <span class="arithmatex">\(\operatorname{Enc}_k(\cdot)\)</span> 的访问权限，可以查询任意明文</li>
+<li>记所有查询过的明文组成的集合为 <span class="arithmatex">\(Q\)</span></li>
+<li>攻击者最终提交一个密文 <span class="arithmatex">\(c^*\)</span></li>
+<li>挑战者计算 <span class="arithmatex">\(m^*=\operatorname{Dec}_k(c^*)\)</span></li>
+</ol>
+<p>如果 <span class="arithmatex">\(\begin{cases}m^*\neq\bot\\m^*\notin Q\end{cases}\)</span>，则攻击成功（<span class="arithmatex">\(\bot\)</span> 表示解密失败或拒绝接受密文）</p>
+<p>对于任意 PPT 攻击者 <span class="arithmatex">\(A\)</span>，如果存在可忽略函数，使得：</p>
+<div class="arithmatex">\[
+\Pr[\operatorname{Enc\text{-}Forge}_{A,\Pi}(n)=1]
+\leq\operatorname{negl}(n)
+\]</div>
+<p>那么称该加密方案具有 Unforgeability（不可伪造性）</p>
+<blockquote>
+<p>Mac-forge 的攻击者目标是伪造新消息的合法标签</p>
+<p>Enc-forge 的攻击者目标是构造能解密出新消息的合法密文</p>
+</blockquote>
+<h2 id="authenticated-encryption">Authenticated Encryption</h2>
+<p>CCA Security 关注机密性，Unforgeability 关注完整性</p>
+<p>如果一个私钥方案同时满足这两个性质，那么我们称这个方案是一个 Authenticated Encryption Scheme</p>
+<p>如何构建实际的算法？假设我们有两个算法：</p>
+<ul>
+<li>一个 CPA-secure Encryption，记为 <span class="arithmatex">\(\Pi_E\)</span></li>
+<li>一个 Strongly Secure MAC，记为 <span class="arithmatex">\(\Pi_M\)</span></li>
+</ul>
+<p>我们尝试用这两个算法组合得到 AE 的算法。如何组合？我们有三种尝试</p>
+<ul>
+<li>Trail 1：我们同时对明文 <span class="arithmatex">\(m\)</span> 进行不同密钥的加密和认证，给出 <span class="arithmatex">\((c,t)\)</span>。接收方先解密 <span class="arithmatex">\(c\)</span> 得到 <span class="arithmatex">\(m\)</span>，然后验证 <span class="arithmatex">\(\operatorname{Vrfy}_{k_M}(m,t)\)</span></li>
+</ul>
+<div align="center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 232" width="660" height="232" font-family="system-ui, -apple-system, sans-serif">
+  <line x1="330" y1="12" x2="330" y2="220" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 4"></line>
+  <g fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5">
+    <rect x="115" y="46" width="90" height="32" rx="6"></rect>
+    <rect x="445" y="190" width="110" height="32" rx="6"></rect>
+  </g>
+  <g fill="#5c7cfa" fill-opacity="0.12" stroke="#5c7cfa" stroke-opacity="0.85" stroke-width="1.5">
+    <rect x="25" y="104" width="110" height="40" rx="6"></rect>
+    <rect x="45" y="166" width="114" height="34" rx="6"></rect>
+    <rect x="385" y="28" width="114" height="32" rx="6"></rect>
+    <rect x="387" y="76" width="110" height="38" rx="6"></rect>
+  </g>
+  <g fill="#4caf50" fill-opacity="0.12" stroke="#4caf50" stroke-opacity="0.85" stroke-width="1.5">
+    <rect x="185" y="104" width="110" height="40" rx="6"></rect>
+    <rect x="161" y="166" width="114" height="34" rx="6"></rect>
+    <rect x="501" y="28" width="114" height="32" rx="6"></rect>
+    <rect x="385" y="134" width="230" height="38" rx="6"></rect>
+  </g>
+  <path d="M 160 78 V 90 M 80 104 V 90 H 240 V 104 M 80 144 V 166 M 240 144 V 166 M 442 60 V 76 M 442 114 V 134 M 558 60 V 134 M 500 172 V 190" fill="none" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+  <g fill="currentColor" font-size="14" text-anchor="middle">
+    <text x="160" y="18" font-size="12" fill-opacity="0.55">加密</text>
+    <text x="500" y="18" font-size="12" fill-opacity="0.55">解密</text>
+    <text x="160" y="67">明文 m</text>
+    <text x="80" y="121" font-size="13" font-weight="600">Encrypt</text>
+    <text x="80" y="136" font-size="11.5" fill-opacity="0.85">k<tspan font-size="9" dy="2">E</tspan></text>
+    <text x="240" y="121" font-size="13" font-weight="600">MAC</text>
+    <text x="240" y="136" font-size="11.5" fill-opacity="0.85">k<tspan font-size="9" dy="2">M</tspan></text>
+    <text x="102" y="188">密文 c</text>
+    <text x="218" y="188">标签 t</text>
+    <text x="442" y="49">密文 c</text>
+    <text x="558" y="49">标签 t</text>
+    <text x="442" y="92" font-size="13" font-weight="600">Decrypt</text>
+    <text x="442" y="107" font-size="11.5" fill-opacity="0.85">k<tspan font-size="9" dy="2">E</tspan></text>
+    <text x="432" y="128" font-size="12" fill-opacity="0.8">m</text>
+    <text x="568" y="128" font-size="12" fill-opacity="0.8">t</text>
+    <text x="500" y="150" font-size="13" font-weight="600">Verify</text>
+    <text x="500" y="165" font-size="11.5" fill-opacity="0.85">k<tspan font-size="9" dy="2">M</tspan></text>
+    <text x="500" y="211">明文 m / ⊥</text>
+  </g>
+</svg>
+</div>
+
+<p>显然它是不保证安全的，因为 MAC 完全不管机密性，直接对明文 <span class="arithmatex">\(m\)</span> 算 MAC 并明文发送 <span class="arithmatex">\(t\)</span>，会通过 <span class="arithmatex">\(t\)</span> 泄露 <span class="arithmatex">\(m\)</span> 的信息</p>
+<blockquote>
+<p>我们证明它不满足 CPA-Secure：攻击者 <span class="arithmatex">\(\mathcal A\)</span> 选择两个不同的等长明文 <span class="arithmatex">\(m_0,m_1\)</span>，使用 Encryption Oracle 对 <span class="arithmatex">\(m_0\)</span> 进行加密得到 <span class="arithmatex">\((c_0,t_0)\)</span>，此时的 <span class="arithmatex">\(t_0=\operatorname{Mac}_{k_M}(m_0)\)</span></p>
+<p>提交挑战消息 <span class="arithmatex">\((m_0,m_1)\)</span>，Challenger 随机选择 <span class="arithmatex">\(b\in\{0,1\}\)</span>，返回 <span class="arithmatex">\((c^*,t^*)\gets\operatorname{Enc}'_k(m_b)\)</span></p>
+<p>攻击者根据 <span class="arithmatex">\(b'= \begin{cases}0 &amp; t^*=t_0\\1 &amp; t^*\ne t_0\end{cases}\)</span>，由于 MAC 的确定性（<span class="arithmatex">\(b=0\)</span> 时 <span class="arithmatex">\(t^* = t_0\)</span> 一定成立），所以猜测成功的概率是不小于 <span class="arithmatex">\(1-\operatorname{negl}(n)\)</span> 的</p>
+<p>因此它更不可能是 CCA-secure 的</p>
+</blockquote>
+<ul>
+<li>Trail 2：我们先对明文认证，再把明文和认证标签一起加密，给出 <span class="arithmatex">\(c\)</span>。接收方先解密 <span class="arithmatex">\(c\)</span> 得到 <span class="arithmatex">\(m\Vert t\)</span>，然后验证 <span class="arithmatex">\(\operatorname{Vrfy}_{k_M}(m,t)\)</span></li>
+</ul>
+<div align="center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 238" width="660" height="238" font-family="system-ui, -apple-system, sans-serif">
+  <line x1="330" y1="12" x2="330" y2="226" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 4"></line>
+  <g fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5">
+    <rect x="115" y="28" width="90" height="32" rx="6"></rect>
+    <rect x="445" y="198" width="110" height="32" rx="6"></rect>
+  </g>
+  <g fill="#4caf50" fill-opacity="0.12" stroke="#4caf50" stroke-opacity="0.85" stroke-width="1.5">
+    <rect x="175" y="80" width="110" height="38" rx="6"></rect>
+    <rect x="385" y="142" width="230" height="38" rx="6"></rect>
+  </g>
+  <g fill="#5c7cfa" fill-opacity="0.12" stroke="#5c7cfa" stroke-opacity="0.85" stroke-width="1.5">
+    <rect x="45" y="142" width="230" height="38" rx="6"></rect>
+    <rect x="105" y="198" width="110" height="32" rx="6"></rect>
+    <rect x="445" y="28" width="110" height="32" rx="6"></rect>
+    <rect x="385" y="80" width="230" height="38" rx="6"></rect>
+  </g>
+  <path d="M 160 60 V 70 M 90 142 V 70 H 230 V 80 M 230 118 V 142 M 160 180 V 198 M 500 60 V 80 M 430 118 V 142 M 570 118 V 142 M 500 180 V 198" fill="none" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+  <g fill="currentColor" font-size="14" text-anchor="middle">
+    <text x="160" y="18" font-size="12" fill-opacity="0.55">加密</text>
+    <text x="500" y="18" font-size="12" fill-opacity="0.55">解密</text>
+    <text x="160" y="49">明文 m</text>
+    <text x="230" y="96" font-size="13" font-weight="600">MAC</text>
+    <text x="230" y="111" font-size="11.5" fill-opacity="0.85">k<tspan font-size="9" dy="2">M</tspan></text>
+    <text x="80" y="134" font-size="12" fill-opacity="0.8">m</text>
+    <text x="240" y="134" font-size="12" fill-opacity="0.8">t</text>
+    <text x="160" y="158" font-size="13" font-weight="600">Encrypt</text>
+    <text x="160" y="173" font-size="11.5" fill-opacity="0.85">k<tspan font-size="9" dy="2">E</tspan></text>
+    <text x="160" y="219">密文 c</text>
+    <text x="500" y="49">密文 c</text>
+    <text x="500" y="96" font-size="13" font-weight="600">Decrypt</text>
+    <text x="500" y="111" font-size="11.5" fill-opacity="0.85">k<tspan font-size="9" dy="2">E</tspan></text>
+    <text x="420" y="134" font-size="12" fill-opacity="0.8">m</text>
+    <text x="580" y="134" font-size="12" fill-opacity="0.8">t</text>
+    <text x="500" y="158" font-size="13" font-weight="600">Verify</text>
+    <text x="500" y="173" font-size="11.5" fill-opacity="0.85">k<tspan font-size="9" dy="2">M</tspan></text>
+    <text x="500" y="219">明文 m / ⊥</text>
+  </g>
+</svg>
+</div>
+
+<p>它也是不保证安全的，因为 MAC 值认证了明文没有认证密文</p>
+<blockquote>
+<p>我们证明它不一定满足 CCA-Secure：假设有一个 CPA-secure Encryption 方案 <span class="arithmatex">\(\Pi_E\)</span>，我们对其进行改造，在加密生成的密文末尾附加一个 bit <span class="arithmatex">\(0\)</span>，而解密时忽略最后一个 bit</p>
+<div class="arithmatex">\[
+\widehat{\operatorname{Enc}}_k(m)
+=\operatorname{Enc}_k(m)\Vert 0 \qquad \widehat{\operatorname{Dec}}_k(c\Vert x)
+=\operatorname{Dec}_k(c)
+\]</div>
+<p>显然，改造后的 Encryption 仍然是 CPA-secure 的，因为附加的 bit 不会泄露任何明文信息。现在引入一个攻击者 <span class="arithmatex">\(\mathcal A\)</span> 选择两个不同的等长明文 <span class="arithmatex">\(m_0,m_1\)</span>，提交挑战消息 <span class="arithmatex">\((m_0,m_1)\)</span>，Challenger 随机选择 <span class="arithmatex">\(b\in\{0,1\}\)</span>，返回挑战密文 <span class="arithmatex">\(c^*=\operatorname{Enc}_{k_E}(m_b\Vert t_b)\Vert 0\)</span></p>
+<p>其中 <span class="arithmatex">\(t_b=\operatorname{Mac}_{k_M}(m_b)\)</span>。攻击者翻转挑战密文的最后一个 bit，得到</p>
+<div class="arithmatex">\[
+c'=\operatorname{Enc}_{k_E}(m_b\Vert t_b)\Vert 1
+\]</div>
+<p>由于 <span class="arithmatex">\(c'\neq c^*\)</span>，攻击者可以将 <span class="arithmatex">\(c'\)</span> 提交给 Decryption Oracle。由于解密算法忽略最后一个 bit，解密得到的仍然是 <span class="arithmatex">\(m_b\Vert t_b\)</span>，因此 MAC 验证必然通过，Decryption Oracle 返回 <span class="arithmatex">\(m_b\)</span></p>
+<p>攻击者通过比较返回的明文和 <span class="arithmatex">\(m_0,m_1\)</span>，即可确定 <span class="arithmatex">\(b\)</span>，因此猜测成功的概率为 <span class="arithmatex">\(1\)</span></p>
+<p>所以该方案不满足 CCA-Secure，其攻击核心在于我们没有关心密文的认证，导致我在密文后面添加任意的不参与解密的后缀，都可以构造任意的合法密文提交</p>
+</blockquote>
+<ul>
+<li>Trail 3：我们先对明文加密，然后对密文计算 MAC，给出 <span class="arithmatex">\((c, t)\)</span>。接收方先验证 <span class="arithmatex">\(\operatorname{Vrfy}_{k_M}(c,t)\)</span>，验证通过时再解密 <span class="arithmatex">\(c\)</span> 得到 <span class="arithmatex">\(m\)</span></li>
+</ul>
+<div align="center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 242" width="660" height="242" font-family="system-ui, -apple-system, sans-serif">
+  <line x1="330" y1="12" x2="330" y2="230" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 4"></line>
+  <g fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5">
+    <rect x="115" y="28" width="90" height="32" rx="6"></rect>
+    <rect x="392" y="200" width="100" height="34" rx="6"></rect>
+    <rect x="523" y="200" width="70" height="34" rx="6"></rect>
+  </g>
+  <g fill="#5c7cfa" fill-opacity="0.12" stroke="#5c7cfa" stroke-opacity="0.85" stroke-width="1.5">
+    <rect x="105" y="76" width="110" height="38" rx="6"></rect>
+    <rect x="45" y="200" width="114" height="34" rx="6"></rect>
+    <rect x="385" y="28" width="114" height="32" rx="6"></rect>
+    <rect x="387" y="142" width="110" height="38" rx="6"></rect>
+  </g>
+  <g fill="#4caf50" fill-opacity="0.12" stroke="#4caf50" stroke-opacity="0.85" stroke-width="1.5">
+    <rect x="163" y="142" width="110" height="38" rx="6"></rect>
+    <rect x="161" y="200" width="114" height="34" rx="6"></rect>
+    <rect x="501" y="28" width="114" height="32" rx="6"></rect>
+    <rect x="503" y="76" width="110" height="38" rx="6"></rect>
+  </g>
+  <path d="M 160 60 V 76 M 160 114 V 128 M 102 200 V 128 H 218 V 142 M 218 180 V 200 M 442 60 V 142 M 442 95 H 502 M 496 91 L 502 95 L 496 99 M 558 60 V 76 M 558 114 V 200 M 558 161 H 498 M 504 157 L 498 161 L 504 165 M 442 180 V 200" fill="none" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+  <g fill="currentColor" font-size="14" text-anchor="middle">
+    <text x="160" y="18" font-size="12" fill-opacity="0.55">加密</text>
+    <text x="500" y="18" font-size="12" fill-opacity="0.55">解密</text>
+    <text x="160" y="49">明文 m</text>
+    <text x="160" y="92" font-size="13" font-weight="600">Encrypt</text>
+    <text x="160" y="107" font-size="11.5" fill-opacity="0.85">k<tspan font-size="9" dy="2">E</tspan></text>
+    <text x="92" y="165" font-size="12" fill-opacity="0.8">c</text>
+    <text x="218" y="158" font-size="13" font-weight="600">MAC</text>
+    <text x="218" y="173" font-size="11.5" fill-opacity="0.85">k<tspan font-size="9" dy="2">M</tspan></text>
+    <text x="102" y="222">密文 c</text>
+    <text x="218" y="222">标签 t</text>
+    <text x="442" y="49">密文 c</text>
+    <text x="558" y="49">标签 t</text>
+    <text x="472" y="89" font-size="12" fill-opacity="0.8">c</text>
+    <text x="558" y="92" font-size="13" font-weight="600">Verify</text>
+    <text x="558" y="107" font-size="11.5" fill-opacity="0.85">k<tspan font-size="9" dy="2">M</tspan></text>
+    <text x="528" y="155" font-size="12" fill-opacity="0.8">✓</text>
+    <text x="569" y="185" font-size="12" fill-opacity="0.8">✗</text>
+    <text x="442" y="158" font-size="13" font-weight="600">Decrypt</text>
+    <text x="442" y="173" font-size="11.5" fill-opacity="0.85">k<tspan font-size="9" dy="2">E</tspan></text>
+    <text x="442" y="222">明文 m</text>
+    <text x="558" y="222">⊥</text>
+  </g>
+</svg>
+</div>
+
+<p>它是保证安全的，我们发现最关键的因素在于：这个方案先进行 MAC 验证，后进行解密。攻击者修改密文之后，如果不能伪造新的合法 MAC 标签，接收方不执行解密算法</p>
+<p>我们称这个方案为 Encrypt-then-Authenticate（EtA）</p>
+<blockquote>
+<p><strong>证明 Unforgeability</strong></p>
+<p>假设攻击者能够伪造一个新的合法密文 <span class="arithmatex">\((c^*,t^*)\)</span>，则必然有</p>
+<div class="arithmatex">\[
+\operatorname{Vrfy}_{k_M}(c^*,t^*)=1
+\]</div>
+<p>若 <span class="arithmatex">\(c^*\)</span> 从未被认证过，则攻击者为新消息伪造了合法标签；否则，攻击者为已认证的消息伪造了新的合法标签。两种情况均违反 MAC 的 Strong Unforgeability</p>
+<p>因此，攻击者成功伪造密文的概率是 negligible 的</p>
+<p><strong>证明 CCA Security</strong></p>
+<p>考虑攻击者对 Decryption Oracle 的查询：</p>
+<ul>
+<li>若查询之前由 Encryption Oracle 输出的密文，则返回攻击者已知的明文，不提供新信息</li>
+<li>若查询挑战密文本身，则实验禁止该查询</li>
+<li>若查询新的密文，由于密文的不可伪造性，除 negligible 的概率外，均返回 <span class="arithmatex">\(\bot\)</span></li>
+</ul>
+<p>因此，可以通过查找历史加密记录来模拟 Decryption Oracle，对未知密文直接返回 <span class="arithmatex">\(\bot\)</span>，且模拟过程不需要加密密钥</p>
+<p>若存在攻击者能以不可忽略的优势破坏 EtA 的 CCA Security，则可以自行生成 MAC 密钥，利用底层 CPA Encryption Oracle 和上述模拟的 Decryption Oracle，构造一个破坏底层 CPA Security 的攻击者，矛盾</p>
+<p>因此，EtA 满足 CCA Security 和 Unforgeability，是一个 Authenticated Encryption Scheme</p>
+</blockquote>
+<p>AES-GCM 就是一个具体的 EA 方案，使用 Counter Mode 进行加密，使用 Galois 域运算进行认证（略）</p>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-20"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-20T16:19:30.924644+08:00">2026-12-20</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-21"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T03:18:54.983316+08:00">2026-12-21</time></span></div></div></div>
 
 
 
