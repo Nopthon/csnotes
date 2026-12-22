@@ -1,7 +1,7 @@
 site_name: CSNote
 
 theme:
-  name: materialx         # material
+  name: materialx # material
   logo: assets/burger.svg
   favicon: assets/burger.svg
   features:
@@ -22,7 +22,7 @@ theme:
 
     # Palette toggle for light mode
     - media: "(prefers-color-scheme: light)"
-      scheme: default 
+      scheme: default
       primary: deep purple
       accent: purple
       toggle:
@@ -37,7 +37,7 @@ theme:
       toggle:
         icon: material/brightness-4
         name: Switch to system preference
-        
+
   custom_dir: overrides
 
 # repo_url: https://github.com/Nopthon/csnotes
@@ -45,24 +45,23 @@ theme:
 # repo_name: CSNote repo
 
 plugins:
-  - search
+  # - search
   # - statistics
   - glightbox:
       width: 80%
-  - blog:
-      archive: false
-      # archive_date_format: MMMM yyyy
-      post_readtime: true
-      post_url_format: "{categories}/{slug}"
-      post_url_max_categories: 2
-      
+#   - blog:
+#       archive: false
+#       # archive_date_format: MMMM yyyy
+#       post_readtime: true
+#       post_url_format: "{categories}/{slug}"
+#       post_url_max_categories: 2
 
   - document-dates:
       position: bottom # top
       type: date
       # exclude:
-      date_format: '%Y-%m-%d'
-      time_format: '%H:%M:%S'
+      date_format: "%Y-%m-%d"
+      time_format: "%H:%M:%S"
       show_author: false
   # - privacy
   - encryptcontent: {}
@@ -86,22 +85,22 @@ markdown_extensions:
       linenums_style: pymdownx.inline
   - pymdownx.arithmatex:
       generic: true
-  
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/latex-copy.css
   - https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css
-  - https://fonts.loli.net/css?family=JetBrains Mono:400,500,600,700&display=swap
-  - https://cdn.staticfile.org/lxgw-wenkai-webfont/1.6.0/lxgwwenkai-regular.css
-  - https://cdn.staticfile.org/lxgw-wenkai-webfont/1.6.0/lxgwwenkaimono-bold.css
+  - https://fonts.googleapis.cn/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap
+  - https://cdn.bootcdn.net/ajax/libs/lxgw-wenkai-webfont/1.7.0/lxgwwenkai-regular.min.css
+  - https://cdn.bootcdn.net/ajax/libs/lxgw-wenkai-webfont/1.7.0/lxgwwenkaimono-bold.min.css
 
 extra_javascript:
   - https://events.vercount.one/js
   - stylesheets/extra.js
   - https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js
   - https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js
+  - stylesheets/latex-copy.js
   # - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
-
 # ------------------------------------------------------------#
 #               <-. (`-')_ (`-')  _       (`-')               # ------------------------------------------------------------------------------------
 #                  \( OO) )(OO ).-/      _(OO )               # ------------------------------------------------------------------------------------
@@ -113,246 +112,187 @@ extra_javascript:
 #               `--'  `--' `--' `--'    `-'                   # ------------------------------------------------------------------------------------
 # ------------------------------------------------------------#
 
-nav: 
+nav:
   - intro: index.md
-    
-  - Study-notes:
-    - intro: study-notes/index.md
 
-    - In-class: 
-        
+  - Course-notes:
+      - intro: study-notes/index.md
+    #   - 形式语言与自动机:
+    #       - intro: study-notes/in-class/FLA/index.md
+    #       - Finite Automata: study-notes/in-class/FLA/ch1.md
+    #       - Regular Expressions: study-notes/in-class/FLA/ch2.md
+    #       - Context-Free Grammars: study-notes/in-class/FLA/ch3.md
+    
+      - 软件分析:
+          - intro: study-notes/in-class/Static/index.md
+          - Introduction: study-notes/in-class/Static/ch1.md
+          - Intermediate Representation: study-notes/in-class/Static/ch2.md
+          - Data Flow Analysis - Applications: study-notes/in-class/Static/ch3.md
+          - Data Flow Analysis - Foundations: study-notes/in-class/Static/ch4.md
+          - Interprocedural Analysis: study-notes/in-class/Static/ch5.md
+          - Pointer Analysis - Introduction: study-notes/in-class/Static/ch6.md
+          # - Pointer Analysis - Foundations: study-notes/in-class/Static/ch7.md
+
+      - Crypto:
+          - intro: study-notes/in-class/Crypto/index.md
+          - Classical Ciphers: study-notes/in-class/Crypto/ch1.md
+          - Perfect Secrecy: study-notes/in-class/Crypto/ch2.md
+          - Computational Security: study-notes/in-class/Crypto/ch3.md
+          - Stream Cipher: study-notes/in-class/Crypto/ch4.md
+          - CPA Security and Pseudorandom Functions: study-notes/in-class/Crypto/ch5.md
+          - Block Cipher: study-notes/in-class/Crypto/ch6.md
+          - Message Authentication: study-notes/in-class/Crypto/ch7.md
+          - Hash Functions and Applications: study-notes/in-class/Crypto/ch8.md
+          - One-Way Functions and Hard-Core Predicates: study-notes/in-class/Crypto/ch9.md
+          - Number Theory and Cryptographic Hardness Assumptions: study-notes/in-class/Crypto/ch10.md
+          - Key Management and the Public-Key Revolution: study-notes/in-class/Crypto/ch11.md
+          - Public-Key Encryption: study-notes/in-class/Crypto/ch12.md
+          - Digital Signature Schemes: study-notes/in-class/Crypto/ch13.md
+
+      - Networks:
+          - intro: study-notes/in-class/Networks/index.md
+          - Intro: study-notes/in-class/Networks/ch1.md
+          - Application Layer: study-notes/in-class/Networks/ch2.md
+          - Transport Layer:  study-notes/in-class/Networks/ch3.md
+
       - 计算方法:
-        - intro: study-notes/in-class/Numerical-method/index.md
-        - 函数求根，牛顿法: study-notes/in-class/Numerical-method/ch1.md
-        - 插值，秘密分享，自纠错码: study-notes/in-class/Numerical-method/ch2.md
-        - Chebyshev 插值与 Chebyshev 多项式，范数: study-notes/in-class/Numerical-method/ch3.md
-        - 最小二乘法，Gram-Schmidt 正交化与 QR 分解: study-notes/in-class/Numerical-method/ch4.md
-        - FFT，高斯消元与LU分解: study-notes/in-class/Numerical-method/ch5.md
-        - 算子范数，条件数和迭代法: study-notes/in-class/Numerical-method/ch6.md
-        - 特征值与幂迭代: study-notes/in-class/Numerical-method/ch7.md
-        - <del>特征值的其它迭代方法，SVD</del>: study-notes/in-class/Numerical-method/ch8.md
-        - <del>迭代法解线性方程组：梯度下降方法与共轭梯度</del>: study-notes/in-class/Numerical-method/ch9.md
-        - <del>幂迭代的特例：随机游走与马尔可夫链</del>: study-notes/in-class/Numerical-method/ch10.md
-        - <del>谱图论</del>: study-notes/in-class/Numerical-method/ch11.md
-        - <del>电阻电路网络，碰撞时间和遍历时间</del>: study-notes/in-class/Numerical-method/ch12.md
-        - <del>线性规划入门</del>: study-notes/in-class/Numerical-method/ch13.md
-        - <del>LP 顶点，对偶性和零和游戏</del>: study-notes/in-class/Numerical-method/ch14.md
+          - intro: study-notes/in-class/Numerical-method/index.md
+          - 函数求根，牛顿法: study-notes/in-class/Numerical-method/ch1.md
+          - 插值，秘密分享，自纠错码: study-notes/in-class/Numerical-method/ch2.md
+          - Chebyshev 插值与 Chebyshev 多项式，范数: study-notes/in-class/Numerical-method/ch3.md
+          - 最小二乘法，Gram-Schmidt 正交化与 QR 分解: study-notes/in-class/Numerical-method/ch4.md
+          - FFT，高斯消元与LU分解: study-notes/in-class/Numerical-method/ch5.md
+          - 算子范数，条件数和迭代法: study-notes/in-class/Numerical-method/ch6.md
+          - 特征值与幂迭代: study-notes/in-class/Numerical-method/ch7.md
+          - <del>特征值的其它迭代方法，SVD</del>: study-notes/in-class/Numerical-method/ch8.md
+          - <del>迭代法解线性方程组：梯度下降方法与共轭梯度</del>: study-notes/in-class/Numerical-method/ch9.md
+          - <del>幂迭代的特例：随机游走与马尔可夫链</del>: study-notes/in-class/Numerical-method/ch10.md
+          - <del>谱图论</del>: study-notes/in-class/Numerical-method/ch11.md
+          - <del>电阻电路网络，碰撞时间和遍历时间</del>: study-notes/in-class/Numerical-method/ch12.md
+          - <del>线性规划入门</del>: study-notes/in-class/Numerical-method/ch13.md
+          - <del>LP 顶点，对偶性和零和游戏</del>: study-notes/in-class/Numerical-method/ch14.md
 
       - 机器学习导论:
-        - intro: study-notes/in-class/ML/index.md
-        - 绪论: study-notes/in-class/ML/ch0.md
-        - 数学基础-1: study-notes/in-class/ML/ch1-1.md
-        - 数学基础-2: study-notes/in-class/ML/ch1-2.md
-        - 数学基础-Extra: study-notes/in-class/ML/ch1-3.md
-        - 模型评估与选择: study-notes/in-class/ML/ch2.md
-        - 线性模型: study-notes/in-class/ML/ch3.md
-        - 降维：主成分分析: study-notes/in-class/ML/ch3-extra.md
-        - 决策树: study-notes/in-class/ML/ch4.md
-        - 支持向量机: study-notes/in-class/ML/ch5.md
-        - <del>神经网络</del>: study-notes/in-class/ML/ch6.md
-        - <del>深度学习</del>: study-notes/in-class/ML/ch7.md
-        - <del>贝叶斯分类器</del>: study-notes/in-class/ML/ch8.md
-        - <del>集成学习</del>: study-notes/in-class/ML/ch9.md
-        - <del>聚类</del>: study-notes/in-class/ML/ch10.md
+          - intro: study-notes/in-class/ML/index.md
+          - 绪论: study-notes/in-class/ML/ch0.md
+          - 数学基础-1: study-notes/in-class/ML/ch1-1.md
+          - 数学基础-2: study-notes/in-class/ML/ch1-2.md
+          - 数学基础-Extra: study-notes/in-class/ML/ch1-3.md
+          - 模型评估与选择: study-notes/in-class/ML/ch2.md
+          - 线性模型: study-notes/in-class/ML/ch3.md
+          - 降维：主成分分析: study-notes/in-class/ML/ch3-extra.md
+          - 决策树: study-notes/in-class/ML/ch4.md
+          - 支持向量机: study-notes/in-class/ML/ch5.md
+          - <del>神经网络</del>: study-notes/in-class/ML/ch6.md
+          - <del>深度学习</del>: study-notes/in-class/ML/ch7.md
+          - <del>贝叶斯分类器</del>: study-notes/in-class/ML/ch8.md
+          - <del>集成学习</del>: study-notes/in-class/ML/ch9.md
+          - <del>聚类</del>: study-notes/in-class/ML/ch10.md
 
       - 算法设计与分析:
-        - intro: study-notes/in-class/Algorithm/index.md
-        - Introduction: study-notes/in-class/Algorithm/ch1.md
-        - Basic Graph Algorithms: study-notes/in-class/Algorithm/ch2.md
-        - Data Structures: study-notes/in-class/Algorithm/ch3.md
-        - Divide and Conque: study-notes/in-class/Algorithm/ch4.md
-        - Greedy Algorithms: study-notes/in-class/Algorithm/ch5.md
-        - Dynamic Programming: study-notes/in-class/Algorithm/ch6.md
-        - Graph Algorithms: study-notes/in-class/Algorithm/ch7.md
-        - Network Flow: study-notes/in-class/Algorithm/ch8.md
-        - NP-Completeness: study-notes/in-class/Algorithm/ch9.md
-        - Advanced Topics: study-notes/in-class/Algorithm/ch10.md
+          - intro: study-notes/in-class/Algorithm/index.md
+          - Introduction: study-notes/in-class/Algorithm/ch1.md
+          - Basic Graph Algorithms: study-notes/in-class/Algorithm/ch2.md
+          - Data Structures: study-notes/in-class/Algorithm/ch3.md
+          - Divide and Conque: study-notes/in-class/Algorithm/ch4.md
+          - Greedy Algorithms: study-notes/in-class/Algorithm/ch5.md
+          - Dynamic Programming: study-notes/in-class/Algorithm/ch6.md
+          - Graph Algorithms: study-notes/in-class/Algorithm/ch7.md
+          - Network Flow: study-notes/in-class/Algorithm/ch8.md
+          - NP-Completeness: study-notes/in-class/Algorithm/ch9.md
+          - Advanced Topics: study-notes/in-class/Algorithm/ch10.md
 
       - ICS:
-        - intro: study-notes/in-class/ICS/index.md
-        - ICS Theory:
-          - intro: study-notes/in-class/ICS/ICS-Theory/index.md
-          - 计算机系统概述: study-notes/in-class/ICS/ICS-Theory/ch1.md
-          - 数据的机器级表示与处理: study-notes/in-class/ICS/ICS-Theory/ch2.md
-          - 程序转换与指令系统: study-notes/in-class/ICS/ICS-Theory/ch3.md
-          - 程序的机器级表示: study-notes/in-class/ICS/ICS-Theory/ch4.md
-          - 程序的链接与加载执行: study-notes/in-class/ICS/ICS-Theory/ch5.md
-          - 存储器层次结构: study-notes/in-class/ICS/ICS-Theory/ch6.md
-          - 虚拟存储器: study-notes/in-class/ICS/ICS-Theory/ch7.md
-          - 进程与异常控制流: study-notes/in-class/ICS/ICS-Theory/ch8.md
-          - I/O 操作的实现: study-notes/in-class/ICS/ICS-Theory/ch9.md
+          - intro: study-notes/in-class/ICS/index.md
+          - ICS Theory:
+              - intro: study-notes/in-class/ICS/ICS-Theory/index.md
+              - 计算机系统概述: study-notes/in-class/ICS/ICS-Theory/ch1.md
+              - 数据的机器级表示与处理: study-notes/in-class/ICS/ICS-Theory/ch2.md
+              - 程序转换与指令系统: study-notes/in-class/ICS/ICS-Theory/ch3.md
+              - 程序的机器级表示: study-notes/in-class/ICS/ICS-Theory/ch4.md
+              - 程序的链接与加载执行: study-notes/in-class/ICS/ICS-Theory/ch5.md
+              - 存储器层次结构: study-notes/in-class/ICS/ICS-Theory/ch6.md
+              - 虚拟存储器: study-notes/in-class/ICS/ICS-Theory/ch7.md
+              - 进程与异常控制流: study-notes/in-class/ICS/ICS-Theory/ch8.md
+              - <del>I/O 操作的实现</del>: study-notes/in-class/ICS/ICS-Theory/ch9.md
 
-        - ICS Labs:
-          - Binalab: study-notes/in-class/ICS/ICS-Labs/Binalab.md
-          - Linklab: study-notes/in-class/ICS/ICS-Labs/Linklab.md
-          - Bufolab: study-notes/in-class/ICS/ICS-Labs/Bufolab.md
+          - ICS Labs:
+              - Binalab: study-notes/in-class/ICS/ICS-Labs/Binalab.md
+              - Linklab: study-notes/in-class/ICS/ICS-Labs/Linklab.md
+              - Bufolab: study-notes/in-class/ICS/ICS-Labs/Bufolab.md
 
-        - ICSPA x86 note: 
-          - README FIRST: study-notes/in-class/ICS/ICSPA-x86/README.md
-          # - Closed temporaily: 404.md
-          - PA0: study-notes/in-class/ICS/ICSPA-x86/PA0.md
-          - PA1: study-notes/in-class/ICS/ICSPA-x86/PA1.md
-          - PA2-1: study-notes/in-class/ICS/ICSPA-x86/PA2-1.md
-          - i386 指令结构 for PA2-1: study-notes/in-class/ICS/ICSPA-x86/i386.md
-          - PA2-2: study-notes/in-class/ICS/ICSPA-x86/PA2-2.md
-          - PA2-3: study-notes/in-class/ICS/ICSPA-x86/PA2-3.md
-          - Before PA3&&4: study-notes/in-class/ICS/ICSPA-x86/Before_PA3_&&_4.md
-          - PA3-1: study-notes/in-class/ICS/ICSPA-x86/PA3-1.md
-          - PA3-2: study-notes/in-class/ICS/ICSPA-x86/PA3-2.md
-          - PA3-3: study-notes/in-class/ICS/ICSPA-x86/PA3-3.md
-          - PA4-0: study-notes/in-class/ICS/ICSPA-x86/PA4-0.md
-          - PA4-1: study-notes/in-class/ICS/ICSPA-x86/PA4-1.md
-          - PA4-2: study-notes/in-class/ICS/ICSPA-x86/PA4-2.md
-          - PA4-3: study-notes/in-class/ICS/ICSPA-x86/PA4-3.md
-          - A journey of debugging: study-notes/in-class/ICS/ICSPA-x86/A_journey_of_debug.md
+          - ICSPA x86 note:
+              - README FIRST: study-notes/in-class/ICS/ICSPA-x86/README.md
+              # - Closed temporaily: 404.md
+              - PA0: study-notes/in-class/ICS/ICSPA-x86/PA0.md
+              - PA1: study-notes/in-class/ICS/ICSPA-x86/PA1.md
+              - PA2-1: study-notes/in-class/ICS/ICSPA-x86/PA2-1.md
+              - i386 指令结构 for PA2-1: study-notes/in-class/ICS/ICSPA-x86/i386.md
+              - PA2-2: study-notes/in-class/ICS/ICSPA-x86/PA2-2.md
+              - PA2-3: study-notes/in-class/ICS/ICSPA-x86/PA2-3.md
+              - Before PA3&&4: study-notes/in-class/ICS/ICSPA-x86/Before_PA3_&&_4.md
+              - PA3-1: study-notes/in-class/ICS/ICSPA-x86/PA3-1.md
+              - PA3-2: study-notes/in-class/ICS/ICSPA-x86/PA3-2.md
+              - PA3-3: study-notes/in-class/ICS/ICSPA-x86/PA3-3.md
+              - PA4-0: study-notes/in-class/ICS/ICSPA-x86/PA4-0.md
+              - PA4-1: study-notes/in-class/ICS/ICSPA-x86/PA4-1.md
+              - PA4-2: study-notes/in-class/ICS/ICSPA-x86/PA4-2.md
+              - PA4-3: study-notes/in-class/ICS/ICSPA-x86/PA4-3.md
+              - A journey of debugging: study-notes/in-class/ICS/ICSPA-x86/A_journey_of_debug.md
 
       - 网络攻防实战 Labs:
-        - intro: study-notes/in-class/Network-attack-and-defense-in-action/index.md
-        - Lab01: study-notes/in-class/Network-attack-and-defense-in-action/lab01.md
-        - Lab02: study-notes/in-class/Network-attack-and-defense-in-action/lab02.md
-        - Lab03: study-notes/in-class/Network-attack-and-defense-in-action/lab03.md
-        - Lab04: study-notes/in-class/Network-attack-and-defense-in-action/lab04.md
-        - Lab05: study-notes/in-class/Network-attack-and-defense-in-action/lab05.md
-        - Lab06: study-notes/in-class/Network-attack-and-defense-in-action/lab06.md
-        - Lab06.5: study-notes/in-class/Network-attack-and-defense-in-action/lab06.5.md
-        - Lab07(PWN): study-notes/in-class/Network-attack-and-defense-in-action/lab07(PWN).md
-        - Lab08: study-notes/in-class/Network-attack-and-defense-in-action/lab08.md
-        - Lab09: study-notes/in-class/Network-attack-and-defense-in-action/lab09.md
+          - intro: study-notes/in-class/Network-attack-and-defense-in-action/index.md
+          - Lab01: study-notes/in-class/Network-attack-and-defense-in-action/lab01.md
+          - Lab02: study-notes/in-class/Network-attack-and-defense-in-action/lab02.md
+          - Lab03: study-notes/in-class/Network-attack-and-defense-in-action/lab03.md
+          - Lab04: study-notes/in-class/Network-attack-and-defense-in-action/lab04.md
+          - Lab05: study-notes/in-class/Network-attack-and-defense-in-action/lab05.md
+          - Lab06: study-notes/in-class/Network-attack-and-defense-in-action/lab06.md
+          - Lab06.5: study-notes/in-class/Network-attack-and-defense-in-action/lab06.5.md
+          - Lab07(PWN): study-notes/in-class/Network-attack-and-defense-in-action/lab07(PWN).md
+          - Lab08: study-notes/in-class/Network-attack-and-defense-in-action/lab08.md
+          - Lab09: study-notes/in-class/Network-attack-and-defense-in-action/lab09.md
 
-      - Probability: 
-        - intro: study-notes/in-class/Probability/index.md
-        - 随机事件与概率: study-notes/in-class/Probability/ch1.md
-        - 随机变量及其概率分布: study-notes/in-class/Probability/ch2.md
-        - 二维随机变量及其分布: study-notes/in-class/Probability/ch3.md
-        - 随机变量的数字特征: study-notes/in-class/Probability/ch4.md
-        - 极限理论: study-notes/in-class/Probability/ch5.md
-        - 统计量与抽样分布: study-notes/in-class/Probability/ch6.md
-        - 参数估计: study-notes/in-class/Probability/ch7.md
-        - 假设检验: study-notes/in-class/Probability/ch8.md
-        - tip: study-notes/in-class/Probability/tip.md
+      - Probability:
+          - intro: study-notes/in-class/Probability/index.md
+          - 随机事件与概率: study-notes/in-class/Probability/ch1.md
+          - 随机变量及其概率分布: study-notes/in-class/Probability/ch2.md
+          - 二维随机变量及其分布: study-notes/in-class/Probability/ch3.md
+          - 随机变量的数字特征: study-notes/in-class/Probability/ch4.md
+          - 极限理论: study-notes/in-class/Probability/ch5.md
+          - 统计量与抽样分布: study-notes/in-class/Probability/ch6.md
+          - 参数估计: study-notes/in-class/Probability/ch7.md
+          - 假设检验: study-notes/in-class/Probability/ch8.md
+          - tip: study-notes/in-class/Probability/tip.md
 
-      - 数据结构 OJ Ans: 
-        - intro: study-notes/in-class/DS/index.md
-        - 第 1 次实验: study-notes/in-class/DS/OJ1.md
-        - 第 2 次实验: study-notes/in-class/DS/OJ2.md
-        - 第 3 次实验: study-notes/in-class/DS/OJ3.md
-        - 第 4 次实验: study-notes/in-class/DS/OJ4.md
-        - 第 5 次实验: study-notes/in-class/DS/OJ5.md
-        - 第 1 次竞赛: study-notes/in-class/DS/Exam1.md
-        - 第 6 次实验: study-notes/in-class/DS/OJ6.md
-        - 第 7 次实验: study-notes/in-class/DS/OJ7.md
-        - 第 8 次实验: study-notes/in-class/DS/OJ8.md
-        - 第 9 次实验: study-notes/in-class/DS/OJ9.md
-        - 第 2 次竞赛: study-notes/in-class/DS/Exam2.md
-        - 第 10 次实验: study-notes/in-class/DS/OJ10.md
-        - 第 11 次实验: study-notes/in-class/DS/OJ11.md
-        - 第 12 次实验: study-notes/in-class/DS/OJ12.md
-        - 第 3 次竞赛: study-notes/in-class/DS/Exam3.md
-
-
-
-    - out-of-class:
-      - CSAPP:
-        - Datalab: study-notes/out-of-class/CSAPP/Datalab.md
-        - Bomblab: study-notes/out-of-class/CSAPP/Bomblab.md
-
-      - CS188:
-        - intro: study-notes/out-of-class/CS188/index.md
-        - Lectures:
-          - Introduction to Artificial Intelligence: study-notes/out-of-class/CS188/Lectures/Lecture-1.md
-          - Uninformed Search: study-notes/out-of-class/CS188/Lectures/Lecture-2.md
-          - A* Search and Heuristics: study-notes/out-of-class/CS188/Lectures/Lecture-3.md
-          - CSPs I: study-notes/out-of-class/CS188/Lectures/Lecture-4.md
-          - CSPs II: study-notes/out-of-class/CS188/Lectures/Lecture-5.md
-
-        - HWs & PROJs: 
-          - Project 0: study-notes/out-of-class/CS188/HWs&PROJs/proj0.md
-          - Project 1: study-notes/out-of-class/CS188/HWs&PROJs/proj1.md
-          - Homework 0: study-notes/out-of-class/CS188/HWs&PROJs/hw0.md
-          - Homework 1: study-notes/out-of-class/CS188/HWs&PROJs/hw1.md
-
-      - Rust:
-        - intro: study-notes/out-of-class/Rust/index.md
-        - Part1: study-notes/out-of-class/Rust/part1.md
-        - Part2: study-notes/out-of-class/Rust/part2.md
-
-      - jyyOS:
-        - intro: study-notes/out-of-class/jyyOS/index.md
-        - OS Theory:
-          - intro: study-notes/out-of-class/jyyOS/OS-Theory/index.md
-          - 01 - Agentic AI 时代的操作系统课：绪论: study-notes/out-of-class/jyyOS/OS-Theory/ch1.md
-          - 02 - 应用视角的操作系统: study-notes/out-of-class/jyyOS/OS-Theory/ch2.md
-        - OS Labs:
-          - intro: study-notes/out-of-class/jyyOS/OS-Labs/index.md
-
+      - 数据结构 OJ Ans:
+          - intro: study-notes/in-class/DS/index.md
+          - 第 1 次实验: study-notes/in-class/DS/OJ1.md
+          - 第 2 次实验: study-notes/in-class/DS/OJ2.md
+          - 第 3 次实验: study-notes/in-class/DS/OJ3.md
+          - 第 4 次实验: study-notes/in-class/DS/OJ4.md
+          - 第 5 次实验: study-notes/in-class/DS/OJ5.md
+          - 第 1 次竞赛: study-notes/in-class/DS/Exam1.md
+          - 第 6 次实验: study-notes/in-class/DS/OJ6.md
+          - 第 7 次实验: study-notes/in-class/DS/OJ7.md
+          - 第 8 次实验: study-notes/in-class/DS/OJ8.md
+          - 第 9 次实验: study-notes/in-class/DS/OJ9.md
+          - 第 2 次竞赛: study-notes/in-class/DS/Exam2.md
+          - 第 10 次实验: study-notes/in-class/DS/OJ10.md
+          - 第 11 次实验: study-notes/in-class/DS/OJ11.md
+          - 第 12 次实验: study-notes/in-class/DS/OJ12.md
+          - 第 3 次竞赛: study-notes/in-class/DS/Exam3.md
 
       - 5th-The-Beauty-Of-TCS:
-        - intro: study-notes/out-of-class/5th-the-beauty-of-TCS/index.md
-        - Graph Coloring: study-notes/out-of-class/5th-the-beauty-of-TCS/graph-coloring.md
-        - Graph Streaming: study-notes/out-of-class/5th-the-beauty-of-TCS/graph-streaming.md
-        - Intro to QC: study-notes/out-of-class/5th-the-beauty-of-TCS/intro-to-quantum-computation.md
-        - Modern Hashing Tables: study-notes/out-of-class/5th-the-beauty-of-TCS/modern-hash-tables.md
-        - Differential Privacy: study-notes/out-of-class/5th-the-beauty-of-TCS/differential-privacy.md
-        - Addictive Combinatorics: study-notes/out-of-class/5th-the-beauty-of-TCS/addictive-combinatorics.md
-        - Distributed Computing: study-notes/out-of-class/5th-the-beauty-of-TCS/distributed-computing.md
-
-
-
-
-  # - CTF-Learning:
-  #   - intro: CTF-Learning/index.md
-  #   - MISC:
-  #     - intro: CTF-Learning/MISC/index.md
-  #   - CRYPTO:
-  #     - intro: CTF-Learning/CRYPTO/index.md
-  #   - PWN:
-  #     - intro: CTF-Learning/PWN/index.md
-  #   - WEB:
-  #     - SQL:
-  #       - SQL 基础: CTF-Learning/WEB/SQL/SQL-intro.md
-  #       - SQL 注入: CTF-Learning/WEB/SQL/SQL-injection.md
-  #     - Insecure File Upload: CTF-Learning/WEB/Insecure-File-Upload.md
-  #   - RE:
-  #     - intro: CTF-Learning/RE/index.md
-
+          - intro: study-notes/out-of-class/5th-the-beauty-of-TCS/index.md
+          - Graph Coloring: study-notes/out-of-class/5th-the-beauty-of-TCS/graph-coloring.md
+          - Graph Streaming: study-notes/out-of-class/5th-the-beauty-of-TCS/graph-streaming.md
+          - Intro to QC: study-notes/out-of-class/5th-the-beauty-of-TCS/intro-to-quantum-computation.md
+          - Modern Hashing Tables: study-notes/out-of-class/5th-the-beauty-of-TCS/modern-hash-tables.md
+          - Differential Privacy: study-notes/out-of-class/5th-the-beauty-of-TCS/differential-privacy.md
+          - Addictive Combinatorics: study-notes/out-of-class/5th-the-beauty-of-TCS/addictive-combinatorics.md
+          - Distributed Computing: study-notes/out-of-class/5th-the-beauty-of-TCS/distributed-computing.md
 
   - 杂项:
-    - intro: gadgets/index.md
-    - 奇奇怪怪的网站推荐: gadgets/websites.md
-
-
-
-  - Blog:
-    - blog/index.md
-
-  # # 写的一坨，不放出来了，想看的可以改 URL 看
-  # - OI-learning: 
-  #   - intro: OI-Learning/index.md
-  #   - C++ 面向对象: OI-Learning/C++ OOP.md
-
-  #   - Algorithm: 
-  #     - STL 算法库 ref: OI-Learning/Algorithm/STL_algorithm.md
-  #     - 快速幂: OI-Learning/Algorithm/fastpow.md
-  #     - 排序: OI-Learning/Algorithm/sort.md
-
-  #   - Data-Structure:
-  #     - Trees:
-  #       - 树基础: OI-Learning/Data-Structure/Tree/tree-intro.md
-  #       - 二叉树基础: OI-Learning/Data-Structure/Tree/binatree.md
-  #       - 二叉树模板: OI-Learning/Data-Structure/Tree/binatree-template.md
-  #       - 二叉搜索树 BST: OI-Learning/Data-Structure/Tree/bst.md
-  #       - 平衡树:
-  #         - intro: OI-Learning/Data-Structure/Tree/balanced-tree/index.md
-  #         - AVL 树: OI-Learning/Data-Structure/Tree/balanced-tree/AVL.md
-
-  #     - Graphs:
-  #       - 并查集: OI-Learning/Data-Structure/Graph/union-find.md
-  #       - 图基础: OI-Learning/Data-Structure/Graph/graph-starter.md
-  #       - 最小生成树: OI-Learning/Data-Structure/Graph/mst.md
-  #       - 最短路: OI-Learning/Data-Structure/Graph/shortest-path.md
-  #       - 拓扑排序 && 关键路径: OI-Learning/Data-Structure/Graph/topo-sort.md
-  #     - 链表: OI-Learning/Data-Structure/linkedlist.md
-  #     - STL vector ref: OI-Learning/Data-Structure/vector.md
-  #     - 栈 && 单调栈: OI-Learning/Data-Structure/stack.md
-  #     - 队列 && 单调队列: OI-Learning/Data-Structure/queue.md
-  #     - 散列表/哈希表: OI-Learning/Data-Structure/hashmap.md
+      - intro: gadgets/index.md
+      - 奇奇怪怪的网站推荐: gadgets/websites.md

@@ -225,7 +225,7 @@ INSERT INTO users(user_firstname, user_lastname, user_nickname, user_password, u
 
 ![image-20251028123959131](images/image-20251028123959131.png)
 
-###提权尝试
+### 提权尝试
 
 有内核漏洞，但是如果直接用这个就没有意思了
 
@@ -423,7 +423,7 @@ add_record: setuid, setgid ELF 32-bit LSB executable, Intel 80386, version 1 (SY
 
 确定可疑文件 `add_record` ，是一个 ELF-32 文件，所有者为 root。没有提供源代码，需要动态调试甚至逆向（PWN or RE）
 
-> 有趣的是，add_record 同级文件夹中还有一个 peda 是 gdb 的一个插件，这明示了使用 gdb 进行动态调试🤓
+> 有趣的是，add_record 同级文件夹中还有一个 peda，它是 gdb 的一个插件，这明示了使用 gdb 进行动态调试🤓
 
 用 `gdb add_record` 先 run 一下
 
