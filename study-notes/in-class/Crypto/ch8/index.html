@@ -716,6 +716,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1109,15 +1115,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#applications-of-hmac" class="md-nav__link">
+  <a href="#applications-of-hash-functions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Applications of HMAC
+        Applications of Hash Functions
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Applications of HMAC">
+    <nav class="md-nav" aria-label="Applications of Hash Functions">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1199,6 +1205,90 @@
     
   
     Number Theory and Cryptographic Hardness Assumptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Management and the Public-Key Revolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public-Key Encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Signature Schemes
   
 
     
@@ -5594,15 +5684,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#applications-of-hmac" class="md-nav__link">
+  <a href="#applications-of-hash-functions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Applications of HMAC
+        Applications of Hash Functions
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Applications of HMAC">
+    <nav class="md-nav" aria-label="Applications of Hash Functions">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5782,13 +5872,13 @@ h^s:\{0,1\}^{a+b}\rightarrow\{0,1\}^a
 <p>其中我们将输入分为两部分：<span class="arithmatex">\(a\)</span>-bit 的内部状态 <span class="arithmatex">\(z_{i-1}\)</span> + <span class="arithmatex">\(b\)</span>-bit 的消息分组 <span class="arithmatex">\(x_i\)</span>，这就类似于 CBC-MAC 的链式计算构造 <span class="arithmatex">\(z_i=h^s(z_{i-1}\Vert x_i)\)</span></p>
 <p>具体的，我们进行下面的步骤：</p>
 <ul>
-<li>分块与填充：对于输入 <span class="arithmatex">\(x\)</span>，长度为 <span class="arithmatex">\(L\)</span>，先补零到分组长度 <span class="arithmatex">\(b\)</span> 的整数倍，然后划分为 <span class="arithmatex">\(B=\left\lceil\frac{L}{b}\right\rceil\)</span> 个分组。额外添加一个存储原始消息长度 <span class="arithmatex">\(L\)</span> 的分组在输入最后面，得到</li>
+<li>分块与填充：对于输入 <span class="arithmatex">\(x\)</span>，长度为 <span class="arithmatex">\(L\)</span>（要求 <span class="arithmatex">\(L &lt; 2^b\)</span>，以确保长度值能装入一个 <span class="arithmatex">\(b\)</span>-bit 分组），先补零到分组长度 <span class="arithmatex">\(b\)</span> 的整数倍，然后划分为 <span class="arithmatex">\(B=\left\lceil\frac{L}{b}\right\rceil\)</span> 个分组。额外添加一个存储原始消息长度 <span class="arithmatex">\(L\)</span> 的分组在输入最后面，得到</li>
 </ul>
 <div class="arithmatex">\[
 x_1\Vert x_2\Vert\cdots\Vert x_B(\operatorname{pad(0)})\Vert \operatorname{encode}_b(L)
 \]</div>
 <blockquote>
-<p>比如 <span class="arithmatex">\(x=101101001\)</span> 会被填充为 <span class="arithmatex">\(1011\Vert0100\Vert1000\Vert1001\)</span></p>
+<p>比如以 <span class="arithmatex">\(b=4\)</span> 为例，<span class="arithmatex">\(x=101101001\)</span>（长度 <span class="arithmatex">\(L=9\)</span>）会被填充为 <span class="arithmatex">\(1011\Vert0100\Vert1000\Vert1001\)</span></p>
 <p>注意到长度信息这次被作为后缀添加，而不是和 CBC-MAC 一样的前缀</p>
 </blockquote>
 <ul>
@@ -5870,9 +5960,8 @@ h^s(z'_{i-1}\Vert x'_i)
 \]</div>
 <p>因此，Merkle-Damgård Transform 保持抗碰撞性</p>
 <blockquote>
-<p>回顾一下，Merkle-Damgård Transform 将长度编码放在后面，为抗碰撞性证明提供不同长度时的直接归约。它会收到长度扩展攻击（后面会提到攻击方式），因此没有 CBC-MAC 那样的不可伪造性</p>
+<p>回顾一下，Merkle-Damgård Transform 将长度编码放在后面，为抗碰撞性证明提供不同长度时的直接归约。它会受到长度扩展攻击（后面会提到攻击方式），因此没有 CBC-MAC 那样的不可伪造性</p>
 </blockquote>
-<p>MD5 和 SHA-0 至 SHA-2 系列都采用 Merkle-Damgård 或相关迭代构造</p>
 <h2 id="hash-and-mac">Hash-and-MAC</h2>
 <p>回顾 Ch7，我们用 PRF 构造定长 MAC <span class="arithmatex">\(\operatorname{Mac}_k(m)=F_k(m)\)</span></p>
 <p>对于变长信息，我们首先考虑的是 CBC-MAC。事实上我们也可以利用哈希函数，先把任意长度的消息压缩成固定长度的摘要，再对这个摘要计算 MAC。我们称之为 Hash-and-MAC</p>
@@ -5975,8 +6064,8 @@ H(M_1\Vert k)&amp;=H(M_2\Vert k)
 </div>
 
 <p>它能够阻挡 Length Extension Attack，因为相比 <span class="arithmatex">\(t=H(k\Vert m)\)</span> 向攻击者暴露了链式状态，<span class="arithmatex">\(u=H((k\oplus ipad)\Vert m)\)</span> 这个涉及 <span class="arithmatex">\(m\)</span> 的中间状态没有暴露，并且 <span class="arithmatex">\(H\big((k \oplus \text{ipad}) \Vert m\big)\)</span> 这个追加难以伪造</p>
-<h2 id="applications-of-hmac">Applications of HMAC</h2>
-<p>HMAC 有很多应用，包括</p>
+<h2 id="applications-of-hash-functions">Applications of Hash Functions</h2>
+<p>除了构造 MAC 之外，密码学哈希函数还有许多重要应用，包括</p>
 <ul>
 <li>Fingerprinting：利用哈希值标识数据</li>
 <li>Deduplication：利用哈希值识别重复数据</li>
@@ -6141,11 +6230,11 @@ P_{\mathrm{no\ coll}}
 \]</div>
 <p>假设我们希望以 50% 概率找到碰撞 <span class="arithmatex">\(1-e^{-\frac{q(q-1)}{2N}}
 \approx\frac12\)</span>，可以解得 <span class="arithmatex">\(q=\Theta(2^{l/2})\)</span></p>
-<p>因此 Birthday Attack 只需要约 <span class="arithmatex">\(2^{l/2}\)</span> 次哈希计算就能以显著概率找到碰撞</p>
+<p>因此 Birthday Attack 只需要约 <span class="arithmatex">\(2^{l/2}\)</span> 次哈希计算就能以显著概率找到碰撞。这也直接决定了：输出长度为 <span class="arithmatex">\(l\)</span>-bit 的哈希函数，其抗碰撞安全强度最高只有 <span class="arithmatex">\(l/2\)</span> bit（例如要达到 128-bit 的抗碰撞安全强度，至少需要像 SHA-256 这样 256-bit 输出的哈希函数）</p>
 <blockquote>
-<p>这是针对 Collision Attack 而言的。生日攻击只能降低寻找任意碰撞的复杂度，因为攻击者可以自由选择两个输入。对于另外两类安全性。对应攻击的复杂度依旧是 <span class="arithmatex">\(2^{l/2}\)</span> 的</p>
+<p>这是针对 Collision Attack 而言的。生日攻击只能降低寻找任意碰撞的复杂度，因为攻击者可以自由选择两个输入。对于另外两类安全性（Preimage Resistance 与 Second-Preimage Resistance），由于目标摘要或目标消息已固定，通用暴力攻击的复杂度依旧是 <span class="arithmatex">\(\Theta(2^l)\)</span></p>
 </blockquote>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-20"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-20T16:22:44.061815+08:00">2026-12-20</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-21"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T03:18:59.617860+08:00">2026-12-21</time></span></div></div></div>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-22T15:43:39.140064+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T15:49:57.609674+08:00">2026-12-22</time></span></div></div></div>
 
 
 

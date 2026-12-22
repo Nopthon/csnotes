@@ -716,6 +716,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1210,6 +1216,90 @@
     
   
     Number Theory and Cryptographic Hardness Assumptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Management and the Public-Key Revolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public-Key Encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Signature Schemes
   
 
     
@@ -5933,7 +6023,6 @@ p_{\mathrm{real}}
   </g>
 </svg>
 </div>
-
 <p>注意到和 CBC 加密相比，CBC-MAC 使用了全零 IV。如果我们真的使用随机的 IV，并且从 <span class="arithmatex">\(t_1=F_k(IV\oplus m_1)\)</span> 开始计算，那么攻击者可以同时修改 IV 和第一个消息块</p>
 <div class="arithmatex">\[
 \begin{aligned}
@@ -5942,6 +6031,10 @@ m'_1&amp;=m_1\oplus\Delta
 \end{aligned}
 \]</div>
 <p>那么 <span class="arithmatex">\(IV'\oplus m'_1=IV\oplus\Delta\oplus m_1\oplus\Delta=IV\oplus m_1\)</span>，导致 PRF 的输入不变化，这导致 MAC 算法可被攻击</p>
+<p>同时，CBC-MAC 与 CBC 加密的另一个关键区别在于：CBC-MAC 只能输出最后一个分组 <span class="arithmatex">\(t_l\)</span></p>
+<blockquote>
+<p>以两个分组全部输出为例：攻击者只需查询任意消息 <span class="arithmatex">\(m_1\Vert m_2\)</span> 获得 <span class="arithmatex">\((t_1,t_2)\)</span>，然后构造新消息 <span class="arithmatex">\(m^* = m_1 \Vert (t_1 \oplus m_1)\)</span>，其第 2 轮输入恰好为 <span class="arithmatex">\(t_1 \oplus (t_1 \oplus m_1) = m_1\)</span>，输出仍是 <span class="arithmatex">\(t_1\)</span>，从而仅用 1 次查询即可伪造出合法标签对 <span class="arithmatex">\((m^*, (t_1, t_1))\)</span></p>
+</blockquote>
 <p>可以证明：如果 <span class="arithmatex">\(F\)</span> 是一个安全的 PRF，那么 Basic CBC-MAC 对于具有相同固定分组数的消息是安全的</p>
 <h4 id="improvement">Improvement</h4>
 <p>分组数必须是相同的，否则假设允许不同的消息长度为不同的分组，先查询只有一个分组的信息得到 <span class="arithmatex">\((m,t)\)</span>，然后构造包含两个分组的新信息 <span class="arithmatex">\(m^*=m\Vert(m\oplus t)\)</span>，即可用 <span class="arithmatex">\((m^\ast,t)\)</span> 进行攻击</p>
@@ -5968,9 +6061,10 @@ F_k(v\oplus(v\oplus x))&amp;=F_k(x)
 <p>因此只需要向 Oracle 查询 <span class="arithmatex">\(M\)</span> 得到标签 <span class="arithmatex">\(t\)</span>，即可用 <span class="arithmatex">\((M',t)\)</span> 进行伪造。这一构造的基础基于 CBC 链式计算的前缀性质，以及异或运算的消去性质</p>
 </blockquote>
 <ul>
-<li>用额外的密钥对 CBC-MAC 的结果进行一次 PRF 运算，只输出 PRF 处理后的结果</li>
+<li>用额外的<strong>独立密钥</strong>对 CBC-MAC 的结果进行一次 PRF 运算，只输出 PRF 处理后的结果</li>
 </ul>
-<p>之前攻击 Basic CBC-MAC 的关键在于攻击者能够获得内部状态 <span class="arithmatex">\(t\)</span>，进而利用异或抵消这个状态。在对 <span class="arithmatex">\(t\)</span> 进行随机化后，攻击者就不能用原方法进行攻击</p>
+<p>即独立均匀选取 <span class="arithmatex">\(k_1, k_2 \in \{0,1\}^n\)</span>，先计算 <span class="arithmatex">\(t = \operatorname{CBC\text{-}MAC}_{k_1}(m)\)</span>，再输出 <span class="arithmatex">\(\hat t = F_{k_2}(t)\)</span>（注意 <span class="arithmatex">\(k_1\)</span> 与 <span class="arithmatex">\(k_2\)</span> 必须相互独立，不能复用同一密钥，否则如 <span class="arithmatex">\(F_k(F_k(m)) = \operatorname{CBC\text{-}MAC}_k(m\Vert 0^n)\)</span> 仍可被攻击）</p>
+<p>之前攻击 Basic CBC-MAC 的关键在于攻击者能够获得内部状态 <span class="arithmatex">\(t\)</span>，进而利用异或抵消这个状态。在使用独立密钥 <span class="arithmatex">\(k_2\)</span> 对 <span class="arithmatex">\(t\)</span> 进行随机化后，攻击者就不能用原方法进行攻击</p>
 <p>可以证明这种构造具有变长消息认证的安全性</p>
 <h2 id="cca-security">CCA Security</h2>
 <p>话说我们刚刚提到的 MAC 似乎没有涉及加密，此处我们将加密和 MAC 融合。</p>
@@ -6033,7 +6127,7 @@ F_k(v\oplus(v\oplus x))&amp;=F_k(x)
 </ul>
 <p>我们尝试用这两个算法组合得到 AE 的算法。如何组合？我们有三种尝试</p>
 <ul>
-<li>Trail 1：我们同时对明文 <span class="arithmatex">\(m\)</span> 进行不同密钥的加密和认证，给出 <span class="arithmatex">\((c,t)\)</span>。接收方先解密 <span class="arithmatex">\(c\)</span> 得到 <span class="arithmatex">\(m\)</span>，然后验证 <span class="arithmatex">\(\operatorname{Vrfy}_{k_M}(m,t)\)</span></li>
+<li>Trial 1：我们同时对明文 <span class="arithmatex">\(m\)</span> 进行不同密钥的加密和认证，给出 <span class="arithmatex">\((c,t)\)</span>。接收方先解密 <span class="arithmatex">\(c\)</span> 得到 <span class="arithmatex">\(m\)</span>，然后验证 <span class="arithmatex">\(\operatorname{Vrfy}_{k_M}(m,t)\)</span></li>
 </ul>
 <div align="center">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 232" width="660" height="232" font-family="system-ui, -apple-system, sans-serif">
@@ -6082,11 +6176,11 @@ F_k(v\oplus(v\oplus x))&amp;=F_k(x)
 <blockquote>
 <p>我们证明它不满足 CPA-Secure：攻击者 <span class="arithmatex">\(\mathcal A\)</span> 选择两个不同的等长明文 <span class="arithmatex">\(m_0,m_1\)</span>，使用 Encryption Oracle 对 <span class="arithmatex">\(m_0\)</span> 进行加密得到 <span class="arithmatex">\((c_0,t_0)\)</span>，此时的 <span class="arithmatex">\(t_0=\operatorname{Mac}_{k_M}(m_0)\)</span></p>
 <p>提交挑战消息 <span class="arithmatex">\((m_0,m_1)\)</span>，Challenger 随机选择 <span class="arithmatex">\(b\in\{0,1\}\)</span>，返回 <span class="arithmatex">\((c^*,t^*)\gets\operatorname{Enc}'_k(m_b)\)</span></p>
-<p>攻击者根据 <span class="arithmatex">\(b'= \begin{cases}0 &amp; t^*=t_0\\1 &amp; t^*\ne t_0\end{cases}\)</span>，由于 MAC 的确定性（<span class="arithmatex">\(b=0\)</span> 时 <span class="arithmatex">\(t^* = t_0\)</span> 一定成立），所以猜测成功的概率是不小于 <span class="arithmatex">\(1-\operatorname{negl}(n)\)</span> 的</p>
+<p>攻击者根据 <span class="arithmatex">\(b'= \begin{cases}0 &amp; t^*=t_0\\1 &amp; t^*\ne t_0\end{cases}\)</span>，由于常见 MAC 是确定性的（<span class="arithmatex">\(b=0\)</span> 时 <span class="arithmatex">\(t^* = t_0\)</span> 一定成立），所以猜测成功的概率是不小于 <span class="arithmatex">\(1-\operatorname{negl}(n)\)</span> 的</p>
 <p>因此它更不可能是 CCA-secure 的</p>
 </blockquote>
 <ul>
-<li>Trail 2：我们先对明文认证，再把明文和认证标签一起加密，给出 <span class="arithmatex">\(c\)</span>。接收方先解密 <span class="arithmatex">\(c\)</span> 得到 <span class="arithmatex">\(m\Vert t\)</span>，然后验证 <span class="arithmatex">\(\operatorname{Vrfy}_{k_M}(m,t)\)</span></li>
+<li>Trial 2：我们先对明文认证，再把明文和认证标签一起加密，给出 <span class="arithmatex">\(c\)</span>。接收方先解密 <span class="arithmatex">\(c\)</span> 得到 <span class="arithmatex">\(m\Vert t\)</span>，然后验证 <span class="arithmatex">\(\operatorname{Vrfy}_{k_M}(m,t)\)</span></li>
 </ul>
 <div align="center">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 238" width="660" height="238" font-family="system-ui, -apple-system, sans-serif">
@@ -6144,10 +6238,10 @@ c'=\operatorname{Enc}_{k_E}(m_b\Vert t_b)\Vert 1
 \]</div>
 <p>由于 <span class="arithmatex">\(c'\neq c^*\)</span>，攻击者可以将 <span class="arithmatex">\(c'\)</span> 提交给 Decryption Oracle。由于解密算法忽略最后一个 bit，解密得到的仍然是 <span class="arithmatex">\(m_b\Vert t_b\)</span>，因此 MAC 验证必然通过，Decryption Oracle 返回 <span class="arithmatex">\(m_b\)</span></p>
 <p>攻击者通过比较返回的明文和 <span class="arithmatex">\(m_0,m_1\)</span>，即可确定 <span class="arithmatex">\(b\)</span>，因此猜测成功的概率为 <span class="arithmatex">\(1\)</span></p>
-<p>所以该方案不满足 CCA-Secure，其攻击核心在于我们没有关心密文的认证，导致我在密文后面添加任意的不参与解密的后缀，都可以构造任意的合法密文提交</p>
+<p>所以该方案不满足 CCA-Secure，其攻击核心在于没有关心密文的认证</p>
 </blockquote>
 <ul>
-<li>Trail 3：我们先对明文加密，然后对密文计算 MAC，给出 <span class="arithmatex">\((c, t)\)</span>。接收方先验证 <span class="arithmatex">\(\operatorname{Vrfy}_{k_M}(c,t)\)</span>，验证通过时再解密 <span class="arithmatex">\(c\)</span> 得到 <span class="arithmatex">\(m\)</span></li>
+<li>Trial 3：我们先对明文加密，然后对密文计算 MAC，给出 <span class="arithmatex">\((c, t)\)</span>。接收方先验证 <span class="arithmatex">\(\operatorname{Vrfy}_{k_M}(c,t)\)</span>，验证通过时再解密 <span class="arithmatex">\(c\)</span> 得到 <span class="arithmatex">\(m\)</span></li>
 </ul>
 <div align="center">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 242" width="660" height="242" font-family="system-ui, -apple-system, sans-serif">
@@ -6200,25 +6294,21 @@ c'=\operatorname{Enc}_{k_E}(m_b\Vert t_b)\Vert 1
 <p>我们称这个方案为 Encrypt-then-Authenticate（EtA）</p>
 <blockquote>
 <p><strong>证明 Unforgeability</strong></p>
-<p>假设攻击者能够伪造一个新的合法密文 <span class="arithmatex">\((c^*,t^*)\)</span>，则必然有</p>
-<div class="arithmatex">\[
-\operatorname{Vrfy}_{k_M}(c^*,t^*)=1
-\]</div>
-<p>若 <span class="arithmatex">\(c^*\)</span> 从未被认证过，则攻击者为新消息伪造了合法标签；否则，攻击者为已认证的消息伪造了新的合法标签。两种情况均违反 MAC 的 Strong Unforgeability</p>
+<p>假设攻击者能够赢得 <code>Enc-Forge</code> 实验，伪造出一个合法密文 <span class="arithmatex">\((c^*,t^*)\)</span>，则必有 <span class="arithmatex">\(\operatorname{Vrfy}_{k_M}(c^*,t^*)=1\)</span> 且解密出的明文 <span class="arithmatex">\(m^* = \operatorname{Dec}_{k_E}(c^*) \notin Q\)</span>。注意到若 <span class="arithmatex">\(c^*\)</span> 是此前 Encryption Oracle 返回过的旧密文，即便攻击者为它伪造了新的合法标签 <span class="arithmatex">\(t'\ne t_i\)</span>，解密出来的仍是旧明文 <span class="arithmatex">\(m_i \in Q\)</span>，并不算伪造成功；因此 <span class="arithmatex">\(c^*\)</span> 必然是此前从未被认证过的新密文，直接违反底层 MAC 的普通安全性（EUF-CMA）</p>
 <p>因此，攻击者成功伪造密文的概率是 negligible 的</p>
 <p><strong>证明 CCA Security</strong></p>
 <p>考虑攻击者对 Decryption Oracle 的查询：</p>
 <ul>
-<li>若查询之前由 Encryption Oracle 输出的密文，则返回攻击者已知的明文，不提供新信息</li>
-<li>若查询挑战密文本身，则实验禁止该查询</li>
-<li>若查询新的密文，由于密文的不可伪造性，除 negligible 的概率外，均返回 <span class="arithmatex">\(\bot\)</span></li>
+<li>若查询之前由 Encryption Oracle 输出的 <span class="arithmatex">\((c_i, t_i)\)</span>，则返回攻击者已知的对应明文 <span class="arithmatex">\(m_i\)</span>，不提供新信息</li>
+<li>若查询挑战密文本身 <span class="arithmatex">\((c^*, t^*)\)</span>，则实验禁止该查询</li>
+<li>若查询任何未出现过的 <span class="arithmatex">\((c', t')\)</span>（包括与挑战密文相同的 <span class="arithmatex">\(c^*\)</span> 配上新标签 <span class="arithmatex">\(t' \ne t^*\)</span>），由于底层 MAC 满足 <strong>Strong Unforgeability（Strong MAC）</strong>，验证通过的概率仅为 negligible，因此几乎必然返回 <span class="arithmatex">\(\bot\)</span></li>
 </ul>
-<p>因此，可以通过查找历史加密记录来模拟 Decryption Oracle，对未知密文直接返回 <span class="arithmatex">\(\bot\)</span>，且模拟过程不需要加密密钥</p>
-<p>若存在攻击者能以不可忽略的优势破坏 EtA 的 CCA Security，则可以自行生成 MAC 密钥，利用底层 CPA Encryption Oracle 和上述模拟的 Decryption Oracle，构造一个破坏底层 CPA Security 的攻击者，矛盾</p>
+<p>这里<strong>必须依赖 Strong MAC</strong>：如果 MAC 不是强安全的，攻击者在收到挑战密文 <span class="arithmatex">\((c^*, t^*)\)</span> 后，就能为同一个 <span class="arithmatex">\(c^*\)</span> 伪造出一个新的合法标签 <span class="arithmatex">\(t'\ne t^*\)</span>；由于 <span class="arithmatex">\((c^*, t') \ne (c^*, t^*)\)</span> 不违反 CCA 查询限制，直接发给 Decryption Oracle 就能直接套出 <span class="arithmatex">\(m_b\)</span></p>
+<p>在 Strong MAC 的保证下，规约可以用历史加密记录表来模拟 Decryption Oracle（查表命中返回对应明文，否则一律返回 <span class="arithmatex">\(\bot\)</span>），且模拟过程不需要加密密钥 <span class="arithmatex">\(k_E\)</span>。若存在攻击者能以不可忽略的优势破坏 EtA 的 CCA Security，则可以自行生成 MAC 密钥 <span class="arithmatex">\(k_M\)</span>，利用底层 CPA Encryption Oracle 和上述模拟的 Decryption Oracle，构造一个破坏底层 CPA Security 的攻击者，矛盾</p>
 <p>因此，EtA 满足 CCA Security 和 Unforgeability，是一个 Authenticated Encryption Scheme</p>
 </blockquote>
-<p>AES-GCM 就是一个具体的 EA 方案，使用 Counter Mode 进行加密，使用 Galois 域运算进行认证（略）</p>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-20"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-20T16:19:30.924644+08:00">2026-12-20</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-21"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T03:18:54.983316+08:00">2026-12-21</time></span></div></div></div>
+<p>AES-GCM 就是一个具体的 AE 方案，使用 Counter Mode 进行加密，使用 Galois 域运算进行认证（略）</p>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-22T15:44:00.653147+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T15:47:09.916416+08:00">2026-12-22</time></span></div></div></div>
 
 
 

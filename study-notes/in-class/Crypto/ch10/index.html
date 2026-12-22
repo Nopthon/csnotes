@@ -9,7 +9,7 @@
         <link rel="prev" href="../ch9/">
       
       
-        <link rel="next" href="../../Networks/">
+        <link rel="next" href="../ch11/">
       
       
         
@@ -716,6 +716,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1351,6 +1357,90 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Management and the Public-Key Revolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public-Key Encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Signature Schemes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -6012,10 +6102,10 @@
 <div class="arithmatex">\[
 \gcd(a,b)=\gcd(b,a\bmod b)
 \]</div>
-<p>证明也非常简单，根据带余除法，我们有 <span class="arithmatex">\(a=qb+r\)</span>。若 <span class="arithmatex">\(d\)</span> 同时整除 <span class="arithmatex">\(a\)</span> 和 <span class="arithmatex">\(b\)</span>，那么它一定整除 <span class="arithmatex">\(a-qb=r\)</span>；反之，若 d 同时整除 b 和 r，那么它一定整除 <span class="arithmatex">\(qb+r=a\)</span></p>
+<p>证明也非常简单，根据带余除法，我们有 <span class="arithmatex">\(a=qb+r\)</span>。若 <span class="arithmatex">\(d\)</span> 同时整除 <span class="arithmatex">\(a\)</span> 和 <span class="arithmatex">\(b\)</span>，那么它一定整除 <span class="arithmatex">\(a-qb=r\)</span>；反之，若 <span class="arithmatex">\(d\)</span> 同时整除 <span class="arithmatex">\(b\)</span> 和 <span class="arithmatex">\(r\)</span>，那么它一定整除 <span class="arithmatex">\(qb+r=a\)</span></p>
 <p>因此 <span class="arithmatex">\((a,b)\)</span> 和 <span class="arithmatex">\((b,r)\)</span> 的公因数集合完全相同</p>
 <h3 id="extended-euclidean-algorithm">Extended Euclidean Algorithm</h3>
-<p>根据 Bézout's Identity（裴蜀定理），对于任意正整数 a,b，存在整数 X,Y，使得</p>
+<p>根据 Bézout's Identity（裴蜀定理），对于任意正整数 <span class="arithmatex">\(a,b\)</span>，存在整数 <span class="arithmatex">\(X,Y\)</span>，使得</p>
 <div class="arithmatex">\[
 aX+bY=\gcd(a,b)
 \]</div>
@@ -6059,7 +6149,7 @@ aX+bY=\gcd(a,b)
 <p>Extended Euclidean Algorithm 最重要的应用之一是求 Modular Inverse（模逆元）：假设我们希望找到整数 <span class="arithmatex">\(x\)</span>，使得 <span class="arithmatex">\(ax\equiv 1\pmod n\)</span>，这个 <span class="arithmatex">\(x\)</span> 就是 <span class="arithmatex">\(a^{-1} \bmod n\)</span>。根据同余的定义这等价于存在整数 <span class="arithmatex">\(y\)</span>，使得 <span class="arithmatex">\(ax+ny=1\)</span></p>
 <p>这恰好就是 <span class="arithmatex">\(\gcd(a,n)=1\)</span> 时的 Bézout's Identity。我们只需要执行一次 Extended Euclidean Algorithm，得到 <span class="arithmatex">\(aX+nY=1\)</span>，然后对等式两侧同时取模 <span class="arithmatex">\(n\)</span> 消去 <span class="arithmatex">\(nY\)</span>，得到 <span class="arithmatex">\(aX\equiv1\pmod n\)</span>，就有 <span class="arithmatex">\(a^{-1}\equiv X\pmod n\)</span></p>
 <blockquote>
-<p><span class="arithmatex">\(a\)</span> 与 <span class="arithmatex">\(n\)</span> 必须互素，否则 <span class="arithmatex">\(ax+ny\)</span> 一定是 <span class="arithmatex">\(\gcd(a,n)\)</span> 的整数倍，不可能等于 <span class="arithmatex">\(1\)</span>，模逆元不存在</p>
+<p><span class="arithmatex">\(a\)</span> 与 <span class="arithmatex">\(n\)</span> 必须互素，否则 <span class="arithmatex">\(ax+ny\)</span> 一定是 <span class="arithmatex">\(\gcd(a,n)\)</span> 的整数倍，不可能等于 <span class="arithmatex">\(1\)</span>，模逆元不存在。也正因如此，模运算一般不满足除法消去律</p>
 </blockquote>
 <h3 id="modular-exponentiation">Modular Exponentiation</h3>
 <p>计算 <span class="arithmatex">\(a^b\bmod N\)</span>，其中 <span class="arithmatex">\(b\)</span> 可能很大。我们可以通过模运算下的快速幂完成计算</p>
@@ -6075,7 +6165,7 @@ aX+bY=\gcd(a,b)
 <p>根据模运算乘法的特性，<span class="arithmatex">\(3^{13}\equiv16\times13\times3
 \equiv12\pmod {17}\)</span></p>
 <h2 id="basic-group-theory">Basic Group Theory</h2>
-<p>一个群（Group）是由一个集合 G 及其上的二元运算 <span class="arithmatex">\(\circ\)</span> 组成的代数结构，记为 <span class="arithmatex">\((G,\circ)\)</span>。它必须满足下面的性质</p>
+<p>一个群（Group）是由一个集合 <span class="arithmatex">\(G\)</span> 及其上的二元运算 <span class="arithmatex">\(\circ\)</span> 组成的代数结构，记为 <span class="arithmatex">\((G,\circ)\)</span>。它必须满足下面的性质</p>
 <table>
 <thead>
 <tr>
@@ -6094,18 +6184,18 @@ aX+bY=\gcd(a,b)
 </tr>
 <tr>
 <td>Identity（单位元）</td>
-<td>存在 e，使得 <span class="arithmatex">\(e\circ a=a\circ e=a\)</span></td>
+<td>存在 <span class="arithmatex">\(e\)</span>，使得 <span class="arithmatex">\(e\circ a=a\circ e=a\)</span></td>
 </tr>
 <tr>
 <td>Inverse（逆元）</td>
-<td>对任意 a，存在 <span class="arithmatex">\(a^{-1}\)</span>，使得 <span class="arithmatex">\(a\circ a^{-1}=a^{-1}\circ a=e\)</span></td>
+<td>对任意 <span class="arithmatex">\(a\)</span>，存在 <span class="arithmatex">\(a^{-1}\)</span>，使得 <span class="arithmatex">\(a\circ a^{-1}=a^{-1}\circ a=e\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>此外，如果这个群的运算还满足交换律 <span class="arithmatex">\(a\circ b=b\circ a\)</span>，则称这个群为 Abelian Group（交换群）。对于一个有限群 G，我们用 <span class="arithmatex">\(|G|\)</span> 表示这个群中元素的数量，称为群的阶</p>
-<p><span class="arithmatex">\(\mathbb Z_N=\{0,1,\ldots,N-1\}\)</span> 在模 N 加法下构成一个交换群，其单位元为 <span class="arithmatex">\(0\)</span>，逆元为 <span class="arithmatex">\(-a\bmod N\)</span>，群的阶为 <span class="arithmatex">\(N\)</span></p>
-<p>根据之前的结论，一个整数 a 在模 N 意义下存在乘法逆元，当且仅当 <span class="arithmatex">\(\gcd(a,N)=1\)</span>，因此我们可以从 <span class="arithmatex">\(\mathbb Z_N\)</span> 中选出所有与 N 互质的元素，构造一个乘法群 <span class="arithmatex">\(\mathbb Z_N^*
-=\{a\in\mathbb Z_N:\gcd(a,N)=1\}\)</span>，它在模 N 乘法下是一个交换群</p>
+<p>此外，如果这个群的运算还满足交换律 <span class="arithmatex">\(a\circ b=b\circ a\)</span>，则称这个群为 Abelian Group（交换群）。对于一个有限群 <span class="arithmatex">\(G\)</span>，我们用 <span class="arithmatex">\(|G|\)</span> 表示这个群中元素的数量，称为群的阶</p>
+<p><span class="arithmatex">\(\mathbb Z_N=\{0,1,\ldots,N-1\}\)</span> 在模 <span class="arithmatex">\(N\)</span> 加法下构成一个交换群，其单位元为 <span class="arithmatex">\(0\)</span>，逆元为 <span class="arithmatex">\(-a\bmod N\)</span>，群的阶为 <span class="arithmatex">\(N\)</span></p>
+<p>根据之前的结论，一个整数 <span class="arithmatex">\(a\)</span> 在模 <span class="arithmatex">\(N\)</span> 意义下存在乘法逆元，当且仅当 <span class="arithmatex">\(\gcd(a,N)=1\)</span>，因此我们可以从 <span class="arithmatex">\(\mathbb Z_N\)</span> 中选出所有与 <span class="arithmatex">\(N\)</span> 互质的元素，构造一个乘法群 <span class="arithmatex">\(\mathbb Z_N^*
+=\{a\in\mathbb Z_N:\gcd(a,N)=1\}\)</span>，它在模 <span class="arithmatex">\(N\)</span> 乘法下是一个交换群</p>
 <h3 id="euler-phi-function">Euler Phi Function</h3>
 <p>定义 Euler Phi Function（欧拉函数）</p>
 <div class="arithmatex">\[
@@ -6156,12 +6246,13 @@ g^{|G|} = g^{m \cdot r} = \left(g^r\right)^m = e^m = e
 </blockquote>
 <h3 id="eulers-theorem">Euler's Theorem</h3>
 <p>将上面的结论应用到模 N 乘法群 <span class="arithmatex">\(\mathbb Z_N^*\)</span> 上，我们就得到了 Euler's Theorem（欧拉定理）</p>
-<p>对于任意满足 <span class="arithmatex">\(\gcd(a,N)=1\)</span> 的整数 a 有 <span class="arithmatex">\(a^{\varphi(N)}\equiv1\pmod N\)</span></p>
+<p>对于任意满足 <span class="arithmatex">\(\gcd(a,N)=1\)</span> 的整数 <span class="arithmatex">\(a\)</span> 有 <span class="arithmatex">\(a^{\varphi(N)}\equiv1\pmod N\)</span></p>
 <p>我们可以据此对指数进行模 <span class="arithmatex">\(\varphi(N)\)</span> 化简为 <span class="arithmatex">\(a^k\equiv a^{k\bmod\varphi(N)}\pmod N\)</span></p>
 <h3 id="fermats-little-theorem">Fermat's Little Theorem</h3>
 <p>如果 <span class="arithmatex">\(N=p\)</span> 是一个素数，那么 <span class="arithmatex">\(\varphi(p)=p-1\)</span>，此时 Euler's Theorem 退化为 Fermat's Little Theorem（费马小定理）：对于任意不被 <span class="arithmatex">\(p\)</span> 整除的整数 <span class="arithmatex">\(a\)</span>，有 <span class="arithmatex">\(a^{p-1}\equiv1\pmod p\)</span></p>
 <blockquote>
 <p><span class="arithmatex">\(eg.\ 7^{2026}\equiv7^6\equiv4\pmod {11}\)</span></p>
+<p>除了化简模幂计算，费马小定理还常用于合数检测：若找到满足 <span class="arithmatex">\(\gcd(a,N)=1\)</span> 的 <span class="arithmatex">\(a\)</span> 使得 <span class="arithmatex">\(a^{N-1}\not\equiv 1\pmod N\)</span>，则 <span class="arithmatex">\(N\)</span> 必为合数</p>
 </blockquote>
 <h3 id="chinese-remainder-theorem">Chinese Remainder Theorem</h3>
 <p>如果存在两个群 <span class="arithmatex">\(G_1,G_2\)</span>，以及一个映射 <span class="arithmatex">\(f:G_1\to G_2\)</span>，满足</p>
@@ -6209,7 +6300,7 @@ x\equiv3\pmod7
 \]</div>
 <p>最后计算得到 <span class="arithmatex">\(x=4\times(-14)+3\times15\equiv24\pmod {35}\)</span></p>
 </blockquote>
-<p>CRT 也可以被推广到多个两两互质的模数 <span class="arithmatex">\(N=\prod_{i=1}^{k}p_i\)</span>，此时有 <span class="arithmatex">\(\mathbb Z_N\simeq\mathbb Z_{p_1}\times\cdots\times\mathbb Z_{p_k}\)</span>。对于任意一组余数，在模 N 的意义下都存在唯一的解</p>
+<p>CRT 也可以被推广到多个两两互质的模数 <span class="arithmatex">\(N=\prod_{i=1}^{k}p_i\)</span>，此时有 <span class="arithmatex">\(\mathbb Z_N\simeq\mathbb Z_{p_1}\times\cdots\times\mathbb Z_{p_k}\)</span> 且 <span class="arithmatex">\(\mathbb Z_N^*\simeq\mathbb Z_{p_1}^*\times\cdots\times\mathbb Z_{p_k}^*\)</span>。对于任意一组余数，在模 <span class="arithmatex">\(N\)</span> 的意义下都存在唯一的解</p>
 <h2 id="factoring-and-rsa">Factoring and RSA</h2>
 <p>形式化的，我们首先定义一个多项式时间算法 <span class="arithmatex">\(\operatorname{GenModulus}\)</span></p>
 <div class="arithmatex">\[
@@ -6322,8 +6413,7 @@ x^2-(N-\varphi(N)+1)x+N=0
 <div class="arithmatex">\[
 \langle g\rangle=\{g^0,g^1,\ldots,g^{r-1}\}
 \]</div>
-<p>如果存在一个元素 <span class="arithmatex">\(g\)</span>，使得 <span class="arithmatex">\(\operatorname{ord}(g)=|G|\)</span>，那么这个元素所生成的子群恰好就是整个群 <span class="arithmatex">\(G\)</span>，即 <span class="arithmatex">\(\langle g\rangle=G\)</span></p>
-<p>此时，我们称 <span class="arithmatex">\(G\)</span> 为 Cyclic Group（循环群），称 <span class="arithmatex">\(g\)</span> 为 Generator（生成元）</p>
+<p>如果存在一个元素 <span class="arithmatex">\(g\)</span>，使得 <span class="arithmatex">\(\operatorname{ord}(g)=|G|\)</span>，那么这个元素所生成的子群恰好就是整个群 <span class="arithmatex">\(G\)</span>，即 <span class="arithmatex">\(\langle g\rangle=G\)</span>。此时，我们称 <span class="arithmatex">\(G\)</span> 为 Cyclic Group（循环群），称 <span class="arithmatex">\(g\)</span> 为 Generator（生成元）</p>
 <p>比如考虑模 5 乘法群 <span class="arithmatex">\(\mathbb Z_5^*=\{1,2,3,4\}\)</span>，我们分别尝试对其中的每一个元素不断进行模 5 乘法，直到重新得到单位元 1</p>
 <p>可以发现，元素 2 和 3 的阶均为 4，它们所生成的子群恰好就是整个 <span class="arithmatex">\(\mathbb Z_5^*\)</span>，因此 <span class="arithmatex">\(\mathbb Z_5^*\)</span> 是一个 Cyclic Group</p>
 <p>注意到 Cyclic Group 的 Generator 不一定是唯一的</p>
@@ -6363,9 +6453,7 @@ G=\{g^0,g^1,\ldots,g^{q-1}\}
 \Pr[A(G,q,g,g^x,g^y)=g^{xy}]
 \leq\operatorname{negl}(n)
 \]</div>
-<p>这个问题实际上就是 Diffie-Hellman Key Exchange 的基础</p>
-<p>假设 Alice 和 Bob 需要在一条公开的信道上协商出一个共享的秘密信息：</p>
-<p>双方只需要在信道上传输 <span class="arithmatex">\(g^x,g^y\)</span>，就可以分别计算出相同的 <span class="arithmatex">\(g^{xy}\)</span>，而截取了这些信息的被动攻击者如果希望直接计算出 <span class="arithmatex">\(g^{xy}\)</span>，就需要解决 CDH Problem</p>
+<p>这个问题实际上就是 Diffie-Hellman Key Exchange 的基础（下一章就有了）</p>
 <h3 id="decisional-diffie-hellman-problemddh">Decisional Diffie-Hellman Problem（DDH）</h3>
 <p>我们进一步降低对攻击者的要求，现在我们甚至不需要攻击者计算出 <span class="arithmatex">\(g^{xy}\)</span>，只需要它能够判断一个给出的群元素是不是 <span class="arithmatex">\(g^{xy}\)</span></p>
 <p>我们构造两个 Distribution</p>
@@ -6422,7 +6510,8 @@ D_1&amp;=(g^x,g^y,g^z)
 \Rightarrow
 \text{DLP is Hard}
 \]</div>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-20"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-20T16:23:33.846870+08:00">2026-12-20</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-21"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T03:36:27.611468+08:00">2026-12-21</time></span></div></div></div>
+<p>反方向的蕴含关系在一般群上均未被证明等价（即目前不知道 DLP、CDH、DDH 是否等价）</p>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-22T15:44:00.655643+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T15:52:29.686570+08:00">2026-12-22</time></span></div></div></div>
 
 
 

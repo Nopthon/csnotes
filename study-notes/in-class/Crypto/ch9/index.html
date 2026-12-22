@@ -716,6 +716,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1260,6 +1266,90 @@
     
   
     Number Theory and Cryptographic Hardness Assumptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Management and the Public-Key Revolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public-Key Encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Signature Schemes
   
 
     
@@ -5889,9 +5979,9 @@ f_{\mathrm{mult}}(p,q)=p\cdot q
 <h3 id="subset-sum-problem">Subset-Sum Problem</h3>
 <p>给定 <span class="arithmatex">\(n\)</span> 个公开的、具有相同 bit 长度的整数 <span class="arithmatex">\(x_1,\ldots,x_n\)</span>，以及一个下标集合 <span class="arithmatex">\(I\subseteq\{1,\ldots,n\}\)</span>，定义</p>
 <div class="arithmatex">\[
-f_{\mathrm{ss}}(I)=\sum_{i\in I}x_i
+f_{\mathrm{ss}}(x_1,\ldots,x_n, I)=\left(x_1,\ldots,x_n,\ \sum_{i\in I}x_i\right)
 \]</div>
-<p>正向计算非常容易，而逆向需要根据给定的和 <span class="arithmatex">\(y\)</span>，寻找任意一个满足下面条件的下标集合 <span class="arithmatex">\(I'\)</span></p>
+<p>正向计算非常容易，而逆向需要根据给定的 <span class="arithmatex">\((x_1,\ldots,x_n)\)</span> 与和 <span class="arithmatex">\(y\)</span>，寻找任意一个满足下面条件的下标集合 <span class="arithmatex">\(I'\)</span></p>
 <div class="arithmatex">\[
 \sum_{i\in I'}x_i=y
 \]</div>
@@ -6027,6 +6117,9 @@ b&amp;D(y\Vert b)=1\\
 <p>这与 HCP 的定义矛盾，因此 <span class="arithmatex">\(G\)</span> 满足 Pseudorandomness</p>
 </blockquote>
 <p>这个构造要求 <span class="arithmatex">\(f\)</span> 是 OWP 而不仅仅是 OWF，因为普通的 OWF 无法保证 <span class="arithmatex">\(f(U_n)\)</span> 是均匀随机的（<span class="arithmatex">\(U_n\)</span> 是随机种子），比如对于任意 OWF <span class="arithmatex">\(g\)</span>，构造 <span class="arithmatex">\(f(x)=0\Vert g(x)\)</span>，虽然 <span class="arithmatex">\(f\)</span> 依旧是 OWF，但是直接采用上述方式构造 PRG，会导致输出的第一个 bit 永远是 0，显然可以被区分</p>
+<blockquote>
+<p>注：理论上仅凭一般的 OWF 同样能够构造出 PRG（即著名的 HILL 定理），只是构造方法远比这里基于 OWP 的构造复杂</p>
+</blockquote>
 <h3 id="increasing-the-expansion-factor">Increasing the Expansion Factor</h3>
 <p>上述构造只将 <span class="arithmatex">\(n\)</span>-bit 的输入扩展为了 <span class="arithmatex">\((n+1)\)</span>-bit 的输出，显然我们希望得到更长的伪随机字符串</p>
 <p>假设我们已经拥有一个安全的 PRG：</p>
@@ -6085,11 +6178,11 @@ G:\{0,1\}^n\rightarrow\{0,1\}^{n+1}
 <li><span class="arithmatex">\(H_t\)</span>：所有轮的输出均被替换成随机字符串，即 <span class="arithmatex">\(U_{n+t}\)</span></li>
 </ul>
 <p>相邻两个 Hybrid <span class="arithmatex">\(H_i,H_{i+1}\)</span> 的区别仅在于第 <span class="arithmatex">\(i+1\)</span> 轮使用的是真实 PRG 输出还是均匀随机字符串，而这一轮的输入种子均为均匀随机的</p>
-<p>如果存在攻击者能够以不可忽略的优势区分 <span class="arithmatex">\(H_0,H_t\)</span>，由于 <span class="arithmatex">\(t\)</span> 是多项式级别的，根据 Hybrid Argument，可以构造一个以不可忽略的优势区分相邻 Hybrid 的攻击者，从而破坏底层 PRG 的安全性</p>
+<p>如果存在攻击者 <span class="arithmatex">\(D\)</span> 能够以不可忽略的优势 <span class="arithmatex">\(\varepsilon(n)\)</span> 区分 <span class="arithmatex">\(H_0\)</span> 与 <span class="arithmatex">\(H_t\)</span>，由于 <span class="arithmatex">\(t=t(n)\)</span> 是多项式级别的，我们构造<strong>单个</strong>针对底层 PRG <span class="arithmatex">\(G\)</span> 的 PPT 区分器 <span class="arithmatex">\(D'\)</span>：接收 <span class="arithmatex">\((n+1)\)</span>-bit 挑战串 <span class="arithmatex">\(w\)</span>（来自 <span class="arithmatex">\(G(U_n)\)</span> 或 <span class="arithmatex">\(U_{n+1}\)</span>），均匀随机选取 <span class="arithmatex">\(i \xleftarrow{\$} \{0, \ldots, t-1\}\)</span>，前 <span class="arithmatex">\(i\)</span> 轮直接输出随机比特，第 <span class="arithmatex">\(i+1\)</span> 轮使用 <span class="arithmatex">\(w\)</span>，后续各轮正常调用 <span class="arithmatex">\(G\)</span>，最后交由 <span class="arithmatex">\(D\)</span> 判定。利用望远镜求和可知 <span class="arithmatex">\(D'\)</span> 的区分优势恰好为 <span class="arithmatex">\(\varepsilon(n)/t(n)\)</span>，在 <span class="arithmatex">\(t(n)\)</span> 为多项式时仍然不可忽略，从而破坏底层 PRG 的安全性</p>
 <p>因此 <span class="arithmatex">\(\widehat G\)</span> 也是一个安全的 PRG</p>
 </blockquote>
 <p>综上，只要存在一个能够扩展 1-bit 的安全 PRG，就能够构造具有任意多项式扩展长度的安全 PRG</p>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-20"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-20T16:23:15.224191+08:00">2026-12-20</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-21"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T03:19:07.850345+08:00">2026-12-21</time></span></div></div></div>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-22T15:44:00.654129+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T15:44:00.654129+08:00">2026-12-22</time></span></div></div></div>
 
 
 
