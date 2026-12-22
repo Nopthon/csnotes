@@ -1196,6 +1196,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Fermat's Little Theorem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extracting-e-th-roots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extracting e-th Roots
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1274,6 +1291,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Relationship between RSA and Factoring">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pollards-p-1-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pollard's p-1 Algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -1342,6 +1376,17 @@
     <span class="md-ellipsis">
       
         Relationships
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quadratic-residues-and-ddh-failure-in-zp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quadratic Residues and DDH Failure in Zp*
       
     </span>
   </a>
@@ -5853,6 +5898,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Fermat's Little Theorem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extracting-e-th-roots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extracting e-th Roots
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -5931,6 +5993,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Relationship between RSA and Factoring">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pollards-p-1-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pollard's p-1 Algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -5999,6 +6078,17 @@
     <span class="md-ellipsis">
       
         Relationships
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quadratic-residues-and-ddh-failure-in-zp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quadratic Residues and DDH Failure in Zp*
       
     </span>
   </a>
@@ -6254,6 +6344,9 @@ g^{|G|} = g^{m \cdot r} = \left(g^r\right)^m = e^m = e
 <p><span class="arithmatex">\(eg.\ 7^{2026}\equiv7^6\equiv4\pmod {11}\)</span></p>
 <p>除了化简模幂计算，费马小定理还常用于合数检测：若找到满足 <span class="arithmatex">\(\gcd(a,N)=1\)</span> 的 <span class="arithmatex">\(a\)</span> 使得 <span class="arithmatex">\(a^{N-1}\not\equiv 1\pmod N\)</span>，则 <span class="arithmatex">\(N\)</span> 必为合数</p>
 </blockquote>
+<h4 id="extracting-e-th-roots">Extracting e-th Roots</h4>
+<p>在阶为 <span class="arithmatex">\(m\)</span> 的有限群中（例如阶为 <span class="arithmatex">\(p-1\)</span> 的 <span class="arithmatex">\(\mathbb Z_p^*\)</span>），只要 <span class="arithmatex">\(\gcd(e,m)=1\)</span>，就可以用扩展欧几里得算法求出 <span class="arithmatex">\(d=e^{-1}\bmod m\)</span>。此时方程 <span class="arithmatex">\(x^e=\alpha\)</span> 的唯一解即为 <span class="arithmatex">\(x=\alpha^d\)</span>，因为 <span class="arithmatex">\((\alpha^d)^e=\alpha^{ed}=\alpha^{1+km}=\alpha\cdot(\alpha^m)^k=\alpha\)</span></p>
+<p>例如设 <span class="arithmatex">\(p\)</span> 为满足 <span class="arithmatex">\(p\equiv 2\pmod 3\)</span> 的素数，此时 <span class="arithmatex">\(p-1\equiv 1\pmod 3\)</span>，故 <span class="arithmatex">\(\gcd(3,p-1)=1\)</span>，且 <span class="arithmatex">\(2p-1\)</span> 能被 <span class="arithmatex">\(3\)</span> 整除，有 <span class="arithmatex">\(3\cdot\frac{2p-1}{3}=2(p-1)+1\equiv 1\pmod{p-1}\)</span>。因此输入任意 <span class="arithmatex">\(\alpha\in\mathbb Z_p^*\)</span>，直接计算 <span class="arithmatex">\(\alpha^{(2p-1)/3}\bmod p\)</span> 即可在多项式时间内求出它的立方根</p>
 <h3 id="chinese-remainder-theorem">Chinese Remainder Theorem</h3>
 <p>如果存在两个群 <span class="arithmatex">\(G_1,G_2\)</span>，以及一个映射 <span class="arithmatex">\(f:G_1\to G_2\)</span>，满足</p>
 <ul>
@@ -6301,6 +6394,10 @@ x\equiv3\pmod7
 <p>最后计算得到 <span class="arithmatex">\(x=4\times(-14)+3\times15\equiv24\pmod {35}\)</span></p>
 </blockquote>
 <p>CRT 也可以被推广到多个两两互质的模数 <span class="arithmatex">\(N=\prod_{i=1}^{k}p_i\)</span>，此时有 <span class="arithmatex">\(\mathbb Z_N\simeq\mathbb Z_{p_1}\times\cdots\times\mathbb Z_{p_k}\)</span> 且 <span class="arithmatex">\(\mathbb Z_N^*\simeq\mathbb Z_{p_1}^*\times\cdots\times\mathbb Z_{p_k}^*\)</span>。对于任意一组余数，在模 <span class="arithmatex">\(N\)</span> 的意义下都存在唯一的解</p>
+<p>具体的，给定同余方程组 <span class="arithmatex">\(x\equiv a_i\pmod{p_i}\)</span>（<span class="arithmatex">\(i=1,\ldots,k\)</span>），令 <span class="arithmatex">\(M_i=N/p_i\)</span>。因为 <span class="arithmatex">\(p_1,\ldots,p_k\)</span> 两两互质，所以 <span class="arithmatex">\(\gcd(M_i,p_i)=1\)</span>，可求得 <span class="arithmatex">\(y_i=M_i^{-1}\bmod p_i\)</span>。于是 <span class="arithmatex">\(M_iy_i\)</span> 模 <span class="arithmatex">\(p_i\)</span> 为 <span class="arithmatex">\(1\)</span>、模其余 <span class="arithmatex">\(p_j\)</span> 均为 <span class="arithmatex">\(0\)</span>，最终唯一解为</p>
+<div class="arithmatex">\[
+x\equiv\sum_{i=1}^{k}a_iM_iy_i\pmod N
+\]</div>
 <h2 id="factoring-and-rsa">Factoring and RSA</h2>
 <p>形式化的，我们首先定义一个多项式时间算法 <span class="arithmatex">\(\operatorname{GenModulus}\)</span></p>
 <div class="arithmatex">\[
@@ -6402,6 +6499,15 @@ x^2-(N-\varphi(N)+1)x+N=0
 \]</div>
 <p>因此可以在多项式时间内求得 <span class="arithmatex">\(p,q\)</span></p>
 </blockquote>
+<h4 id="pollards-p-1-algorithm">Pollard's p-1 Algorithm</h4>
+<p>除了要求 <span class="arithmatex">\(p,q\)</span> 本身是大素数之外，RSA 模数的安全还要求 <span class="arithmatex">\(p-1\)</span> 和 <span class="arithmatex">\(q-1\)</span> 也不能只由小素因子组成，否则会受到 Pollard's <span class="arithmatex">\(p-1\)</span> 分解算法攻击</p>
+<p>假设 <span class="arithmatex">\(p-1\)</span> 的所有素因子都不超过某个较小的界 <span class="arithmatex">\(t\)</span>：</p>
+<ol>
+<li>构造整数 <span class="arithmatex">\(r=\prod_{q_i\le t}q_i^{\lfloor\log_{q_i} N\rfloor}\)</span>（对所有不超过 <span class="arithmatex">\(t\)</span> 的素数 <span class="arithmatex">\(q_i\)</span> 取适当幂次相乘），这样有 <span class="arithmatex">\((p-1)\mid r\)</span></li>
+<li>计算 <span class="arithmatex">\(a=2^r\bmod N\)</span> 以及 <span class="arithmatex">\(g=\gcd(a-1,N)\)</span></li>
+</ol>
+<p>根据费马小定理，若 <span class="arithmatex">\((p-1)\mid r\)</span>，则 <span class="arithmatex">\(2^r\equiv 1\pmod p\)</span>，即 <span class="arithmatex">\(p\mid(2^r-1)\)</span>。只要 <span class="arithmatex">\((q-1)\nmid r\)</span>（通常 <span class="arithmatex">\(q\nmid(2^r-1)\)</span>），那么 <span class="arithmatex">\(g=\gcd(2^r-1,N)\)</span> 恰好等于 <span class="arithmatex">\(p\)</span>，从而在关于 <span class="arithmatex">\(t\)</span> 和 <span class="arithmatex">\(\log N\)</span> 的多项式时间内分解 <span class="arithmatex">\(N\)</span></p>
+<p>如果计算出的 <span class="arithmatex">\(g=N\)</span>，说明 <span class="arithmatex">\(r\)</span> 同时也是 <span class="arithmatex">\(q-1\)</span> 的倍数，此时只需逐步降低 <span class="arithmatex">\(r\)</span> 中各素因子的幂次并重新检测，即可分离出 <span class="arithmatex">\(p\)</span> 与 <span class="arithmatex">\(q\)</span>。因此实际生成 RSA 素数时，应避免 <span class="arithmatex">\(p-1,q-1\)</span> 仅含小素因子（光滑）</p>
 <h2 id="cryptographic-assumptions-in-cyclic-groups">Cryptographic Assumptions in Cyclic Groups</h2>
 <h3 id="cyclic-groups-and-generators">Cyclic Groups and Generators</h3>
 <p>之前我们已经定义了群的阶 <span class="arithmatex">\(|G|\)</span>，现在我们引入群中元素的阶（Order of Element）</p>
@@ -6511,7 +6617,29 @@ D_1&amp;=(g^x,g^y,g^z)
 \text{DLP is Hard}
 \]</div>
 <p>反方向的蕴含关系在一般群上均未被证明等价（即目前不知道 DLP、CDH、DDH 是否等价）</p>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-22T15:44:00.655643+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T15:52:29.686570+08:00">2026-12-22</time></span></div></div></div>
+<h3 id="quadratic-residues-and-ddh-failure-in-zp">Quadratic Residues and DDH Failure in Zp*</h3>
+<p>实际使用时需要注意，DDH 假设在完整的模素数乘法群 <span class="arithmatex">\(\mathbb Z_p^*\)</span> 上并不成立。设 <span class="arithmatex">\(p=2q+1\)</span>，其中 <span class="arithmatex">\(p,q\)</span> 均为素数（称 <span class="arithmatex">\(p\)</span> 为安全素数），定义模 <span class="arithmatex">\(p\)</span> 二次剩余集合。可以得到下面的结论</p>
+<div class="arithmatex">\[
+\mathbb{QR}_p=\{x\in\mathbb Z_p^*:\exists y\in\mathbb Z_p^*,\ y^2\equiv x\pmod p\}
+\]</div>
+<ul>
+<li><span class="arithmatex">\(\mathbb{QR}_p\)</span> 是 <span class="arithmatex">\(\mathbb Z_p^*\)</span> 的子群且 <span class="arithmatex">\(|\mathbb{QR}_p|=q\)</span></li>
+</ul>
+<p>封闭性显然：若 <span class="arithmatex">\(x_1\equiv y_1^2,x_2\equiv y_2^2\)</span>，则 <span class="arithmatex">\(x_1x_2\equiv(y_1y_2)^2\in\mathbb{QR}_p\)</span>；单位元 <span class="arithmatex">\(1=1^2\in\mathbb{QR}_p\)</span>；逆元 <span class="arithmatex">\((y^2)^{-1}=(y^{-1})^2\in\mathbb{QR}_p\)</span>。计算阶时，注意到平方映射 <span class="arithmatex">\(y\mapsto y^2\pmod p\)</span> 在 <span class="arithmatex">\(\mathbb Z_p^*\)</span> 上恰为二对一映射（<span class="arithmatex">\(y^2\equiv(-y)^2\)</span> 且由于 <span class="arithmatex">\(p\)</span> 为奇素数，<span class="arithmatex">\(y\not\equiv -y\pmod p\)</span>），因此 <span class="arithmatex">\(|\mathbb{QR}_p|=|\mathbb Z_p^*|/2=(p-1)/2=q\)</span></p>
+<ul>
+<li>欧拉判别法：对任意 <span class="arithmatex">\(h\in\mathbb Z_p^*\)</span>，有 <span class="arithmatex">\(h\in\mathbb{QR}_p\iff h^q\equiv 1\pmod p\)</span></li>
+</ul>
+<p>充分性：若 <span class="arithmatex">\(h\equiv y^2\)</span>，由费马小定理得 <span class="arithmatex">\(h^q\equiv y^{2q}=y^{p-1}\equiv 1\pmod p\)</span>。必要性：取 <span class="arithmatex">\(\mathbb Z_p^*\)</span> 的生成元 <span class="arithmatex">\(g\)</span>，写 <span class="arithmatex">\(h=g^x\)</span>，则 <span class="arithmatex">\(g^{xq}\equiv 1\pmod p\)</span> 意味着 <span class="arithmatex">\((p-1)\mid xq\)</span>，即 <span class="arithmatex">\(2q\mid xq\)</span>，所以 <span class="arithmatex">\(x\)</span> 必为偶数，从而 <span class="arithmatex">\(h=(g^{x/2})^2\in\mathbb{QR}_p\)</span></p>
+<ul>
+<li>DDH 在 <span class="arithmatex">\(\mathbb Z_p^*\)</span> 上不成立</li>
+</ul>
+<p>结合欧拉判别法，对于生成元 <span class="arithmatex">\(g\)</span>，有 <span class="arithmatex">\(g^x\in\mathbb{QR}_p\iff x\)</span> 为偶数，且判定 <span class="arithmatex">\(h\in\mathbb{QR}_p\)</span> 只需计算一次快速模幂 <span class="arithmatex">\(h^q\bmod p\)</span>。构造区分器 <span class="arithmatex">\(D(g^x,g^y,h)\)</span>：当且仅当 <span class="arithmatex">\((g^x\in\mathbb{QR}_p\lor g^y\in\mathbb{QR}_p)\land h\in\mathbb{QR}_p\)</span> 时输出 <span class="arithmatex">\(1\)</span>，否则输出 <span class="arithmatex">\(0\)</span></p>
+<ul>
+<li>当 <span class="arithmatex">\(h=g^{xy}\)</span> 时，只要 <span class="arithmatex">\(x\)</span> 或 <span class="arithmatex">\(y\)</span> 中至少有一个为偶数，<span class="arithmatex">\(xy\)</span> 就必然为偶数（即 <span class="arithmatex">\(g^{xy}\in\mathbb{QR}_p\)</span>），因此 <span class="arithmatex">\(\Pr[D(g^x,g^y,g^{xy})=1]=\Pr[x\text{ 偶}\lor y\text{ 偶}]=\frac34\)</span></li>
+<li>当 <span class="arithmatex">\(h=g^z\)</span>（<span class="arithmatex">\(z\)</span> 独立均匀随机）时，<span class="arithmatex">\(z\)</span> 为偶数的概率为 <span class="arithmatex">\(\frac12\)</span>，因此 <span class="arithmatex">\(\Pr[D(g^x,g^y,g^z)=1]=\frac34\times\frac12=\frac38\)</span></li>
+</ul>
+<p>区分优势为 <span class="arithmatex">\(\left|\frac34-\frac38\right|=\frac38\)</span>，显然不可忽略，因此 <span class="arithmatex">\(\mathbb Z_p^*\)</span> 上的 DDH 假设不成立，工程上通常选用 <span class="arithmatex">\(q\)</span> 阶二次剩余子群 <span class="arithmatex">\(\mathbb{QR}_p\)</span> 或素数阶椭圆曲线群</p>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-22T17:07:19+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T17:07:19+08:00">2026-12-22</time></span></div></div></div>
 
 
 

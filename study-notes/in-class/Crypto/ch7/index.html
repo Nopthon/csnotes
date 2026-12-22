@@ -5980,6 +5980,9 @@ p_{\mathrm{real}}
 <p>比如：攻击者向 Oracle 提交任意不同 <span class="arithmatex">\(m=m_1\Vert m_2,\; m'=m'_1\Vert m'_2\)</span>，得到 <span class="arithmatex">\(t=t_1\Vert t_2,\;t'=t_1'\Vert t_2'\)</span>，则 <span class="arithmatex">\((m^*=m_1\Vert m'_2,\;t^*=t_1\Vert t'_2)\)</span> 就是一个可用于攻击的构造</p>
 </blockquote>
 <p>被攻击的原因依旧显然：MAC 没有将每个分组与其所属的完整消息绑定</p>
+<blockquote>
+<p>即使进一步为每个分块位置分配各自独立的秘密密钥，即 <span class="arithmatex">\(\operatorname{Mac}'_{(k_1,\ldots,k_d)}(m_1,\ldots,m_d) = (\operatorname{Mac}_{k_1}(m_1),\ldots,\operatorname{Mac}_{k_d}(m_d))\)</span>，方案依然不安全。攻击者只需查询两条等长消息 <span class="arithmatex">\((m_0,m_1,m_2)\)</span> 和 <span class="arithmatex">\((m_3,m_4,m_5)\)</span>，得到标签 <span class="arithmatex">\((s_0,s_1,s_2)\)</span> 和 <span class="arithmatex">\((s_3,s_4,s_5)\)</span>，就可以跨消息拼接伪造出 <span class="arithmatex">\((m_0,m_4,m_2)\)</span> 的合法标签 <span class="arithmatex">\((s_0,s_4,s_2)\)</span></p>
+</blockquote>
 <h3 id="cbc-mac">CBC-MAC</h3>
 <p>由此我们引入 CBC-MAC</p>
 <blockquote>
@@ -6308,7 +6311,7 @@ c'=\operatorname{Enc}_{k_E}(m_b\Vert t_b)\Vert 1
 <p>因此，EtA 满足 CCA Security 和 Unforgeability，是一个 Authenticated Encryption Scheme</p>
 </blockquote>
 <p>AES-GCM 就是一个具体的 AE 方案，使用 Counter Mode 进行加密，使用 Galois 域运算进行认证（略）</p>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-22T15:44:00.653147+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T15:47:09.916416+08:00">2026-12-22</time></span></div></div></div>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-22T17:07:19+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T17:07:19+08:00">2026-12-22</time></span></div></div></div>
 
 
 

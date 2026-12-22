@@ -1185,6 +1185,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Hash-and-Sign Paradigm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#combining-signature-schemes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combining Signature Schemes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1351,6 +1368,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-time-signature-lamport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-Time Signature (Lamport)
+      
+    </span>
+  </a>
   
 </li>
       
@@ -5697,6 +5725,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Hash-and-Sign Paradigm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#combining-signature-schemes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Combining Signature Schemes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5867,6 +5912,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#one-time-signature-lamport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-Time Signature (Lamport)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#certificates-and-public-key-infrastructure" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6018,6 +6074,13 @@
 </ul>
 <p>上述两种情况至少有一种以不可忽略的概率发生，因此 Hash-and-Sign 是安全的</p>
 </blockquote>
+<h3 id="combining-signature-schemes">Combining Signature Schemes</h3>
+<p>关于多个签名方案或密钥对的组合，有以下几种常见结论：</p>
+<ul>
+<li>分块独立签名（即使每块使用不同私钥 <span class="arithmatex">\(S((sk_0,sk_1),(m_L,m_R))=(S(sk_0,m_L),S(sk_1,m_R))\)</span>）：不安全。查询 <span class="arithmatex">\((m_{1,L},m_{1,R})\)</span> 和 <span class="arithmatex">\((m_{2,L},m_{2,R})\)</span> 得到 <span class="arithmatex">\((\sigma_{1,0},\sigma_{1,1})\)</span> 与 <span class="arithmatex">\((\sigma_{2,0},\sigma_{2,1})\)</span> 后，直接拼接即可伪造 <span class="arithmatex">\((m_{1,L},m_{2,R})\)</span> 的合法签名 <span class="arithmatex">\((\sigma_{1,0},\sigma_{2,1})\)</span></li>
+<li>随机异或拆分签名 <span class="arithmatex">\(S(sk,m)=(r,S(sk,m\oplus r),S(sk,r))\)</span>：不安全。查询 <span class="arithmatex">\(m_1,m_2\)</span> 得到 <span class="arithmatex">\((r_1,\sigma_{1,0},\sigma_{1,1})\)</span> 与 <span class="arithmatex">\((r_2,\sigma_{2,0},\sigma_{2,1})\)</span> 后，令 <span class="arithmatex">\(m^*=m_1\oplus r_1\oplus r_2\)</span>，输出 <span class="arithmatex">\((r_2,\sigma_{1,0},\sigma_{2,1})\)</span> 即可通过验证</li>
+<li>双密钥对完整消息同时签名 <span class="arithmatex">\(S((sk_0,sk_1),m)=(S(sk_0,m),S(sk_1,m))\)</span>：若验证取 OR（两签名至少一个有效即通过），当两个底层方案均安全时组合方案安全（规约中自己生成一套密钥，将挑战公钥随机嵌入另一位置，至少以 <span class="arithmatex">\(1/2\)</span> 概率命中被伪造的那一路）；若验证取 AND（两签名同时有效才通过），则只要两个底层方案中至少有一个安全，组合方案就安全</li>
+</ul>
 <h2 id="rsa-signature-schemes">RSA Signature Schemes</h2>
 <h3 id="plain-rsa-signature">Plain RSA Signature</h3>
 <p>回忆 RSA Encryption 的构造，我们使用 <span class="arithmatex">\(e\)</span> 进行加密，使用 <span class="arithmatex">\(d\)</span> 进行解密，且这两个运算恰好互为逆运算</p>
@@ -6151,7 +6214,17 @@ I'=g^Xy^{-a}
 <p>因此 <span class="arithmatex">\(H(I',m)=H(I,m)=a\)</span>，验证通过</p>
 <p>在 Random Oracle Model 下，可以基于 Discrete Logarithm Assumption 证明 Schnorr Signature 的安全性</p>
 <blockquote>
-<p>同样地，签名时不能对两条不同消息 <span class="arithmatex">\(m_1, m_2\)</span> 复用同一个随机数 <span class="arithmatex">\(b\)</span>（否则两个签名会拥有相同的 <span class="arithmatex">\(I=g^b\)</span>，攻击者可直接通过 <span class="arithmatex">\(x=(X_1-X_2)(a_1-a_2)^{-1}\bmod q\)</span> 反解出私钥）</p>
+<p>同样地，签名时不能对两条不同消息 <span class="arithmatex">\(m_1,m_2\)</span> 复用同一个随机数 <span class="arithmatex">\(b\)</span>，甚至不能让两次签名的随机数存在任意已知的线性关系（例如用计数器递增，令 <span class="arithmatex">\(b_2=b_1+1\)</span>，更一般地 <span class="arithmatex">\(b_2=b_1+\Delta\)</span>）。因为此时有 <span class="arithmatex">\(X_1\equiv a_1x+b_1\pmod q\)</span> 与 <span class="arithmatex">\(X_2\equiv a_2x+b_1+\Delta\pmod q\)</span>，两式相减即可直接解出私钥 <span class="arithmatex">\(x=(X_2-X_1-\Delta)(a_2-a_1)^{-1}\bmod q\)</span></p>
+</blockquote>
+<h2 id="one-time-signature-lamport">One-Time Signature (Lamport)</h2>
+<p>单次签名（One-Time Signature）是一类较弱的签名原语：攻击者最多只能向 Signing Oracle 查询一次签名，之后若能对任意新消息伪造有效签名即算攻破</p>
+<p>Lamport 签名只需基于任意一个单向函数 <span class="arithmatex">\(H\)</span> 即可构造：</p>
+<ul>
+<li>单比特消息（<span class="arithmatex">\(b\in\{0,1\}\)</span>）：随机选取 <span class="arithmatex">\(x_0,x_1\xleftarrow{\$}\{0,1\}^n\)</span>，令私钥 <span class="arithmatex">\(sk=(x_0,x_1)\)</span>，公钥 <span class="arithmatex">\(pk=(y_0,y_1)=(H(x_0),H(x_1))\)</span>。签名时输出 <span class="arithmatex">\(\operatorname{Sign}_{sk}(b)=x_b\)</span>，验证时检查 <span class="arithmatex">\(H(\sigma)=y_b\)</span></li>
+<li><span class="arithmatex">\(\ell\)</span> 比特消息（<span class="arithmatex">\(m=m_1\cdots m_\ell\)</span>）：独立生成 <span class="arithmatex">\(\ell\)</span> 对 <span class="arithmatex">\((x_{i,0},x_{i,1})\)</span> 及对应公钥 <span class="arithmatex">\((y_{i,0},y_{i,1})\)</span>，签名时逐比特输出 <span class="arithmatex">\((x_{1,m_1},\ldots,x_{\ell,m_\ell})\)</span>，验证时逐位检查</li>
+</ul>
+<blockquote>
+<p>单比特情形的规约证明思路：给定单向函数挑战 <span class="arithmatex">\(y\)</span>（求满足 <span class="arithmatex">\(H(x)=y\)</span> 的原像），规约算法随机选取 <span class="arithmatex">\(b'\in\{0,1\}\)</span> 与 <span class="arithmatex">\(x'\xleftarrow{\$}\{0,1\}^n\)</span>，构造公钥 <span class="arithmatex">\(y_{b'}=H(x')\)</span> 与 <span class="arithmatex">\(y_{1-b'}=y\)</span> 交给攻击者。若攻击者查询 <span class="arithmatex">\(b'\)</span>，用 <span class="arithmatex">\(x'\)</span> 应答；若查询 <span class="arithmatex">\(1-b'\)</span>，则中止。当攻击者成功伪造 <span class="arithmatex">\(1-b'\)</span> 的签名 <span class="arithmatex">\(x\)</span> 时，必有 <span class="arithmatex">\(H(x)=y\)</span>，即成功求逆 <span class="arithmatex">\(H\)</span>。由于 <span class="arithmatex">\(pk\)</span> 的分布与真实方案完全相同，攻击者的查询与 <span class="arithmatex">\(b'\)</span> 独立，因此求逆成功概率为 <span class="arithmatex">\(\frac12\varepsilon(n)\)</span></p>
 </blockquote>
 <h2 id="certificates-and-public-key-infrastructure">Certificates and Public-Key Infrastructure</h2>
 <p>至此，我们已经实现了 Public-Key Encryption 和 Digital Signature，但是我们仍需要解决一个此前反复提到的问题：如何验证一个公钥确实属于某个实体？例如，Alice 获得了一个声称属于 Bob 的公钥 <span class="arithmatex">\(pk_B\)</span>，但她无法判断这个公钥是否是攻击者伪造的</p>
@@ -6170,7 +6243,7 @@ I'=g^Xy^{-a}
 <li>通过对称密码学高效地实现安全通信</li>
 </ul>
 <p>我们实现了一个使用闭环</p>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-22T16:54:19.581367+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T17:01:50.981570+08:00">2026-12-22</time></span></div></div></div>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-22T17:07:19+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T17:07:19+08:00">2026-12-22</time></span></div></div></div>
 
 
 

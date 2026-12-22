@@ -1059,6 +1059,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#relation-to-one-way-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relation to One-Way Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5628,6 +5639,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#relation-to-one-way-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relation to One-Way Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5863,6 +5885,26 @@ x\neq x'\ \land\ H(x)=H(x')
 </ul>
 <p>这门课中提到的碰撞都指的是 Collision Resistance</p>
 </blockquote>
+<h3 id="relation-to-one-way-functions">Relation to One-Way Functions</h3>
+<p>上述三种安全性质满足严格的强弱蕴含关系：</p>
+<div class="arithmatex">\[
+\mathrm{Collision\ Resistance}
+\Rightarrow
+\mathrm{Second\text{-}Preimage\ Resistance}
+\Rightarrow
+\mathrm{Preimage\ Resistance}
+\]</div>
+<p>其中 <span class="arithmatex">\(\mathrm{Collision\ Resistance}\Rightarrow\mathrm{Preimage\ Resistance}\)</span> 需要哈希函数具备压缩性（即输入长度 <span class="arithmatex">\(m &gt; n\)</span>）；如果函数是单射（例如 <span class="arithmatex">\(H(x)=x\)</span>），虽然根本不存在碰撞，却可以瞬间求逆</p>
+<p>注意到 Preimage Resistance 在定义上与单向函数（OWF）的求逆困难等价，因此任何具有压缩性的抗碰撞哈希函数都一定是单向函数。反过来，一个单向函数并不一定是抗碰撞的。构造反例也很直接：设 <span class="arithmatex">\(H\)</span> 是一个抗碰撞的单向哈希函数，定义</p>
+<div class="arithmatex">\[
+G(x)=
+\begin{cases}
+H(x), &amp; x \text{ 为偶数}\\
+H(x-1), &amp; x \text{ 为奇数}
+\end{cases}
+\]</div>
+<p>显然给定 <span class="arithmatex">\(G(x)\)</span> 求任意原像等价于对 <span class="arithmatex">\(H\)</span> 求逆，因此 <span class="arithmatex">\(G\)</span> 仍然是单向函数；但攻击者无需任何计算就能直接输出 <span class="arithmatex">\(G(2k)=G(2k+1)\)</span>，因此 <span class="arithmatex">\(G\)</span> 不具备抗碰撞性</p>
+<p>此外，将两个抗碰撞哈希函数直接异或得到的 <span class="arithmatex">\(H(x)=H_1(x)\oplus H_2(x)\)</span> 也不一定是抗碰撞的：比如取 <span class="arithmatex">\(H_2(x)=\overline{H_1(x)}\)</span>（按位取反），两者各自都抗碰撞，但它们的异或结果恒为全 1 字符串，任意两条不同消息都发生碰撞</p>
 <h2 id="merkle-damgard-transform">Merkle-Damgård Transform</h2>
 <p>Ch7 中提到如何利用固定长度的 MAC 构造支持任意长度消息的 MAC，对于哈希函数也是如此：如何利用固定长度的 Compression Function 构造支持任意长度输入的 Hash Function</p>
 <p>我们引入 MD Transform：假设我们拥有一个抗碰撞的压缩函数</p>
@@ -6234,7 +6276,7 @@ P_{\mathrm{no\ coll}}
 <blockquote>
 <p>这是针对 Collision Attack 而言的。生日攻击只能降低寻找任意碰撞的复杂度，因为攻击者可以自由选择两个输入。对于另外两类安全性（Preimage Resistance 与 Second-Preimage Resistance），由于目标摘要或目标消息已固定，通用暴力攻击的复杂度依旧是 <span class="arithmatex">\(\Theta(2^l)\)</span></p>
 </blockquote>
-<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-22T15:43:39.140064+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T15:49:57.609674+08:00">2026-12-22</time></span></div></div></div>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-22T17:07:19+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-22T17:07:19+08:00">2026-12-22</time></span></div></div></div>
 
 
 
