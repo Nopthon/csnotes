@@ -1,0 +1,6980 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../ch4/">
+      
+      
+        <link rel="next" href="../ch6/">
+      
+      
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/burger.svg">
+        
+      
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-materialx-10.2.0">
+    
+    
+      
+        <title>Properties of CFL - CSNote</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.d7aee198.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/latex-copy.css">
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    
+      <link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+    
+      <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/lxgw-wenkai-webfont/1.7.0/lxgwwenkai-regular.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/lxgw-wenkai-webfont/1.7.0/lxgwwenkaimono-bold.min.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/fonts/material-icons.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/light.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/scale.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/tippy.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/core/core.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ch5-properties-of-cfl" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="CSNote" class="md-header__button md-logo" aria-label="CSNote" data-md-component="logo">
+      
+  <img src="../../../../assets/burger.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CSNote
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Properties of CFL
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-purple" aria-label="Switch to system preference" type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  intro
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Course-notes
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../gadgets/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  杂项
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="CSNote" class="md-nav__button md-logo" aria-label="CSNote" data-md-component="logo">
+      
+  <img src="../../../../assets/burger.svg" alt="logo">
+
+    </a>
+    CSNote
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    intro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course-notes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Course-notes
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    形式语言与自动机
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    形式语言与自动机
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finite Automata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regular Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context-Free Grammars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pushdown Automata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Properties of CFL
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Properties of CFL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#pumping-lemma-for-cfls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pumping Lemma for CFLs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pumping Lemma for CFLs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-via-cnf-parse-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proof via CNF Parse Tree
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#applications-proving-non-cfls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applications: Proving Non-CFLs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-properties-of-cfls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Properties of CFLs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision Properties of CFLs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#testing-emptiness-testing-infiniteness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing Emptiness &amp; Testing Infiniteness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testing-membership-cyk-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing Membership: CYK Algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#closure-properties-of-cfls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Closure Properties of CFLs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Closure Properties of CFLs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basic-closure-operations-via-cfg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic Closure Operations (via CFG)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nonclosure-under-intersection-difference-complement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nonclosure Under Intersection, Difference &amp; Complement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intersection-with-a-regular-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intersection with a Regular Language
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inverse-homomorphism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inverse Homomorphism
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summary-regular-languages-vs-cfls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary: Regular Languages vs CFLs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Turing Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decidability and Complexity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transition System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Petri Net
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timed Automata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Static/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    软件分析
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    软件分析
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intermediate Representation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Flow Analysis - Applications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Flow Analysis - Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interprocedural Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pointer Analysis - Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pointer Analysis - Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pointer Analysis - Context Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Static Analysis for Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Crypto/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Crypto
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classical Ciphers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perfect Secrecy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computational Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stream Cipher
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CPA Security and Pseudorandom Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Block Cipher
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hash Functions and Applications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-Way Functions and Hard-Core Predicates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Number Theory and Cryptographic Hardness Assumptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Management and the Public-Key Revolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public-Key Encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Signature Schemes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Networks/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Networks/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Networks/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Networks/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport Layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Numerical-method/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算方法
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算方法
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    函数求根，牛顿法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    插值，秘密分享，自纠错码
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chebyshev 插值与 Chebyshev 多项式，范数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最小二乘法，Gram-Schmidt 正交化与 QR 分解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FFT，高斯消元与LU分解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算子范数，条件数和迭代法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    特征值与幂迭代
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>特征值的其它迭代方法，SVD</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>迭代法解线性方程组：梯度下降方法与共轭梯度</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>幂迭代的特例：随机游走与马尔可夫链</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>谱图论</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>电阻电路网络，碰撞时间和遍历时间</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>线性规划入门</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>LP 顶点，对偶性和零和游戏</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ML/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    机器学习导论
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    机器学习导论
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    绪论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch1-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学基础-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch1-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学基础-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch1-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学基础-Extra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型评估与选择
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch3-extra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    降维：主成分分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    决策树
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    支持向量机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>神经网络</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>深度学习</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>贝叶斯分类器</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>集成学习</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>聚类</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Algorithm/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法设计与分析
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算法设计与分析
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Graph Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Structures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Divide and Conque
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Greedy Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NP-Completeness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ICS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ICS
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9_2">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ICS/ICS-Theory/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICS Theory
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_9_2" id="__nav_2_9_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_9_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ICS Theory
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机系统概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据的机器级表示与处理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    程序转换与指令系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    程序的机器级表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    程序的链接与加载执行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    存储器层次结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    虚拟存储器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    进程与异常控制流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>I/O 操作的实现</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9_3">
+        
+          
+          <label class="md-nav__link" for="__nav_2_9_3" id="__nav_2_9_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICS Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_9_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ICS Labs
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Labs/Binalab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Binalab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Labs/Linklab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linklab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Labs/Bufolab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bufolab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ICS/ICSPA-x86/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICSPA x86 note
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_9_4" id="__nav_2_9_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_9_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ICSPA x86 note
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA2-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA2-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/i386/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    i386 指令结构 for PA2-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA2-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA2-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA2-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA2-3
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/Before_PA3_%26%26_4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before PA3&amp;&amp;4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA3-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA3-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA3-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA3-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA3-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA3-3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA4-0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA4-0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA4-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA4-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA4-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA4-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA4-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA4-3
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/A_journey_of_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A journey of debugging
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Network-attack-and-defense-in-action/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    网络攻防实战 Labs
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    网络攻防实战 Labs
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab03
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab04
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab05
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab06
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab06.5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab06.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab07%28PWN%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab07(PWN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab08
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab09
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Probability/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Probability
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    随机事件与概率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    随机变量及其概率分布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    二维随机变量及其分布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    随机变量的数字特征
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    极限理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    统计量与抽样分布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参数估计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    假设检验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/tip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tip
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_12">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../DS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据结构 OJ Ans
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_12" id="__nav_2_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数据结构 OJ Ans
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/Exam1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 次竞赛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/Exam2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 次竞赛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/Exam3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 次竞赛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_13">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../out-of-class/5th-the-beauty-of-TCS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5th-The-Beauty-Of-TCS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_13" id="__nav_2_13_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5th-The-Beauty-Of-TCS
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/graph-coloring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Coloring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/graph-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/intro-to-quantum-computation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intro to QC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/modern-hash-tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modern Hashing Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/differential-privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Differential Privacy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/addictive-combinatorics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addictive Combinatorics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/distributed-computing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Computing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../gadgets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    杂项
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    杂项
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../gadgets/websites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    奇奇怪怪的网站推荐
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#pumping-lemma-for-cfls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pumping Lemma for CFLs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pumping Lemma for CFLs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-via-cnf-parse-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proof via CNF Parse Tree
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#applications-proving-non-cfls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applications: Proving Non-CFLs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decision-properties-of-cfls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision Properties of CFLs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decision Properties of CFLs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#testing-emptiness-testing-infiniteness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing Emptiness &amp; Testing Infiniteness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testing-membership-cyk-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing Membership: CYK Algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#closure-properties-of-cfls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Closure Properties of CFLs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Closure Properties of CFLs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basic-closure-operations-via-cfg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic Closure Operations (via CFG)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nonclosure-under-intersection-difference-complement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nonclosure Under Intersection, Difference &amp; Complement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intersection-with-a-regular-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intersection with a Regular Language
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inverse-homomorphism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inverse Homomorphism
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summary-regular-languages-vs-cfls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary: Regular Languages vs CFLs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation">
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    intro
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Course-notes
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    形式语言与自动机
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<h1 id="ch5-properties-of-cfl">Ch5. Properties of CFL</h1>
+<h2 id="pumping-lemma-for-cfls">Pumping Lemma for CFLs</h2>
+<p>回忆一下正则语言的泵引理（Pumping Lemma）：如果一个字符串足够长，必然会导致 DFA 的状态转移路径上出现<strong>环</strong>，于是我们可以将中间这一段“泵”任意多次而仍留在语言中</p>
+<p>对于上下文无关语言（CFL），情况稍微复杂一些：我们不再是在状态图中找环，而是在 CNF（Chomsky Normal Form）语法分析树中寻找<strong>同一条根到叶路径上重复出现的非终结符 <span class="arithmatex">\(A\)</span></strong>。因此，我们需要<u>同时成对地</u>泵两段子串 <span class="arithmatex">\(v\)</span> 和 <span class="arithmatex">\(x\)</span>（重复相同次数），得到的字符串依然属于该语言</p>
+<hr>
+<h3 id="statement">Statement</h3>
+<details class="success" open="open">
+<summary>CFL 的泵引理（Pumping Lemma for CFLs）</summary>
+<p>对于每一个上下文无关语言 <span class="arithmatex">\(L\)</span>，都存在一个常数整数 <span class="arithmatex">\(n \ge 1\)</span>（仅依赖于 <span class="arithmatex">\(L\)</span>），使得对于 <span class="arithmatex">\(L\)</span> 中<strong>任意</strong>满足 <span class="arithmatex">\(|z| \ge n\)</span> 的字符串 <span class="arithmatex">\(z\)</span>，都可以将 <span class="arithmatex">\(z\)</span> 拆分成五段 <span class="arithmatex">\(z = uvwxy\)</span>，同时满足以下三条性质：</p>
+<ol>
+<li><span class="arithmatex">\(|vwx| \le n\)</span>（中间段不会太长）</li>
+<li><span class="arithmatex">\(|vx| \ge 1\)</span>，即 <span class="arithmatex">\(v\)</span> 与 <span class="arithmatex">\(x\)</span> 不能同时为空串（至少有一段能被真正“泵”出来）</li>
+<li>对<strong>所有</strong>整数 <span class="arithmatex">\(i \ge 0\)</span>，都有 <span class="arithmatex">\(uv^i w x^i y \in L\)</span>（<span class="arithmatex">\(i = 0\)</span> 表示泵掉得到 <span class="arithmatex">\(uwy\)</span>，<span class="arithmatex">\(i \ge 2\)</span> 表示同步重复）</li>
+</ol>
+</details>
+<hr>
+<h3 id="proof-via-cnf-parse-tree">Proof via CNF Parse Tree</h3>
+<p>假设 <span class="arithmatex">\(L\)</span> 是 CFL。由于是否包含 <span class="arithmatex">\(\epsilon\)</span> 不影响长度 <span class="arithmatex">\(|z| \ge n\)</span>（<span class="arithmatex">\(n \ge 1\)</span>）的字符串，我们先取语言 <span class="arithmatex">\(L - \{\epsilon\}\)</span> 的一个 <strong>CNF 文法</strong> <span class="arithmatex">\(G\)</span>，设 <span class="arithmatex">\(G\)</span> 共有 <span class="arithmatex">\(m\)</span> 个变量（非终结符）</p>
+<p>我们选取常数</p>
+<div class="arithmatex">\[
+n = 2^m
+\]</div>
+<p>为了完成证明，先给出一个刻画“CNF 语法分析树高度与最大生成串长度”的小引理</p>
+<blockquote>
+<p><strong>Lemma 1</strong>：在 CNF 文法中，如果一棵语法分析树中所有从根到叶的路径长度（按<u>边数</u>计）都至多为 <span class="arithmatex">\(h\)</span>（<span class="arithmatex">\(h \ge 1\)</span>），那么该树的生成串（yield）长度至多为 <span class="arithmatex">\(2^{h-1}\)</span></p>
+<ul>
+<li><strong>Basis</strong>：<span class="arithmatex">\(h = 1\)</span> 时，根节点只能应用形如 <span class="arithmatex">\(A \to a\)</span> 的产生式，生成串长度为 <span class="arithmatex">\(1 = 2^{1-1}\)</span></li>
+<li><strong>Inductive</strong>：<span class="arithmatex">\(h &gt; 1\)</span> 时，根节点必须应用形如 <span class="arithmatex">\(A \to BC\)</span> 的产生式，其左右两棵子树的路径长度均至多为 <span class="arithmatex">\(h - 1\)</span>。由归纳假设，两棵子树的 yield 长度各至多为 <span class="arithmatex">\(2^{h-2}\)</span>，合并后总长度至多为 <span class="arithmatex">\(2^{h-2} + 2^{h-2} = 2^{h-1}\)</span></li>
+</ul>
+</blockquote>
+<p>回到泵引理的证明：任意取 <span class="arithmatex">\(z \in L\)</span> 且 <span class="arithmatex">\(|z| \ge n = 2^m\)</span>。由于 <span class="arithmatex">\(2^m &gt; 2^{m-1}\)</span>，由 Lemma 1 的逆否命题可知，<strong><span class="arithmatex">\(z\)</span> 的任意一棵 CNF 语法分析树中，至少存在一条边数 <span class="arithmatex">\(\ge m + 1\)</span> 的根到叶路径</strong></p>
+<p>我们挑出这样一条<strong>最长路径</strong>：它包含至少 <span class="arithmatex">\(m + 2\)</span> 个节点（最底端是 <span class="arithmatex">\(1\)</span> 个终结符叶节点，其上方至少有 <span class="arithmatex">\(m + 1\)</span> 个变量节点）。而文法总共只有 <span class="arithmatex">\(m\)</span> 个不同的变量，由<strong>鸽巢原理（Pigeonhole Principle）</strong>，在这条最长路径最底部的 <span class="arithmatex">\(m + 1\)</span> 个变量节点中，必然存在两个节点标有相同的变量，不妨记为 <span class="arithmatex">\(A\)</span></p>
+<div align="center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" width="460" height="250" font-family="system-ui, -apple-system, sans-serif">
+  <polygon points="230,22 65,212 395,212" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.5"></polygon>
+  <polygon points="230,86 128,212 332,212" fill="#5c7cfa" fill-opacity="0.10" stroke="#5c7cfa" stroke-width="1.6"></polygon>
+  <polygon points="230,148 184,212 276,212" fill="#4caf50" fill-opacity="0.14" stroke="#4caf50" stroke-width="1.6"></polygon>
+  <line x1="65" y1="212" x2="395" y2="212" stroke="currentColor" stroke-opacity="0.85" stroke-width="2"></line>
+  <line x1="230" y1="22" x2="230" y2="86" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 3"></line>
+  <line x1="230" y1="86" x2="230" y2="148" stroke="#5c7cfa" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="4 3"></line>
+  <line x1="230" y1="148" x2="230" y2="212" stroke="#4caf50" stroke-opacity="0.8" stroke-width="1.2" stroke-dasharray="4 3"></line>
+  <line x1="365" y1="86" x2="365" y2="212" stroke="#d9a441" stroke-width="1.4"></line>
+  <path d="M 359 92 L 365 86 L 371 92 M 359 206 L 365 212 L 371 206" fill="none" stroke="#d9a441" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+  <circle cx="230" cy="22" r="10" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.8" stroke-width="1.5"></circle>
+  <circle cx="230" cy="86" r="11" fill="#5c7cfa" fill-opacity="0.18" stroke="#5c7cfa" stroke-width="1.6"></circle>
+  <circle cx="230" cy="148" r="11" fill="#4caf50" fill-opacity="0.22" stroke="#4caf50" stroke-width="1.6"></circle>
+  <g fill="currentColor" font-size="13.5" text-anchor="middle">
+    <text x="230" y="27" font-weight="600">S</text>
+    <text x="230" y="91" font-weight="600" fill="#5c7cfa">A</text>
+    <text x="230" y="153" font-weight="600" fill="#4caf50">A</text>
+    <text x="97" y="232">u</text>
+    <text x="156" y="232" font-weight="600" fill="#5c7cfa">v</text>
+    <text x="230" y="232" font-weight="600" fill="#4caf50">w</text>
+    <text x="304" y="232" font-weight="600" fill="#5c7cfa">x</text>
+    <text x="363" y="232">y</text>
+    <text x="415" y="145" font-size="11.5" fill="#d9a441">height</text>
+    <text x="415" y="160" font-size="11.5" fill="#d9a441">&lt;= m+1</text>
+    <text x="230" y="246" font-size="11.5" opacity="0.8">|vwx| &lt;= 2^m = n,  |vx| &gt;= 1</text>
+  </g>
+</svg>
+</div>
+
+<p>记上层的 <span class="arithmatex">\(A\)</span> 为外层节点，下层的 <span class="arithmatex">\(A\)</span> 为内层节点。它们将整个串 <span class="arithmatex">\(z\)</span> 自然划分为五段 <span class="arithmatex">\(z = uvwxy\)</span>：</p>
+<ul>
+<li><strong>验证 <span class="arithmatex">\(|vwx| \le n\)</span></strong>：因为我们选的是整棵树的最长路径，并且两个 <span class="arithmatex">\(A\)</span> 都落在最底部的 <span class="arithmatex">\(m + 1\)</span> 个变量之内，所以以外层 <span class="arithmatex">\(A\)</span> 为根的子树中，任意路径至多包含 <span class="arithmatex">\(m + 1\)</span> 个变量（即路径边数 <span class="arithmatex">\(\le m + 1\)</span>）。由 Lemma 1，其 yield 长度 <span class="arithmatex">\(|vwx| \le 2^{(m+1)-1} = 2^m = n\)</span></li>
+<li><strong>验证 <span class="arithmatex">\(|vx| \ge 1\)</span></strong>：由于文法是 CNF，外层 <span class="arithmatex">\(A\)</span> 必须经由形如 <span class="arithmatex">\(A \to BC\)</span> 的产生式向下分叉出两棵子树，其中内层 <span class="arithmatex">\(A\)</span> 位于某一边（比如 <span class="arithmatex">\(B\)</span> 的子树内），而另一边（<span class="arithmatex">\(C\)</span> 的子树）不包含任何 <span class="arithmatex">\(\epsilon\)</span>-产生式，故必然至少推导得出 <span class="arithmatex">\(1\)</span> 个终结符（落在 <span class="arithmatex">\(x\)</span> 或 <span class="arithmatex">\(v\)</span> 中）。因此 <span class="arithmatex">\(v\)</span> 和 <span class="arithmatex">\(x\)</span> 不可能同时为空串</li>
+<li><strong>验证 <span class="arithmatex">\(uv^i w x^i y \in L\)</span>（<span class="arithmatex">\(\forall i \ge 0\)</span>）</strong>：</li>
+<li><strong>泵 <span class="arithmatex">\(0\)</span> 次（<span class="arithmatex">\(i = 0\)</span>）</strong>：直接把外层 <span class="arithmatex">\(A\)</span> 的子树替换成内层 <span class="arithmatex">\(A\)</span> 的子树（推导 <span class="arithmatex">\(A \Rightarrow^\ast w\)</span>），得到 <span class="arithmatex">\(uwy \in L\)</span></li>
+<li><strong>泵 <span class="arithmatex">\(2\)</span> 次（<span class="arithmatex">\(i = 2\)</span>）</strong>：把内层 <span class="arithmatex">\(A\)</span> 的位置替换成原本外层 <span class="arithmatex">\(A\)</span> 的整棵子树（多展开一层 <span class="arithmatex">\(A \Rightarrow^\ast vAx\)</span>），得到 <span class="arithmatex">\(uv^2 w x^2 y \in L\)</span></li>
+<li><strong>泵 <span class="arithmatex">\(k\)</span> 次（<span class="arithmatex">\(i = k\)</span>）</strong>：反复把内层 <span class="arithmatex">\(A\)</span> 替换为 <span class="arithmatex">\(A \Rightarrow^\ast vAx\)</span> 共 <span class="arithmatex">\(k\)</span> 次，最后以内层 <span class="arithmatex">\(A \Rightarrow^\ast w\)</span> 收尾，即可得到 <span class="arithmatex">\(uv^k w x^k y \in L\)</span></li>
+</ul>
+<p>以上，CFL 泵引理证毕</p>
+<hr>
+<h3 id="applications-proving-non-cfls">Applications: Proving Non-CFLs</h3>
+<p>和正则语言泵引理一样，CFL 泵引理也用于<strong>反证某个语言不是 CFL</strong>。套路是：假设 <span class="arithmatex">\(L\)</span> 是 CFL 并设泵常数为 <span class="arithmatex">\(n\)</span>，精心构造一个属于 <span class="arithmatex">\(L\)</span> 且 <span class="arithmatex">\(|z| \ge n\)</span> 的字符串 <span class="arithmatex">\(z\)</span>，证明<u>无论怎样</u>把它拆分成满足 <span class="arithmatex">\(|vwx| \le n,\ |vx| \ge 1\)</span> 的 <span class="arithmatex">\(uvwxy\)</span>，总存在某个 <span class="arithmatex">\(i \ge 0\)</span> 使得 <span class="arithmatex">\(uv^iwx^iy \notin L\)</span></p>
+<details class="example" open="open">
+<summary>举例 1：证明 <span class="arithmatex">\(L = \{0^i 1 0^i 1 0^i \mid i \ge 1\}\)</span> 不是 CFL</summary>
+<p>直觉上，CFL 只能用一个栈同时匹配<u>一对</u>计数（如 <span class="arithmatex">\(\{0^i 1 0^i \mid i \ge 1\}\)</span> 是 CFL），但无法同时核对三组相等的 <code>0</code> 的个数</p>
+<p>假设 <span class="arithmatex">\(L\)</span> 是 CFL，设泵引理常数为 <span class="arithmatex">\(n\)</span>。选取 <span class="arithmatex">\(z = 0^n 1 0^n 1 0^n \in L\)</span>（<span class="arithmatex">\(|z| = 3n + 2 \ge n\)</span>）。按条件将 <span class="arithmatex">\(z\)</span> 拆为 <span class="arithmatex">\(uvwxy\)</span>，满足 <span class="arithmatex">\(|vwx| \le n\)</span> 且 <span class="arithmatex">\(|vx| \ge 1\)</span>。考察泵 <span class="arithmatex">\(0\)</span> 次后得到的串 <span class="arithmatex">\(uwy\)</span>：</p>
+<ul>
+<li><strong>Case 1：<span class="arithmatex">\(vx\)</span> 中不包含任何 <code>0</code></strong>。由于 <span class="arithmatex">\(|vx| \ge 1\)</span>，<span class="arithmatex">\(vx\)</span> 至少包含一个 <code>1</code>。于是删掉 <span class="arithmatex">\(v, x\)</span> 后，<span class="arithmatex">\(uwy\)</span> 至多只剩下一个 <code>1</code>，不可能属于 <span class="arithmatex">\(L\)</span></li>
+<li><strong>Case 2：<span class="arithmatex">\(vx\)</span> 中至少包含一个 <code>0</code></strong>。注意到 <span class="arithmatex">\(z\)</span> 中第一段 <code>0</code> 和第三段 <code>0</code> 之间隔着完整的第二段 <span class="arithmatex">\(0^n\)</span> 以及两个 <code>1</code>，跨度至少为 <span class="arithmatex">\(n + 2 &gt; n\)</span>。因为 <span class="arithmatex">\(|vwx| \le n\)</span>，<span class="arithmatex">\(vwx\)</span> 不可能同时覆盖全部三段 <code>0</code>。因此删掉 <span class="arithmatex">\(v, x\)</span> 后，<span class="arithmatex">\(uwy\)</span> 中至少有一段 <code>0</code> 的个数严格少于 <span class="arithmatex">\(n\)</span>，但同时又至少保留了一段长度仍为 <span class="arithmatex">\(n\)</span> 的 <code>0</code>，三段不再相等，故 <span class="arithmatex">\(uwy \notin L\)</span></li>
+</ul>
+<p>两种情况均导出矛盾，所以 <span class="arithmatex">\(L\)</span> 不是 CFL</p>
+</details>
+<details class="example" open="open">
+<summary>举例 2：证明 <span class="arithmatex">\(L = \{0^n 1^n 2^n \mid n \ge 1\}\)</span> 不是 CFL</summary>
+<p>假设 <span class="arithmatex">\(L\)</span> 是 CFL，泵常数为 <span class="arithmatex">\(p\)</span>（为避免与变量 <span class="arithmatex">\(n\)</span> 重名）。选取 <span class="arithmatex">\(z = 0^p 1^p 2^p \in L\)</span>，拆分为 <span class="arithmatex">\(z = uvwxy\)</span> 且 <span class="arithmatex">\(|vwx| \le p\)</span>、<span class="arithmatex">\(|vx| \ge 1\)</span></p>
+<p>由于中间一段 <code>1</code> 的长度恰好为 <span class="arithmatex">\(p\)</span>，任何长度 <span class="arithmatex">\(\le p\)</span> 的子串 <span class="arithmatex">\(vwx\)</span> 都<strong>不可能同时包含 <code>0</code> 和 <code>2</code></strong>。因此 <span class="arithmatex">\(vx\)</span> 要么不含 <code>0</code>，要么不含 <code>2</code>：</p>
+<ul>
+<li>泵 <span class="arithmatex">\(0\)</span> 次（或 <span class="arithmatex">\(2\)</span> 次）得到 <span class="arithmatex">\(uwy\)</span>（或 <span class="arithmatex">\(uv^2wx^2y\)</span>）时，因为 <span class="arithmatex">\(|vx| \ge 1\)</span>，至少有一种符号（<code>0</code>、<code>1</code> 或 <code>2</code> 中的某一个）的数量发生了改变，而 <code>0</code> 与 <code>2</code> 中至少有一种符号的数量保持 <span class="arithmatex">\(p\)</span> 不变</li>
+<li>所以三种符号的个数不可能再相等，即 <span class="arithmatex">\(uwy \notin L\)</span>，矛盾</li>
+</ul>
+<p>（顺带提醒：即使 <span class="arithmatex">\(vx\)</span> 同时包含两种相邻符号，比如 <span class="arithmatex">\(v\)</span> 跨过 <code>01</code> 边界，泵 <span class="arithmatex">\(2\)</span> 次还会直接破坏 <code>0</code> 在 <code>1</code> 前、<code>1</code> 在 <code>2</code> 前的顺序，更不可能属于 <span class="arithmatex">\(L\)</span>）</p>
+</details>
+<h2 id="decision-properties-of-cfls">Decision Properties of CFLs</h2>
+<p>谈论 CFL 的判定性质（Decision Properties）时，我们总是默认语言以某种有限形式给出（例如 CFG、终结态 PDA 或空栈 PDA，前面已证它们可以互相转化）</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">判定问题</th>
+<th style="text-align: left;">正则语言（Regular）</th>
+<th style="text-align: left;">上下文无关语言（CFL）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>成员问题</strong>（<span class="arithmatex">\(w \in L\)</span>?）</td>
+<td style="text-align: left;">可判定</td>
+<td style="text-align: left;"><strong>可判定</strong>（CYK 算法，<span class="arithmatex">\(O(n^3)\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>空性问题</strong>（<span class="arithmatex">\(L = \emptyset\)</span>?）</td>
+<td style="text-align: left;">可判定</td>
+<td style="text-align: left;"><strong>可判定</strong>（可达 / 生成符号分析）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>有限/无限性</strong>（<span class="arithmatex">\(\lvert L \rvert &lt; \infty\)</span>?）</td>
+<td style="text-align: left;">可判定</td>
+<td style="text-align: left;"><strong>可判定</strong>（泵引理 + CYK）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>等价性问题</strong>（<span class="arithmatex">\(L_1 = L_2\)</span>?）</td>
+<td style="text-align: left;">可判定</td>
+<td style="text-align: left;"><strong>不可判定</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>不交性问题</strong>（<span class="arithmatex">\(L_1 \cap L_2 = \emptyset\)</span>?）</td>
+<td style="text-align: left;">可判定</td>
+<td style="text-align: left;"><strong>不可判定</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>包含性问题</strong>（<span class="arithmatex">\(L_1 \subseteq L_2\)</span>?）</td>
+<td style="text-align: left;">可判定</td>
+<td style="text-align: left;"><strong>不可判定</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>二义性问题</strong>（<span class="arithmatex">\(G\)</span> 是否无二义?）</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>不可判定</strong></td>
+</tr>
+</tbody>
+</table>
+<p>（关于右侧“不可判定”的证明，需要后续图灵机与归约理论的工具）</p>
+<hr>
+<h3 id="testing-emptiness-testing-infiniteness">Testing Emptiness &amp; Testing Infiniteness</h3>
+<ol>
+<li><strong>空性判定（<span class="arithmatex">\(L = \emptyset\)</span>?）</strong></li>
+</ol>
+<p>在 CFG 化简中我们已经做过这件事：自底向上找出所有<strong>生成符号</strong>（generating symbols，能推导出终结符串的变量）。检查起始符号 <span class="arithmatex">\(S\)</span> 是否属于生成符号（等价地，消除无用符号后 <span class="arithmatex">\(S\)</span> 是否被消掉）：</p>
+<ul>
+<li>若 <span class="arithmatex">\(S\)</span> 是生成符号，则 <span class="arithmatex">\(L(G) \neq \emptyset\)</span></li>
+<li>
+<p>若 <span class="arithmatex">\(S\)</span> 不是生成符号，则 <span class="arithmatex">\(L(G) = \emptyset\)</span></p>
+</li>
+<li>
+<p><strong>无限性判定（<span class="arithmatex">\(L\)</span> 是否无限?）</strong></p>
+</li>
+</ul>
+<p>思路与正则语言几乎完全一样：将 <span class="arithmatex">\(L - \{\epsilon\}\)</span> 化为 CNF 文法（设变量数为 <span class="arithmatex">\(m\)</span>），令泵引理常数为 <span class="arithmatex">\(n = 2^m\)</span></p>
+<blockquote>
+<p><strong><span class="arithmatex">\(L\)</span> 是无限语言 <span class="arithmatex">\(\iff\)</span> 存在字符串 <span class="arithmatex">\(z \in L\)</span> 满足 <span class="arithmatex">\(n \le |z| \le 2n - 1\)</span></strong></p>
+<ul>
+<li><strong><span class="arithmatex">\(\impliedby\)</span></strong>：若存在 <span class="arithmatex">\(z \in L\)</span> 满足 <span class="arithmatex">\(|z| \ge n\)</span>，由泵引理可构造出无穷多个不同长度的串 <span class="arithmatex">\(uv^iwx^iy \in L\)</span>（因为 <span class="arithmatex">\(|vx| \ge 1\)</span>），故 <span class="arithmatex">\(L\)</span> 无限</li>
+<li><strong><span class="arithmatex">\(\implies\)</span></strong>：若 <span class="arithmatex">\(L\)</span> 无限，则 <span class="arithmatex">\(L\)</span> 中必有长度 <span class="arithmatex">\(\ge n\)</span> 的串。取其中<strong>最短</strong>的一个记为 <span class="arithmatex">\(z\)</span>。由泵引理将 <span class="arithmatex">\(z\)</span> 拆为 <span class="arithmatex">\(uvwxy\)</span>（<span class="arithmatex">\(|vwx| \le n,\ |vx| \ge 1\)</span>），则 <span class="arithmatex">\(uwy \in L\)</span> 且 <span class="arithmatex">\(|uwy| = |z| - |vx| &lt; |z|\)</span>。因为 <span class="arithmatex">\(z\)</span> 是长度 <span class="arithmatex">\(\ge n\)</span> 的最短串，必有 <span class="arithmatex">\(|uwy| \le n - 1\)</span>，从而 <span class="arithmatex">\(|z| = |uwy| + |vx| \le (n - 1) + n = 2n - 1\)</span></li>
+</ul>
+</blockquote>
+<p>由于长度落在区间 <span class="arithmatex">\([n, 2n - 1]\)</span> 内的字符串只有有限个，我们只需逐个用下面的 CYK 算法测试它们是否属于 <span class="arithmatex">\(L\)</span>，即可判定 <span class="arithmatex">\(L\)</span> 是否无限</p>
+<hr>
+<h3 id="testing-membership-cyk-algorithm">Testing Membership: CYK Algorithm</h3>
+<p>判定 <span class="arithmatex">\(w \in L(G)\)</span> 最经典的算法是 <strong>CYK 算法</strong>（Cocke-Younger-Kasami），它是一个非常漂亮的<strong>动态规划（DP）</strong>算法，时间复杂度为 <span class="arithmatex">\(O(n^3)\)</span>（其中 <span class="arithmatex">\(n = |w|\)</span>）</p>
+<p><strong>前置条件</strong>：文法 <span class="arithmatex">\(G\)</span> 已转化为 CNF 形式</p>
+<ul>
+<li>特殊情况 <span class="arithmatex">\(w = \epsilon\)</span>：只需检查起始符号 <span class="arithmatex">\(S\)</span> 是否可空（nullable），单独判定即可</li>
+<li>一般情况 <span class="arithmatex">\(w = a_1 a_2 \cdots a_n\)</span>（<span class="arithmatex">\(n \ge 1\)</span>）：我们构造一个 <span class="arithmatex">\(n \times n\)</span> 的三角形表，每个表项 <span class="arithmatex">\(X_{ij}\)</span>（<span class="arithmatex">\(1 \le i \le j \le n\)</span>）存放所有<strong>恰好能推导出子串 <span class="arithmatex">\(a_i a_{i+1} \cdots a_j\)</span> 的非终结符集合</strong>：</li>
+</ul>
+<div class="arithmatex">\[
+X_{ij} = \{A \in V \mid A \Rightarrow^\ast a_i a_{i+1} \cdots a_j\}
+\]</div>
+<p>我们按子串长度 <span class="arithmatex">\(l = j - i + 1\)</span> 从小到大（由 <span class="arithmatex">\(1\)</span> 到 <span class="arithmatex">\(n\)</span>）依次填表：</p>
+<ul>
+<li><strong>Basis（<span class="arithmatex">\(l = 1\)</span>，即 <span class="arithmatex">\(i = j\)</span>）</strong>：</li>
+</ul>
+<div class="arithmatex">\[
+X_{ii} = \{A \mid A \to a_i \text{ 是产生式}\}
+\]</div>
+<ul>
+<li><strong>Induction（<span class="arithmatex">\(l \ge 2\)</span>，即 <span class="arithmatex">\(i &lt; j\)</span>）</strong>：枚举中间切分点 <span class="arithmatex">\(k\)</span>（<span class="arithmatex">\(i \le k &lt; j\)</span>），只要存在产生式 <span class="arithmatex">\(A \to BC\)</span> 满足 <span class="arithmatex">\(B \in X_{ik}\)</span> 且 <span class="arithmatex">\(C \in X_{k+1, j}\)</span>，就把 <span class="arithmatex">\(A\)</span> 加入 <span class="arithmatex">\(X_{ij}\)</span>：</li>
+</ul>
+<div class="arithmatex">\[
+X_{ij} = \{A \mid \exists\, k\ (i \le k &lt; j),\ \exists\, (A \to BC) \in \mathcal{P} \text{ 使得 } B \in X_{ik},\ C \in X_{k+1, j}\}
+\]</div>
+<p>填表结束后，检查 <strong><span class="arithmatex">\(S \in X_{1n}\)</span></strong> 是否成立即可判定 <span class="arithmatex">\(w \in L(G)\)</span></p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># CYK 动态规划伪代码（设 G 已化为 CNF，w = a[1..n]）</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">A</span> <span class="k">for</span> <span class="p">(</span><span class="n">A</span> <span class="o">-&gt;</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="ow">in</span> <span class="n">P</span><span class="p">}</span>
+
+<span class="k">for</span> <span class="n">length</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>          <span class="c1"># 枚举子串长度 l = j - i + 1</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">length</span> <span class="o">+</span> <span class="mi">2</span><span class="p">):</span>  <span class="c1"># 枚举起点 i</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="n">length</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>           <span class="c1"># 枚举切分点 k (i &lt;= k &lt; j)</span>
+            <span class="k">for</span> <span class="p">(</span><span class="n">A</span> <span class="o">-&gt;</span> <span class="n">B</span> <span class="n">C</span><span class="p">)</span> <span class="ow">in</span> <span class="n">P</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">B</span> <span class="ow">in</span> <span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="ow">and</span> <span class="n">C</span> <span class="ow">in</span> <span class="n">X</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">]:</span>
+                    <span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+
+<span class="n">accept</span> <span class="o">=</span> <span class="p">(</span><span class="n">S</span> <span class="ow">in</span> <span class="n">X</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">n</span><span class="p">])</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>三重循环分别遍历长度 <span class="arithmatex">\(l\)</span>、起点 <span class="arithmatex">\(i\)</span> 和切分点 <span class="arithmatex">\(k\)</span>（产生式数量相对于输入串长度 <span class="arithmatex">\(n\)</span> 是常数），因此总时间复杂度为 <strong><span class="arithmatex">\(O(n^3)\)</span></strong></p>
+<details class="example" open="open">
+<summary>举例：用 CYK 算法判定 <code>ababa</code> 是否属于 <span class="arithmatex">\(L(G)\)</span></summary>
+<p>给定 CNF 文法：</p>
+<div class="arithmatex">\[
+S \to AB,\quad A \to BC \mid a,\quad B \to AC \mid b,\quad C \to a \mid b
+\]</div>
+<p>待测字符串 $w = \text{<code>ababa</code>}<span class="arithmatex">\(（\)</span>n = 5$）。从底向上逐行计算每个子串对应的变量集合：</p>
+<ul>
+<li><strong>长度 1</strong>：<span class="arithmatex">\(X_{11}=\{A,C\}\)</span>（<code>a</code>），<span class="arithmatex">\(X_{22}=\{B,C\}\)</span>（<code>b</code>），<span class="arithmatex">\(X_{33}=\{A,C\}\)</span>（<code>a</code>），<span class="arithmatex">\(X_{44}=\{B,C\}\)</span>（<code>b</code>），<span class="arithmatex">\(X_{55}=\{A,C\}\)</span>（<code>a</code>）</li>
+<li><strong>长度 2</strong>：</li>
+<li><span class="arithmatex">\(X_{12}\)</span>：<span class="arithmatex">\(X_{11} X_{22}\)</span> 含 <span class="arithmatex">\(AB, AC \implies \{B, S\}\)</span></li>
+<li><span class="arithmatex">\(X_{23}\)</span>：<span class="arithmatex">\(X_{22} X_{33}\)</span> 含 <span class="arithmatex">\(BC \implies \{A\}\)</span></li>
+<li><span class="arithmatex">\(X_{34} = \{B, S\}\)</span>，<span class="arithmatex">\(X_{45} = \{A\}\)</span>（与前两项同理）</li>
+<li><strong>长度 3</strong>：</li>
+<li><span class="arithmatex">\(X_{13}\)</span>：<span class="arithmatex">\(k=1\)</span> 时 <span class="arithmatex">\(X_{11} X_{23} = \{A,C\}\{A\} \Rightarrow \emptyset\)</span>；<span class="arithmatex">\(k=2\)</span> 时 <span class="arithmatex">\(X_{12} X_{33} = \{B,S\}\{A,C\}\)</span> 含 <span class="arithmatex">\(BC \Rightarrow \{A\}\)</span>。故 <span class="arithmatex">\(X_{13} = \{A\}\)</span></li>
+<li><span class="arithmatex">\(X_{24}\)</span>：<span class="arithmatex">\(k=2\)</span> 时 <span class="arithmatex">\(X_{22} X_{34} \Rightarrow \emptyset\)</span>；<span class="arithmatex">\(k=3\)</span> 时 <span class="arithmatex">\(X_{23} X_{44} = \{A\}\{B,C\}\)</span> 含 <span class="arithmatex">\(AB, AC \Rightarrow \{B, S\}\)</span>。故 <span class="arithmatex">\(X_{24} = \{B, S\}\)</span></li>
+<li><span class="arithmatex">\(X_{35} = \{A\}\)</span>（与 <span class="arithmatex">\(X_{13}\)</span> 同理）</li>
+<li><strong>长度 4</strong>：</li>
+<li><span class="arithmatex">\(X_{14}\)</span>：<span class="arithmatex">\(k=1\)</span> 得 <span class="arithmatex">\(AB \to S\)</span>；<span class="arithmatex">\(k=2\)</span> 得 <span class="arithmatex">\(\emptyset\)</span>；<span class="arithmatex">\(k=3\)</span> 得 <span class="arithmatex">\(AB \to S,\ AC \to B\)</span>。故 <span class="arithmatex">\(X_{14} = \{B, S\}\)</span></li>
+<li><span class="arithmatex">\(X_{25}\)</span>：<span class="arithmatex">\(k=2, 3\)</span> 均得 <span class="arithmatex">\(\emptyset\)</span>；<span class="arithmatex">\(k=4\)</span> 得 <span class="arithmatex">\(BC \to A\)</span>。故 <span class="arithmatex">\(X_{25} = \{A\}\)</span></li>
+<li><strong>长度 5</strong>：</li>
+<li><span class="arithmatex">\(X_{15}\)</span>：<span class="arithmatex">\(k=1, 2, 3\)</span> 均得 <span class="arithmatex">\(\emptyset\)</span>；<span class="arithmatex">\(k=4\)</span> 时 <span class="arithmatex">\(X_{14} X_{55} = \{B,S\}\{A,C\}\)</span> 含 <span class="arithmatex">\(BC \to A\)</span>。故 <span class="arithmatex">\(X_{15} = \{A\}\)</span></li>
+</ul>
+<p>最终三角表如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">长度 <span class="arithmatex">\(l\)</span></th>
+<th style="text-align: center;"><span class="arithmatex">\(X_{i, i+l-1}\)</span></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{15} = \{A\}\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{14} = \{B, S\}\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{25} = \{A\}\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{13} = \{A\}\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{24} = \{B, S\}\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{35} = \{A\}\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{12} = \{B, S\}\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{23} = \{A\}\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{34} = \{B, S\}\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{45} = \{A\}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{11} = \{A, C\}\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{22} = \{B, C\}\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{33} = \{A, C\}\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{44} = \{B, C\}\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(X_{55} = \{A, C\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">字符</td>
+<td style="text-align: center;"><code>a</code></td>
+<td style="text-align: center;"><code>b</code></td>
+<td style="text-align: center;"><code>a</code></td>
+<td style="text-align: center;"><code>b</code></td>
+<td style="text-align: center;"><code>a</code></td>
+</tr>
+</tbody>
+</table>
+<p>由于 <span class="arithmatex">\(S \notin X_{15}\)</span>，因此 <strong><code>ababa</code> 不属于 <span class="arithmatex">\(L(G)\)</span></strong></p>
+</details>
+<h2 id="closure-properties-of-cfls">Closure Properties of CFLs</h2>
+<p>和正则语言相比，CFL 对大多数“构造性操作”（如并、连接、闭包、反转、同态、逆同态）保持封闭，但对“集合布尔运算”（交、差、补）<strong>不封闭</strong></p>
+<hr>
+<h3 id="basic-closure-operations-via-cfg">Basic Closure Operations (via CFG)</h3>
+<p>以下五种封闭性用 CFG 构造最为直观（假设涉及两个文法 <span class="arithmatex">\(G, H\)</span> 时，先通过重命名保证它们的变量集合<strong>两两不交</strong>，起始符号分别记为 <span class="arithmatex">\(S_1, S_2\)</span>）：</p>
+<ol>
+<li><strong>并（Union，<span class="arithmatex">\(L \cup M\)</span>）</strong>：合并 <span class="arithmatex">\(G\)</span> 和 <span class="arithmatex">\(H\)</span> 的全部符号与产生式，新增起始符号 <span class="arithmatex">\(S\)</span> 及产生式</li>
+</ol>
+<p>$$
+   S \to S_1 \mid S_2
+   $$</p>
+<p>推导的第一步选择进入 <span class="arithmatex">\(G\)</span> 或 <span class="arithmatex">\(H\)</span>，后续互不干扰</p>
+<ol>
+<li><strong>连接（Concatenation，<span class="arithmatex">\(LM\)</span>）</strong>：合并 <span class="arithmatex">\(G\)</span> 和 <span class="arithmatex">\(H\)</span>，新增起始符号 <span class="arithmatex">\(S\)</span> 及产生式</li>
+</ol>
+<p>$$
+   S \to S_1 S_2
+   $$</p>
+<ol>
+<li><strong>克林闭包（Kleene Star，<span class="arithmatex">\(L^\ast\)</span>）</strong>：在 <span class="arithmatex">\(G\)</span> 中新增起始符号 <span class="arithmatex">\(S\)</span> 及产生式</li>
+</ol>
+<p>$$
+   S \to S_1 S \mid \epsilon
+   $$</p>
+<p>（最右推导每次展开出一个 <span class="arithmatex">\(S_1\)</span> 生成 <span class="arithmatex">\(L\)</span> 中的一个串，最后以 <span class="arithmatex">\(\epsilon\)</span> 结束）</p>
+<ol>
+<li><strong>反转（Reversal，<span class="arithmatex">\(L^R\)</span>）</strong>：将 <span class="arithmatex">\(G\)</span> 中<strong>每一条产生式的右部整体反转</strong>即可</li>
+</ol>
+<blockquote>
+<p>例如：<span class="arithmatex">\(S \to 0S1 \mid 01\)</span> 的反转语言文法为 <span class="arithmatex">\(S \to 1S0 \mid 10\)</span></p>
+</blockquote>
+<ol>
+<li><strong>同态（Homomorphism，<span class="arithmatex">\(h(L)\)</span>）</strong>：设 <span class="arithmatex">\(h\)</span> 是定义在 <span class="arithmatex">\(G\)</span> 的终结符字母表上的同态映射。只需将所有产生式右部出现的<strong>每个终结符 <span class="arithmatex">\(a\)</span> 替换为字符串 <span class="arithmatex">\(h(a)\)</span></strong> 即可得到 <span class="arithmatex">\(h(L)\)</span> 的 CFG</li>
+</ol>
+<blockquote>
+<p>例如：<span class="arithmatex">\(S \to 0S1 \mid 01\)</span>，若 $h(0) = \text{<code>ab</code>},\ h(1) = \epsilon$，则 <span class="arithmatex">\(h(L(G))\)</span> 的文法为 <span class="arithmatex">\(S \to \text{ab}S \mid \text{ab}\)</span></p>
+</blockquote>
+<hr>
+<h3 id="nonclosure-under-intersection-difference-complement">Nonclosure Under Intersection, Difference &amp; Complement</h3>
+<ul>
+<li><strong>交（Intersection，<span class="arithmatex">\(\cap\)</span>）不封闭</strong>：构造反例。考虑前面刚用泵引理证过的非 CFL 语言</li>
+</ul>
+<p>$$
+  L_1 = {0^n 1^n 2^n \mid n \ge 1}
+  $$</p>
+<p>但它可以拆成两个显然是 CFL 的语言之交：<span class="arithmatex">\(L_1 = L_2 \cap L_3\)</span>，其中
+  - <span class="arithmatex">\(L_2 = \{0^n 1^n 2^i \mid n \ge 1,\ i \ge 1\}\)</span>（CFG：<span class="arithmatex">\(S \to AB,\ A \to 0A1 \mid 01,\ B \to 2B \mid 2\)</span>）
+  - <span class="arithmatex">\(L_3 = \{0^i 1^n 2^n \mid n \ge 1,\ i \ge 1\}\)</span>（CFG 同理）</p>
+<p>两个 CFL 的交却不是 CFL，因此 CFL 对交<strong>不封闭</strong></p>
+<ul>
+<li><strong>差（Difference，<span class="arithmatex">\(-\)</span>）不封闭</strong>：利用一个更一般的恒等式</li>
+</ul>
+<p>$$
+  L \cap M = L - (L - M)
+  $$</p>
+<p>任何对差封闭的语言类必然也对交封闭。因为 CFL 对交不封闭，故对差也<strong>不封闭</strong></p>
+<ul>
+<li><strong>补（Complement）不封闭</strong>：注意到全集 <span class="arithmatex">\(\Sigma^\ast\)</span> 是 CFL（也是正则语言），若 CFL 对补封闭，则结合并封闭性及德摩根律 <span class="arithmatex">\(L \cap M = \overline{\overline{L} \cup \overline{M}}\)</span>，会推出 CFL 对交封闭，矛盾（也可直接由 <span class="arithmatex">\(\overline{L} = \Sigma^\ast - L\)</span> 说明）</li>
+</ul>
+<hr>
+<h3 id="intersection-with-a-regular-language">Intersection with a Regular Language</h3>
+<p>虽然两个 CFL 的交不一定是 CFL，但<strong>一个 CFL <span class="arithmatex">\(L\)</span> 与一个正则语言 <span class="arithmatex">\(R\)</span> 的交 <span class="arithmatex">\(L \cap R\)</span> 一定是 CFL</strong></p>
+<p>证明思路非常漂亮：<strong>把接受 <span class="arithmatex">\(R\)</span> 的 DFA <span class="arithmatex">\(A\)</span> 和接受 <span class="arithmatex">\(L\)</span> 的终结态 PDA <span class="arithmatex">\(P\)</span> “并联”起来同步运行</strong>，两者合在一起本身仍然是一台 PDA（因为只需要一个栈，DFA 的状态是有限的，可以并入 PDA 的有限控制状态中）</p>
+<p>形式化的，设 DFA <span class="arithmatex">\(A = (Q_A, \Sigma, \delta_A, q_0, F_A)\)</span>、终结态 PDA <span class="arithmatex">\(P = (Q_P, \Sigma, \Gamma, \delta_P, p_0, Z_0, F_P)\)</span>，构造组合 PDA <span class="arithmatex">\(P' = (Q_A \times Q_P, \Sigma, \Gamma, \delta, [q_0, p_0], Z_0, F_A \times F_P)\)</span>：</p>
+<ul>
+<li><strong>状态集</strong>：笛卡尔积 <span class="arithmatex">\([q, p]\)</span>，记录 <span class="arithmatex">\(A\)</span> 的状态 <span class="arithmatex">\(q\)</span> 与 <span class="arithmatex">\(P\)</span> 的状态 <span class="arithmatex">\(p\)</span></li>
+<li><strong>起始状态</strong>：<span class="arithmatex">\([q_0, p_0]\)</span></li>
+<li><strong>终结状态</strong>：当且仅当 <span class="arithmatex">\(A\)</span> 和 <span class="arithmatex">\(P\)</span> <u>同时接受</u>，即 <span class="arithmatex">\(F_A \times F_P = \{[q, p] \mid q \in F_A \text{ 且 } p \in F_P\}\)</span></li>
+<li><strong>转移函数</strong>：对于 <span class="arithmatex">\(a \in \Sigma \cup \{\epsilon\}\)</span>，若 <span class="arithmatex">\((r, \alpha) \in \delta_P(p, a, X)\)</span>，则向 <span class="arithmatex">\(\delta([q, p], a, X)\)</span> 中加入</li>
+</ul>
+<div class="arithmatex">\[
+([\delta_A(q, a),\, r],\, \alpha)
+\]</div>
+<blockquote>
+<p>特别注意当 <span class="arithmatex">\(a = \epsilon\)</span> 时，<span class="arithmatex">\(P\)</span> 在做内部 <span class="arithmatex">\(\epsilon\)</span>-转移而未消耗输入，此时 DFA <span class="arithmatex">\(A\)</span> 必须停在原地不动，即 <span class="arithmatex">\(\delta_A(q, \epsilon) = q\)</span></p>
+</blockquote>
+<p>通过简单的步数归纳可证：</p>
+<div class="arithmatex">\[
+([q_0, p_0], w, Z_0) \vdash_{P'}^\ast ([q, p], \epsilon, \alpha) \iff \delta_A(q_0, w) = q \ \text{ 且 }\ (p_0, w, Z_0) \vdash_P^\ast (p, \epsilon, \alpha)
+\]</div>
+<p>因此 <span class="arithmatex">\(L(P') = L(A) \cap L(P) = R \cap L\)</span>，证明了 <span class="arithmatex">\(L \cap R\)</span> 是 CFL</p>
+<hr>
+<h3 id="inverse-homomorphism">Inverse Homomorphism</h3>
+<p>回忆一下<strong>逆同态（Inverse Homomorphism）</strong>的定义：给定同态映射 <span class="arithmatex">\(h\)</span> 以及定义在 <span class="arithmatex">\(h\)</span> 输出字母表上的语言 <span class="arithmatex">\(L\)</span>，有</p>
+<div class="arithmatex">\[
+h^{-1}(L) = \{w \mid h(w) \in L\}
+\]</div>
+<blockquote>
+<p>例如：设 $h(0) = \text{<code>ab</code>},\ h(1) = \epsilon<span class="arithmatex">\(，\)</span>L = {\text{<code>abab</code>}, \text{<code>baba</code>}}$。由于 <span class="arithmatex">\(h(w)\)</span> 只含若干个 <code>ab</code>，不可能拼出 <code>baba</code>，故 <span class="arithmatex">\(h^{-1}(L)\)</span> 是所有恰好含两个 <code>0</code> 和任意个 <code>1</code> 的串集合，即 <span class="arithmatex">\(L(1^\ast 0 1^\ast 0 1^\ast)\)</span></p>
+</blockquote>
+<p>先回忆一下<strong>正则语言</strong>的逆同态证明：给定接受 <span class="arithmatex">\(L\)</span> 的 DFA <span class="arithmatex">\(A\)</span>，构造 DFA <span class="arithmatex">\(B\)</span>（保持相同的状态集、起始态、终结态），只需把输入字母表换为 <span class="arithmatex">\(h\)</span> 的定义域，并把转移函数改为 <span class="arithmatex">\(\delta_B(q, a) = \delta_A(q, h(a))\)</span>——即一次读入 <span class="arithmatex">\(a\)</span>，直接看 <span class="arithmatex">\(A\)</span> 在字符串 <span class="arithmatex">\(h(a)\)</span> 上会跳到哪里</p>
+<p>但是对 <strong>CFL</strong> 而言，文法帮不上什么忙；我们需要借助 <strong>PDA + 有限缓冲区（Buffer）</strong>的巧妙构造：</p>
+<p>设 <span class="arithmatex">\(L = L(P)\)</span>（<span class="arithmatex">\(P = (Q, \Sigma_P, \Gamma, \delta, q_0, Z_0, F)\)</span> 为终结态 PDA），同态为 <span class="arithmatex">\(h : \Sigma^\ast \to \Sigma_P^\ast\)</span>。我们构造 PDA <span class="arithmatex">\(P'\)</span> 来识别 <span class="arithmatex">\(h^{-1}(L)\)</span>，它在状态中额外挂一个小<strong>缓冲区 <span class="arithmatex">\(w\)</span></strong>，用来暂存对某个输入符号应用 <span class="arithmatex">\(h\)</span> 后<u>尚未喂给 <span class="arithmatex">\(P\)</span> 的剩余后缀</u></p>
+<ul>
+<li><strong>状态集</strong>：二元组 <span class="arithmatex">\([q, w]\)</span>，其中 <span class="arithmatex">\(q \in Q\)</span>，而 <span class="arithmatex">\(w\)</span> 是某个 <span class="arithmatex">\(h(a)\)</span>（<span class="arithmatex">\(a \in \Sigma\)</span>）的<strong>后缀</strong>（包括 <span class="arithmatex">\(\epsilon\)</span>）</li>
+<li>因为 <span class="arithmatex">\(\Sigma\)</span> 有限，每个 <span class="arithmatex">\(h(a)\)</span> 的长度也有限，所以可能的后缀 <span class="arithmatex">\(w\)</span> 总数依然是<strong>有限的</strong></li>
+<li><strong>输入字母表</strong>：<span class="arithmatex">\(\Sigma\)</span>（即 <span class="arithmatex">\(h\)</span> 的定义域）</li>
+<li><strong>栈字母表与起始符号</strong>：与 <span class="arithmatex">\(P\)</span> 相同（<span class="arithmatex">\(\Gamma\)</span> 与 <span class="arithmatex">\(Z_0\)</span>）</li>
+<li><strong>起始状态</strong>：<span class="arithmatex">\([q_0, \epsilon]\)</span>（初始时缓冲区为空）</li>
+<li><strong>终结状态</strong>：<span class="arithmatex">\(\{[q, \epsilon] \mid q \in F\}\)</span>（要求 <span class="arithmatex">\(P\)</span> 到达终结态，且缓冲区已经全部喂完）</li>
+<li><strong>转移函数 <span class="arithmatex">\(\delta'\)</span></strong> 分为两类动作：</li>
+<li>
+<p><strong>装填缓冲区（Reload）</strong>：当缓冲区为空时，从真实输入读取一个符号 <span class="arithmatex">\(a \in \Sigma\)</span>，把 <span class="arithmatex">\(h(a)\)</span> 整段放进缓冲区（栈和 <span class="arithmatex">\(P\)</span> 的状态不动）：</p>
+<p>$$
+ \delta'([q, \epsilon], a, X) = {([q, h(a)], X)} \quad (\forall a \in \Sigma,\ X \in \Gamma)
+ $$</p>
+</li>
+<li>
+<p><strong>从缓冲区模拟 <span class="arithmatex">\(P\)</span>（Simulate）</strong>：不消耗真实输入（用 <span class="arithmatex">\(\epsilon\)</span>），从缓冲区头部取出符号 <span class="arithmatex">\(b \in \Sigma_P \cup \{\epsilon\}\)</span> 喂给 <span class="arithmatex">\(P\)</span>。只要 <span class="arithmatex">\((p, \alpha) \in \delta(q, b, X)\)</span>，就向 <span class="arithmatex">\(\delta'([q, bw], \epsilon, X)\)</span> 中加入 <span class="arithmatex">\(([p, w], \alpha)\)</span>（注意若 <span class="arithmatex">\(b = \epsilon\)</span>，缓冲区内容 <span class="arithmatex">\(w\)</span> 不变，即 <span class="arithmatex">\([q, w]\)</span> 也可直接模拟 <span class="arithmatex">\(P\)</span> 的 <span class="arithmatex">\(\epsilon\)</span>-转移）</p>
+</li>
+</ul>
+<details class="success" open="open">
+<summary>正确性核心命题</summary>
+<p>对两个方向分别按转移步数归纳，可以证明：</p>
+<div class="arithmatex">\[
+([q_0, \epsilon], w, Z_0) \vdash_{P'}^\ast ([q, x], \epsilon, \alpha) \iff (q_0, y, Z_0) \vdash_P^\ast (q, \epsilon, \alpha)
+\]</div>
+<p>其中 <span class="arithmatex">\(h(w) = yx\)</span>，且 <span class="arithmatex">\(x\)</span> 是 <span class="arithmatex">\(w\)</span> 最后一个符号经 <span class="arithmatex">\(h\)</span> 映射后的后缀。令 <span class="arithmatex">\(x = \epsilon\)</span> 且 <span class="arithmatex">\(q \in F\)</span>，上式立即退化为：<span class="arithmatex">\(P'\)</span> 接受 <span class="arithmatex">\(w \iff P\)</span> 接受 <span class="arithmatex">\(h(w)\)</span>，即 <span class="arithmatex">\(L(P') = h^{-1}(L(P))\)</span></p>
+</details>
+<hr>
+<h3 id="summary-regular-languages-vs-cfls">Summary: Regular Languages vs CFLs</h3>
+<p>最后，我们用一张速查表对比<strong>正则语言</strong>与<strong>上下文无关语言</strong>在封闭性和判定性质上的全部异同：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">性质</th>
+<th style="text-align: center;">Regular Languages</th>
+<th style="text-align: center;">CFLs</th>
+<th style="text-align: left;">关键构造 / 反例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>并（Union）</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">CFG：<span class="arithmatex">\(S \to S_1 \mid S_2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>连接（Concatenation）</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">CFG：<span class="arithmatex">\(S \to S_1 S_2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>克林闭包（Kleene Star）</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">CFG：<span class="arithmatex">\(S \to S_1 S \mid \epsilon\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>反转（Reversal）</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">反转每条产生式右部</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>同态（Homomorphism）</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">将终结符 <span class="arithmatex">\(a\)</span> 替换为 <span class="arithmatex">\(h(a)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>逆同态（Inverse Homo.）</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">PDA 状态加后缀缓冲区 <span class="arithmatex">\([q, w]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>交（Intersection）</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: left;"><span class="arithmatex">\(\{0^n 1^n 2^n\} = \{0^n 1^n 2^i\} \cap \{0^i 1^n 2^n\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>差（Difference）</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: left;"><span class="arithmatex">\(L \cap M = L - (L - M)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>补（Complement）</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: left;"><span class="arithmatex">\(\overline{L} = \Sigma^\ast - L\)</span> 或德摩根律</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>与正则语言的交（<span class="arithmatex">\(L \cap R\)</span>）</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">DFA × PDA 并联构造</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>成员 / 空性 / 无限性判定</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">CYK 算法 / 生成符号 / <span class="arithmatex">\([n, 2n-1]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>等价 / 包含 / 不交性判定</strong></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✗</td>
+<td style="text-align: left;">需图灵机可判定性理论证明</td>
+</tr>
+</tbody>
+</table>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-23T02:55:49.961370+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-23T02:56:57.259637+08:00">2026-12-22</time></span></div></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden="">
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://jaywhj.github.io/mkdocs-materialx/" target="_blank" rel="noopener">
+      MaterialX
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["content.code.select", "content.code.copy", "content.code.cop", "navigation.tabs", "navigation.top", "navigation.indexes", "navigation.path"], "search": null, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.44453a05.min.js"></script>
+      
+        <script src="https://events.vercount.one/js"></script>
+      
+        <script src="../../../../stylesheets/extra.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+      
+        <script src="../../../../stylesheets/latex-copy.js"></script>
+      
+        <script src="../../../../assets/document_dates/tippy/popper.min.js"></script>
+      
+        <script src="../../../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../../../assets/document_dates/core/md5.min.js"></script>
+      
+        <script src="../../../../assets/document_dates/core/default.config.js"></script>
+      
+        <script src="../../../../assets/document_dates/core/utils.js"></script>
+      
+        <script src="../../../../assets/document_dates/core/core.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+</script></body></html>

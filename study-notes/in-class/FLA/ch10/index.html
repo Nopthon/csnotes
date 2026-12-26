@@ -1,0 +1,7326 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../ch9/">
+      
+      
+        <link rel="next" href="../../Static/">
+      
+      
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/burger.svg">
+        
+      
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-materialx-10.2.0">
+    
+    
+      
+        <title>Timed Automata - CSNote</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.d7aee198.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/latex-copy.css">
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    
+      <link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+    
+      <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/lxgw-wenkai-webfont/1.7.0/lxgwwenkai-regular.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/lxgw-wenkai-webfont/1.7.0/lxgwwenkaimono-bold.min.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/fonts/material-icons.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/light.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/scale.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/tippy.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/core/core.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ch10-timed-automata" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="CSNote" class="md-header__button md-logo" aria-label="CSNote" data-md-component="logo">
+      
+  <img src="../../../../assets/burger.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CSNote
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Timed Automata
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-purple" aria-label="Switch to system preference" type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  intro
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Course-notes
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../gadgets/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  杂项
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="CSNote" class="md-nav__button md-logo" aria-label="CSNote" data-md-component="logo">
+      
+  <img src="../../../../assets/burger.svg" alt="logo">
+
+    </a>
+    CSNote
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    intro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course-notes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Course-notes
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    形式语言与自动机
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    形式语言与自动机
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finite Automata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regular Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context-Free Grammars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pushdown Automata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Properties of CFL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Turing Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decidability and Complexity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transition System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Petri Net
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timed Automata
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timed Automata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#motivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motivation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modeling-real-time-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modeling Real-Time Systems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timed-automata-syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timed Automata Syntax
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Timed Automata Syntax">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clock-constraints-grammar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clock Constraints Grammar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        形式化定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timed-automata-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timed Automata Semantics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Timed Automata Semantics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        时钟赋值与约束求值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        语义转移系统与运行
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reachability-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reachability Problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#region-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Region Construction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Region Construction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        时钟等价关系 \(\cong\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regions 与有限性引理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#region-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Region Graph &amp; 区域上的三大操作
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-verification-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other Verification Problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practical-verification-zones-dbm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practical Verification: Zones &amp; DBM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Practical Verification: Zones &amp; DBM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zones-difference-bound-matrix-dbm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zones &amp; Difference Bound Matrix (DBM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zone-graph-approximations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zone Graph &amp; Approximations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extensions-modeling-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extensions &amp; Modeling Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Extensions &amp; Modeling Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-1-train-gate-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1: Train-Gate Controller（并行组合示例）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-2-fischers-protocol-ta-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 2: Fischer's Protocol TA Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hybrid-systems-hybrid-automata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hybrid Systems &amp; Hybrid Automata
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hybrid Systems &amp; Hybrid Automata">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hybrid-automata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hybrid Automata 形式化模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linear-hybrid-automata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linear Hybrid Automata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#safety-verification-reachability-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Safety Verification &amp; Reachability Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Static/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    软件分析
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    软件分析
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intermediate Representation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Flow Analysis - Applications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Flow Analysis - Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interprocedural Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pointer Analysis - Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pointer Analysis - Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pointer Analysis - Context Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Static/ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Static Analysis for Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Crypto/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Crypto
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classical Ciphers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perfect Secrecy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computational Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stream Cipher
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CPA Security and Pseudorandom Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Block Cipher
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hash Functions and Applications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-Way Functions and Hard-Core Predicates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Number Theory and Cryptographic Hardness Assumptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Management and the Public-Key Revolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public-Key Encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Crypto/ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Digital Signature Schemes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Networks/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Networks/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Networks/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Networks/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport Layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Numerical-method/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算方法
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算方法
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    函数求根，牛顿法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    插值，秘密分享，自纠错码
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chebyshev 插值与 Chebyshev 多项式，范数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    最小二乘法，Gram-Schmidt 正交化与 QR 分解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FFT，高斯消元与LU分解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算子范数，条件数和迭代法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    特征值与幂迭代
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>特征值的其它迭代方法，SVD</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>迭代法解线性方程组：梯度下降方法与共轭梯度</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>幂迭代的特例：随机游走与马尔可夫链</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>谱图论</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>电阻电路网络，碰撞时间和遍历时间</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>线性规划入门</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Numerical-method/ch14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>LP 顶点，对偶性和零和游戏</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ML/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    机器学习导论
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    机器学习导论
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    绪论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch1-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学基础-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch1-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学基础-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch1-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数学基础-Extra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    模型评估与选择
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch3-extra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    降维：主成分分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    决策树
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    支持向量机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>神经网络</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>深度学习</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>贝叶斯分类器</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>集成学习</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ML/ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>聚类</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Algorithm/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法设计与分析
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算法设计与分析
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Graph Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Structures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Divide and Conque
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Greedy Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NP-Completeness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Algorithm/ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ICS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ICS
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9_2">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ICS/ICS-Theory/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICS Theory
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_9_2" id="__nav_2_9_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_9_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ICS Theory
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机系统概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据的机器级表示与处理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    程序转换与指令系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    程序的机器级表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    程序的链接与加载执行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    存储器层次结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    虚拟存储器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    进程与异常控制流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Theory/ch9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    <del>I/O 操作的实现</del>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9_3">
+        
+          
+          <label class="md-nav__link" for="__nav_2_9_3" id="__nav_2_9_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICS Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_9_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ICS Labs
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Labs/Binalab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Binalab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Labs/Linklab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linklab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICS-Labs/Bufolab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bufolab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ICS/ICSPA-x86/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICSPA x86 note
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_9_4" id="__nav_2_9_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_9_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ICSPA x86 note
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA2-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA2-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/i386/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    i386 指令结构 for PA2-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA2-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA2-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA2-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA2-3
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/Before_PA3_%26%26_4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before PA3&amp;&amp;4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA3-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA3-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA3-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA3-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA3-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA3-3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA4-0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA4-0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA4-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA4-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA4-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA4-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/PA4-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PA4-3
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ICS/ICSPA-x86/A_journey_of_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A journey of debugging
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Network-attack-and-defense-in-action/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    网络攻防实战 Labs
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    网络攻防实战 Labs
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab03
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab04
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab05
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab06
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab06.5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab06.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab07%28PWN%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab07(PWN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab08
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Network-attack-and-defense-in-action/lab09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab09
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Probability/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Probability
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    随机事件与概率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    随机变量及其概率分布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    二维随机变量及其分布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    随机变量的数字特征
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    极限理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    统计量与抽样分布
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参数估计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/ch8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    假设检验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Probability/tip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tip
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_12">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../DS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据结构 OJ Ans
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_12" id="__nav_2_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数据结构 OJ Ans
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/Exam1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 次竞赛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/Exam2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 次竞赛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/OJ12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 次实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/Exam3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 次竞赛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_13">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../out-of-class/5th-the-beauty-of-TCS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5th-The-Beauty-Of-TCS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_13" id="__nav_2_13_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5th-The-Beauty-Of-TCS
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/graph-coloring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Coloring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/graph-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/intro-to-quantum-computation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intro to QC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/modern-hash-tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modern Hashing Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/differential-privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Differential Privacy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/addictive-combinatorics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addictive Combinatorics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../out-of-class/5th-the-beauty-of-TCS/distributed-computing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Computing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../gadgets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    杂项
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    杂项
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../gadgets/websites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    奇奇怪怪的网站推荐
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#motivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motivation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modeling-real-time-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modeling Real-Time Systems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timed-automata-syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timed Automata Syntax
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Timed Automata Syntax">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clock-constraints-grammar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clock Constraints Grammar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        形式化定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timed-automata-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timed Automata Semantics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Timed Automata Semantics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        时钟赋值与约束求值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        语义转移系统与运行
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reachability-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reachability Problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#region-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Region Construction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Region Construction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        时钟等价关系 \(\cong\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regions 与有限性引理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#region-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Region Graph &amp; 区域上的三大操作
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-verification-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other Verification Problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practical-verification-zones-dbm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practical Verification: Zones &amp; DBM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Practical Verification: Zones &amp; DBM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zones-difference-bound-matrix-dbm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zones &amp; Difference Bound Matrix (DBM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zone-graph-approximations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zone Graph &amp; Approximations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extensions-modeling-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extensions &amp; Modeling Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Extensions &amp; Modeling Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-1-train-gate-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1: Train-Gate Controller（并行组合示例）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-2-fischers-protocol-ta-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 2: Fischer's Protocol TA Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hybrid-systems-hybrid-automata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hybrid Systems &amp; Hybrid Automata
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hybrid Systems &amp; Hybrid Automata">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hybrid-automata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hybrid Automata 形式化模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linear-hybrid-automata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linear Hybrid Automata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#safety-verification-reachability-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Safety Verification &amp; Reachability Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation">
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    intro
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Course-notes
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    形式语言与自动机
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<h1 id="ch10-timed-automata">Ch10. Timed Automata</h1>
+<h2 id="motivation">Motivation</h2>
+<p>在经典并发算法验证中，许多互斥协议（例如 <strong>Peterson 算法</strong>）并不依赖任何物理时间假设，仅靠共享变量与逻辑交错就能保证正确性</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Peterson's Algorithm（无时间互斥协议）</span>
+<span class="c1"># 共享变量: flag[0] = flag[1] = False, turn = 0</span>
+<span class="c1"># Process 0:                         # Process 1:</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>                          <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="c1"># noncritical section                # noncritical section</span>
+    <span class="n">flag</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>                       <span class="n">flag</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">turn</span> <span class="o">=</span> <span class="mi">1</span>                             <span class="n">turn</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">flag</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">and</span> <span class="n">turn</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>         <span class="k">while</span> <span class="n">flag</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">and</span> <span class="n">turn</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">pass</span>                                 <span class="k">pass</span>
+    <span class="c1"># critical section                   # critical section</span>
+    <span class="n">flag</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>                      <span class="n">flag</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+</code></pre></div></td></tr></tbody></table></div>
+<blockquote>
+<p>每个进程都可以建成一个 <span class="arithmatex">\(4\)</span> 状态自动机（<code>NCS -&gt; W1 -&gt; W2 -&gt; CS -&gt; NCS</code>），两进程组合后的状态图规模依然有限且完全无时间（注：课件第 4 页转移标签中的 <code>turn==2</code> 是笔误，应为 <code>turn==0</code>）</p>
+</blockquote>
+<p>然而在真实的嵌入式与实时系统中，协议的正确性往往<strong>直接依赖物理时间约束</strong>。最经典的例子是 <strong>Fischer 互斥协议（Fischer's Protocol）</strong>：</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Fischer's Protocol（依赖时间的互斥协议）</span>
+<span class="c1"># 共享变量: id = 0; 每个进程有自己的局部计时器</span>
+<span class="c1"># Process i:</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="c1"># noncritical section</span>
+    <span class="k">while</span> <span class="nb">id</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="n">delay</span> <span class="n">K1</span>       <span class="c1"># 等待不超过 K1 时间</span>
+    <span class="nb">id</span> <span class="o">=</span> <span class="n">i</span>         <span class="c1"># 写入自己的进程编号</span>
+    <span class="n">delay</span> <span class="n">K2</span>       <span class="c1"># 再等待至少 K2 时间</span>
+    <span class="k">if</span> <span class="nb">id</span> <span class="o">==</span> <span class="n">i</span><span class="p">:</span>
+        <span class="c1"># critical section</span>
+        <span class="nb">id</span> <span class="o">=</span> <span class="mi">0</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>注意到 Fischer 协议能保证互斥，当且仅当时间参数满足 <strong><span class="arithmatex">\(K_2 &gt; K_1\)</span></strong>。如果丢掉时间信息只看控制流，任何“两个进程先后读到 <code>id == 0</code> 再分别写入 <code>id</code>”的交错都会同时进入临界区。因此我们需要把<strong>定量时间</strong>引入自动机理论</p>
+<hr>
+<h2 id="modeling-real-time-systems">Modeling Real-Time Systems</h2>
+<p>对实时系统建模时，主要有两种时间域（time domain）可选：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">对比维度</th>
+<th style="text-align: left;">离散时间域（Discrete Time Domain）</th>
+<th style="text-align: left;">连续时间域（Continuous Time Domain）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>时间建模</strong></td>
+<td style="text-align: left;">选定固定采样周期 <span class="arithmatex">\(\epsilon\)</span>，时钟按固定间隔滴答（tick），所有事件只能发生在 <span class="arithmatex">\(\epsilon\)</span> 的整数倍时刻；滴答之间系统只能等待</td>
+<td style="text-align: left;">时间建模为<strong>非负实数 <span class="arithmatex">\(\mathbb{R}_{\ge 0}\)</span></strong>，两次事件之间的延迟可以任意小</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>适用场景</strong></td>
+<td style="text-align: left;">特别适合<strong>同步系统</strong>（如带全局时钟的硬件电路）</td>
+<td style="text-align: left;">更忠实地刻画<strong>异步实时系统</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>优点</strong></td>
+<td style="text-align: left;">经典有限状态模型的简单扩展，容易直接套用原有验证算法</td>
+<td style="text-align: left;">无需人为猜测采样粒度 <span class="arithmatex">\(\epsilon\)</span>，不丢失微妙的时序交错</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>主要缺陷</strong></td>
+<td style="text-align: left;"><span class="arithmatex">\(\epsilon\)</span> 选得太大 <span class="arithmatex">\(\implies\)</span> 模型过于粗糙漏掉行为；<span class="arithmatex">\(\epsilon\)</span> 选得太小 <span class="arithmatex">\(\implies\)</span> 时间碎片化、状态空间爆炸</td>
+<td style="text-align: left;"><strong>不可数无限状态空间（uncountable state space）</strong>，无法直接用“暴力枚举”自动验证</td>
+</tr>
+</tbody>
+</table>
+<p><strong>时间自动机（Timed Automata, TA）</strong>采取的正是<strong>连续实数时间语义</strong>，但为了仍然能够自动化验证，它刻意<strong>严格限制了允许施加在时钟上的操作</strong>：</p>
+<ul>
+<li>只允许将<strong>单个时钟与常数比较</strong>（例如 <span class="arithmatex">\(x &gt; 2\)</span>、<span class="arithmatex">\(y \le 9\)</span>）</li>
+<li>只允许将<strong>时钟重置为 <span class="arithmatex">\(0\)</span></strong>（<span class="arithmatex">\(x := 0\)</span>）</li>
+<li>所有时钟以<strong>完全相同的速率匀速流逝</strong>（uniform flow of time）</li>
+</ul>
+<hr>
+<h2 id="timed-automata-syntax">Timed Automata Syntax</h2>
+<p>直观上，一个时间自动机就是在有限状态机上增加了一组实值时钟（real-valued clocks）：</p>
+<ul>
+<li><strong>位置（Locations）与边（Edges）</strong>：自动机<strong>只在位置上消耗时间</strong>，沿边跳转本身是瞬时的</li>
+<li><strong>时钟约束 / 守卫（Guards on Edges）</strong>：每条边上可以标注时钟约束，只有当前时钟值满足守卫时才允许走这条边</li>
+<li><strong>时钟重置（Resets）</strong>：经过一条边时可以将部分时钟重置，且<strong>只允许重置为 <span class="arithmatex">\(0\)</span></strong></li>
+<li><strong>位置不变式（Location Invariants）</strong>：为位置标注时钟约束，用于禁止系统在某个位置停留过久，从而<strong>迫使</strong>自动机在期限到达前沿某条边离开</li>
+</ul>
+<h3 id="clock-constraints-grammar">Clock Constraints Grammar</h3>
+<p>设 <span class="arithmatex">\(X\)</span> 是有限时钟变量集合，时钟约束集合 <span class="arithmatex">\(\mathcal{C}(X)\)</span> 由以下文法定义：</p>
+<div class="arithmatex">\[
+\varphi ::= x \le k \mid k \le x \mid x &lt; k \mid k &lt; x \mid \varphi \land \varphi
+\]</div>
+<p>其中 <span class="arithmatex">\(x \in X\)</span>，<span class="arithmatex">\(k \in \mathbb{N}\)</span> 是非负整数常数</p>
+<blockquote>
+<p>显然 <span class="arithmatex">\(x = k\)</span> 可以看作语法糖 <span class="arithmatex">\(x \le k \land k \le x\)</span>；课件原文因字体映射将公式中的 <span class="arithmatex">\(\varphi\)</span> 显示为空集符号，这里统一写作 <span class="arithmatex">\(\varphi\)</span></p>
+</blockquote>
+<h3 id="_1">形式化定义</h3>
+<p>形式化的，一个最基础的时间自动机是一个四元组：</p>
+<div class="arithmatex">\[
+A = (L, X, I_0, E)
+\]</div>
+<p>其中：</p>
+<ul>
+<li><span class="arithmatex">\(L\)</span> 是有限的<strong>位置（locations）</strong>集合</li>
+<li><span class="arithmatex">\(X\)</span> 是有限的<strong>时钟（clocks）</strong>集合</li>
+<li><span class="arithmatex">\(I_0 \in L\)</span> 是<strong>初始位置（initial location）</strong></li>
+<li><span class="arithmatex">\(E \subseteq L \times \mathcal{C}(X) \times 2^X \times L\)</span> 是<strong>边（edges）</strong>集合</li>
+</ul>
+<p>每条边是一个四元组 <span class="arithmatex">\((I, c, Y, I')\)</span>，依次表示：（源位置，守卫时钟约束，需要重置为 <span class="arithmatex">\(0\)</span> 的时钟集合，目标位置）</p>
+<blockquote>
+<p>在实际建模（包括课件后续的动作标签、不变式与 Region 自动机定义）中，通常还会为边加上动作字母表 <span class="arithmatex">\(\Sigma\)</span>，并为位置加上不变式函数 <span class="arithmatex">\(\mathrm{Inv} : L \to \mathcal{C}(X)\)</span></p>
+</blockquote>
+<hr>
+<h2 id="timed-automata-semantics">Timed Automata Semantics</h2>
+<h3 id="_2">时钟赋值与约束求值</h3>
+<p>一个<strong>时钟赋值（clock valuation）</strong>是函数 <span class="arithmatex">\(v : X \to \mathbb{R}_{\ge 0}\)</span>（课件记作 <span class="arithmatex">\(\mathbb{R}^+\)</span>），给每个时钟赋予一个非负实数。我们定义两个基本操作和满足关系：</p>
+<ul>
+<li><strong>时钟重置</strong> <span class="arithmatex">\(v[Y := 0]\)</span>：把集合 <span class="arithmatex">\(Y \subseteq X\)</span> 中的时钟归零，其余时钟保持不变</li>
+</ul>
+<div class="arithmatex">\[
+v[Y := 0](x) = \begin{cases}
+0, &amp; x \in Y \\
+v(x), &amp; \text{otherwise}
+\end{cases}
+\]</div>
+<blockquote>
+<p>注：课件第 19 页将 <code>otherwise</code> 分支简误写为 <span class="arithmatex">\(x\)</span>，准确写法应为 <span class="arithmatex">\(v(x)\)</span></p>
+</blockquote>
+<ul>
+<li><strong>时间流逝</strong> <span class="arithmatex">\(v + d\)</span>（<span class="arithmatex">\(d \in \mathbb{R}_{\ge 0}\)</span>）：所有时钟同时增加 <span class="arithmatex">\(d\)</span></li>
+</ul>
+<div class="arithmatex">\[
+(v + d)(x) = v(x) + d
+\]</div>
+<ul>
+<li><strong>约束求值</strong> <span class="arithmatex">\(v \models g\)</span>：按自然语义递归判断</li>
+<li><span class="arithmatex">\(v \models x &lt; k \iff v(x) &lt; k\)</span></li>
+<li><span class="arithmatex">\(v \models x \le k \iff v(x) \le k\)</span>（<span class="arithmatex">\(k &lt; x\)</span>、<span class="arithmatex">\(k \le x\)</span> 同理）</li>
+<li><span class="arithmatex">\(v \models g_1 \land g_2 \iff v \models g_1 \text{ and } v \models g_2\)</span></li>
+</ul>
+<details class="example" open="open">
+<summary>时钟赋值操作举例</summary>
+<p>设 <span class="arithmatex">\(v = (x \to 3,\ y \to 2.4,\ z \to 0.5)\)</span>：</p>
+<ul>
+<li><span class="arithmatex">\(v[y := 0] = (x \to 3,\ y \to 0,\ z \to 0.5)\)</span></li>
+<li><span class="arithmatex">\(v + 1.2 = (x \to 4.2,\ y \to 3.6,\ z \to 1.7)\)</span></li>
+<li><span class="arithmatex">\(v \models y &lt; 3\)</span> 成立（因为 <span class="arithmatex">\(2.4 &lt; 3\)</span>）</li>
+<li><span class="arithmatex">\(v \models x &lt; 4 \land z \ge 1\)</span> 不成立（因为 <span class="arithmatex">\(z = 0.5 &lt; 1\)</span>）</li>
+</ul>
+</details>
+<h3 id="_3">语义转移系统与运行</h3>
+<p>形式化的，时间自动机 <span class="arithmatex">\(A = (L, X, I_0, E)\)</span> 的语义是一个无限状态转移系统 <span class="arithmatex">\(S_A = (S, s_0, \to)\)</span>：</p>
+<ul>
+<li><strong>状态集合</strong>：<span class="arithmatex">\(S = L \times (X \to \mathbb{R}_{\ge 0})\)</span>，每个状态是“（当前位置，当前时钟赋值）”二元组</li>
+<li><strong>初始状态</strong>：<span class="arithmatex">\(s_0 = (I_0, v_0)\)</span>，其中对所有 <span class="arithmatex">\(x \in X\)</span> 都有 <span class="arithmatex">\(v_0(x) = 0\)</span></li>
+<li><strong>转移关系</strong> <span class="arithmatex">\(\to \subseteq S \times S\)</span> 包含两类转移：</li>
+<li>
+<p><strong>延迟 / 等待转移（delay / waiting action）</strong>：只有时钟赋值改变，位置不变</p>
+<div class="arithmatex">\[
+(I, v) \xrightarrow{\delta} (I, v + \delta) \quad (\delta \in \mathbb{R}_{\ge 0})
+\]</div>
+<p>（若包含位置不变式 <span class="arithmatex">\(\mathrm{Inv}(I)\)</span>，则还需满足对所有 <span class="arithmatex">\(0 \le \delta' \le \delta\)</span> 都有 <span class="arithmatex">\(v + \delta' \models \mathrm{Inv}(I)\)</span>）
+  - <strong>离散 / 动作转移（discrete action）</strong>：沿边改变位置并重置时钟</p>
+<div class="arithmatex">\[
+(I, v) \to (I', v') \iff \exists (I, c, Y, I') \in E \text{ s.t. } v \models c \land v' = v[Y := 0]
+\]</div>
+</li>
+</ul>
+<p>一条<strong>运行（run）</strong>就是从 <span class="arithmatex">\(s_0\)</span> 出发交替执行延迟转移与离散转移得到的状态序列</p>
+<details class="example" open="open">
+<summary>电灯模型运行示例</summary>
+<p>考虑包含 <code>Off</code>、<code>Light</code>、<code>Bright</code> 三个位置和单个时钟 <span class="arithmatex">\(x\)</span> 的自动机：</p>
+<ul>
+<li><code>Off</code> <span class="arithmatex">\(\xrightarrow{x := 0}\)</span> <code>Light</code></li>
+<li><code>Light</code> <span class="arithmatex">\(\xrightarrow{x \le 3}\)</span> <code>Bright</code></li>
+<li><code>Light</code> <span class="arithmatex">\(\xrightarrow{x &gt; 3}\)</span> <code>Off</code></li>
+<li><code>Bright</code> <span class="arithmatex">\(\to\)</span> <code>Off</code></li>
+</ul>
+<p>从初始状态 <span class="arithmatex">\((\text{Off}, 0)\)</span> 出发，下面是一条合法的运行：</p>
+<div class="arithmatex">\[
+(\text{Off}, 0) \xrightarrow{2.4} (\text{Off}, 2.4) \to (\text{Light}, 0) \xrightarrow{3.5} (\text{Light}, 3.5) \to (\text{Off}, 3.5) \to \dots
+\]</div>
+<p>类似的，课件的另一个经典双时钟电灯模型（<code>off</code> <span class="arithmatex">\(\xrightarrow{\text{push},\ x \ge 2 / \{x,y\}}\)</span> <code>on</code>，<code>on</code> 自环 <span class="arithmatex">\(\xrightarrow{\text{push},\ x \ge 2 / \{x\}}\)</span>，<code>on</code> 带有不变式 <span class="arithmatex">\(y \le 9\)</span>，以及 <code>on</code> <span class="arithmatex">\(\xrightarrow{\text{click},\ y = 9 / \{x\}}\)</span> <code>off</code>）则展示了如何用 <span class="arithmatex">\(y \le 9\)</span> 配合守卫 <span class="arithmatex">\(y = 9\)</span> 精确迫使灯光在点亮 <span class="arithmatex">\(9\)</span> 个时间单位后熄灭</p>
+</details>
+<p>注意到由于 <span class="arithmatex">\(\delta \in \mathbb{R}_{\ge 0}\)</span> 是连续实数，时间自动机的底层语义转移系统具有两个棘手的特性：</p>
+<ul>
+<li>状态空间是<strong>不可数无限（uncountable）</strong>的</li>
+<li>从任意状态出发的延迟分支是<strong>无限分支（infinitely branching）</strong>的</li>
+</ul>
+<hr>
+<h2 id="reachability-problem">Reachability Problem</h2>
+<p>在实时系统验证中，最核心的问题是<strong>可达性问题（Reachability Problem）</strong>：</p>
+<ul>
+<li><strong>输入</strong>：一个时间自动机 <span class="arithmatex">\(A\)</span>，以及它的一个目标位置 <span class="arithmatex">\(l\)</span></li>
+<li><strong>问题</strong>：是否存在一条 <span class="arithmatex">\(A\)</span> 的运行，最终抵达位置 <span class="arithmatex">\(l\)</span>？</li>
+</ul>
+<p>这个问题直接形式化了<strong>安全性（safety）验证</strong>——只要把“错误/危险状态”标记为目标位置 <span class="arithmatex">\(l\)</span>，询问错误状态是否可达即可</p>
+<details class="success" open="open">
+<summary>核心定理：时间自动机可达性的复杂度</summary>
+<p>时间自动机的<strong>可达性问题是 PSPACE-complete 的</strong></p>
+<ul>
+<li><strong>可判定性（Decidability）</strong>并不显然，因为语义状态空间是不可数无限的；我们通过下节的<strong>区域构造（Region Construction）</strong>将其归约为有限图上的搜索问题来证明可判定性</li>
+<li><strong>难解性（PSPACE-hardness）</strong>由<strong>线性有界图灵机（linearly bounded Turing machine）</strong>的一般归约得到（课堂未展开证明）</li>
+</ul>
+</details>
+<hr>
+<h2 id="region-construction">Region Construction</h2>
+<p>既然直接处理连续实数值不可能，区域构造的核心思想是：<strong>把“对自动机而言无法区分”的时钟赋值合并成有限个等价类</strong>，称为<strong>区域（regions）</strong></p>
+<p>对任意非负实数 <span class="arithmatex">\(d \in \mathbb{R}_{\ge 0}\)</span>，我们将其拆解为整数部分 <span class="arithmatex">\(\lfloor d \rfloor\)</span> 与小数部分 <span class="arithmatex">\(\mathrm{fr}(d)\)</span>，使得 <span class="arithmatex">\(d = \lfloor d \rfloor + \mathrm{fr}(d)\)</span>（例如 <span class="arithmatex">\(\lfloor 42.37 \rfloor = 42\)</span>，<span class="arithmatex">\(\mathrm{fr}(42.37) = 0.37\)</span>）</p>
+<h3 id="cong">时钟等价关系 <span class="arithmatex">\(\cong\)</span></h3>
+<p>对每个时钟 <span class="arithmatex">\(x \in X\)</span>，记 <span class="arithmatex">\(c_x\)</span> 为自动机所有时钟约束中<strong>与 <span class="arithmatex">\(x\)</span> 进行比较的最大整数常数</strong>。直觉上，一旦某个时钟的值超过了 <span class="arithmatex">\(c_x\)</span>，所有守卫和不变式都无法再区分它具体有多大；而在 <span class="arithmatex">\(c_x\)</span> 以内，自动机只关心各时钟的整数部分、小数部分是否为 <span class="arithmatex">\(0\)</span>，以及<strong>各时钟小数部分的相对大小顺序</strong>（它决定了时间继续流逝时，哪个时钟会最先跨过下一个整数边界）</p>
+<p>形式化的，称两个时钟赋值 <span class="arithmatex">\(v\)</span> 与 <span class="arithmatex">\(v'\)</span> 等价（记作 <span class="arithmatex">\(v \cong v'\)</span>），当且仅当对所有时钟 <span class="arithmatex">\(x, y \in X\)</span> 均满足以下三条条件：</p>
+<ol>
+<li><strong>整数部分一致（或同时超出上界）</strong>：
+   <span class="arithmatex">\((v(x) &gt; c_x \land v'(x) &gt; c_x)\)</span> 或 <span class="arithmatex">\(\lfloor v(x) \rfloor = \lfloor v'(x) \rfloor\)</span></li>
+<li><strong>整点边界一致</strong>：
+   <span class="arithmatex">\(v(x) \le c_x \implies \bigl(\mathrm{fr}(v(x)) = 0 \iff \mathrm{fr}(v'(x)) = 0\bigr)\)</span></li>
+<li><strong>小数部分相对次序一致</strong>：
+   <span class="arithmatex">\(v(x) \le c_x \land v(y) \le c_y \implies \bigl(\mathrm{fr}(v(x)) \le \mathrm{fr}(v(y)) \iff \mathrm{fr}(v'(x)) \le \mathrm{fr}(v'(y))\bigr)\)</span></li>
+</ol>
+<blockquote>
+<p>注：课件第 34 页在条件 1 中写作 <span class="arithmatex">\(v(x) \ge c_x \land v'(x) \ge c_x\)</span>；严格按 Alur–Dill 标准定义及课件第 36 页的辨析例子，应使用严格不等号 <span class="arithmatex">\(v(x) &gt; c_x\)</span>，以保证精确落在 <span class="arithmatex">\(x = c_x\)</span> 上的边界不会被误并入 <span class="arithmatex">\(x &gt; c_x\)</span> 中</p>
+</blockquote>
+<details class="example" open="open">
+<summary>时钟等价判断练习（课件 Example 2）</summary>
+<p>设 <span class="arithmatex">\(c_x = 4,\ c_y = 5,\ c_z = 1\)</span>，用三元组 <span class="arithmatex">\((x, y, z)\)</span> 表示赋值，逐一判断以下各对是否等价：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">赋值 <span class="arithmatex">\(v\)</span></th>
+<th style="text-align: left;">赋值 <span class="arithmatex">\(v'\)</span></th>
+<th style="text-align: left;">是否 <span class="arithmatex">\(v \cong v'\)</span></th>
+<th style="text-align: left;">原因分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\((0, 0.14, 0.3)\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\((0.05, 0.1, 0.32)\)</span></td>
+<td style="text-align: left;">❌ 否</td>
+<td style="text-align: left;">违反条件 2：<span class="arithmatex">\(\mathrm{fr}(v(x)) = 0\)</span> 而 <span class="arithmatex">\(\mathrm{fr}(v'(x)) = 0.05 \ne 0\)</span>（注：课件 <code>0:3</code> 为 <code>0.3</code> 笔误）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\((0.03, 1.1, 0.3)\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\((0.05, 1.2, 0.3)\)</span></td>
+<td style="text-align: left;">✅ 是</td>
+<td style="text-align: left;">整数部分均为 <span class="arithmatex">\((0,1,0)\)</span>；小数均非零；小数次序均为 <span class="arithmatex">\(x &lt; y &lt; z\)</span>（<span class="arithmatex">\(0.03&lt;0.1&lt;0.3\)</span> 与 <span class="arithmatex">\(0.05&lt;0.2&lt;0.3\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\((0.05, 0.1, 0.3)\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\((0.2, 0.1, 0.4)\)</span></td>
+<td style="text-align: left;">❌ 否</td>
+<td style="text-align: left;">违反条件 3：<span class="arithmatex">\(v\)</span> 中 <span class="arithmatex">\(\mathrm{fr}(x) &lt; \mathrm{fr}(y)\)</span>，而 <span class="arithmatex">\(v'\)</span> 中 <span class="arithmatex">\(\mathrm{fr}(x) &gt; \mathrm{fr}(y)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\((3.9, 4.2, 0.4)\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\((4.1, 4.3, 0.8)\)</span></td>
+<td style="text-align: left;">❌ 否</td>
+<td style="text-align: left;">违反条件 1：对于 <span class="arithmatex">\(x\)</span>（<span class="arithmatex">\(c_x=4\)</span>），<span class="arithmatex">\(v(x)=3.9 &lt; 4\)</span> 而 <span class="arithmatex">\(v'(x)=4.1 &gt; 4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\((3.9, 4.2, 0.4)\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\((3.8, 5.3, 0.8)\)</span></td>
+<td style="text-align: left;">❌ 否</td>
+<td style="text-align: left;">违反条件 1：对于 <span class="arithmatex">\(y\)</span>（<span class="arithmatex">\(c_y=5\)</span>），<span class="arithmatex">\(v(y)=4.2 &lt; 5\)</span> 而 <span class="arithmatex">\(v'(y)=5.3 &gt; 5\)</span></td>
+</tr>
+</tbody>
+</table>
+</details>
+<blockquote>
+<p>另一个常见基础练习是读取自动机上的最大常数：例如若时钟 <span class="arithmatex">\(x\)</span> 出现在 <code>x &gt; 1</code>, <code>x &lt; 3</code>, <code>x &lt; 4</code> 中，<span class="arithmatex">\(y\)</span> 出现在 <code>y &gt; 1</code>, <code>y &lt; 3</code>, <code>y &gt; 2</code>, <code>y &gt; 5</code> 中，则 <span class="arithmatex">\(c_x = 4,\ c_y = 5\)</span></p>
+</blockquote>
+<h3 id="regions">Regions 与有限性引理</h3>
+<p>等价关系 <span class="arithmatex">\(\cong\)</span> 的每一个等价类称为一个<strong>区域（region）</strong>，记作 <span class="arithmatex">\([v]\)</span></p>
+<details class="success" open="open">
+<summary>引理：区域总数有限</summary>
+<p>对于时钟集合 <span class="arithmatex">\(X\)</span> 与各时钟最大常数 <span class="arithmatex">\(c_x\)</span>，区域的总数量<strong>至多为</strong>：</p>
+<div class="arithmatex">\[
+|X|! \cdot 2^{|X|} \cdot \prod_{x \in X} (2c_x + 2)
+\]</div>
+<p>因为 <span class="arithmatex">\(|X|\)</span> 与每个 <span class="arithmatex">\(c_x\)</span> 都是有限整数，所以区域总数一定是<strong>有限的</strong></p>
+<ul>
+<li>直觉拆解：每个时钟的整数状态有 <span class="arithmatex">\((2c_x + 2)\)</span> 种可能（<span class="arithmatex">\(0\)</span>, <span class="arithmatex">\((0,1)\)</span>, <span class="arithmatex">\(1\)</span>, <span class="arithmatex">\(\dots\)</span>, <span class="arithmatex">\(c_x\)</span>, <span class="arithmatex">\((c_x, \infty)\)</span>）；<span class="arithmatex">\(|X|!\)</span> 对应小数部分的排列顺序；<span class="arithmatex">\(2^{|X|}\)</span> 留给小数相等/归零等划分自由度</li>
+</ul>
+</details>
+<p>当只有两个时钟 <span class="arithmatex">\(x, y\)</span> 时，我们可以把所有区域直接画在二维平面上。下图展示了 <span class="arithmatex">\(c_x = 2,\ c_y = 1\)</span> 时的完整区域划分（共 <span class="arithmatex">\(6\)</span> 个整点 <span class="arithmatex">\(+ 14\)</span> 条开线段/射线 <span class="arithmatex">\(+ 8\)</span> 个开二维区域 <span class="arithmatex">\(= 28\)</span> 个区域；课件第 39 页展示了更大的 <span class="arithmatex">\(c_x = 3,\ c_y = 2\)</span> 网格，结构完全类似）：</p>
+<div align="center">
+<svg viewBox="0 0 690 305" width="690" height="305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2D Clock Region Grid for cx = 2, cy = 1">
+  <defs>
+    <marker id="ta-axis" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"></path>
+    </marker>
+  </defs>
+  <polygon points="70,255 180,255 180,145" fill="#5c7cfa" fill-opacity="0.14"></polygon>
+  <polygon points="70,255 70,145 180,145" fill="#4caf50" fill-opacity="0.12"></polygon>
+  <polygon points="180,255 290,255 290,145" fill="#5c7cfa" fill-opacity="0.08"></polygon>
+  <polygon points="180,255 180,145 290,145" fill="#4caf50" fill-opacity="0.07"></polygon>
+  <rect x="290" y="50" width="150" height="95" fill="#d9a441" fill-opacity="0.14"></rect>
+  <rect x="70" y="50" width="110" height="95" fill="#d9a441" fill-opacity="0.06"></rect>
+  <rect x="180" y="50" width="110" height="95" fill="#d9a441" fill-opacity="0.06"></rect>
+  <rect x="290" y="145" width="150" height="110" fill="#d9a441" fill-opacity="0.08"></rect>
+  <line x1="70" y1="255" x2="452" y2="255" stroke="currentColor" stroke-width="1.8" marker-end="url(#ta-axis)"></line>
+  <line x1="70" y1="255" x2="70" y2="36" stroke="currentColor" stroke-width="1.8" marker-end="url(#ta-axis)"></line>
+  <line x1="180" y1="255" x2="180" y2="50" stroke="currentColor" stroke-width="1.2"></line>
+  <line x1="290" y1="255" x2="290" y2="50" stroke="currentColor" stroke-width="1.2"></line>
+  <line x1="70" y1="145" x2="440" y2="145" stroke="currentColor" stroke-width="1.2"></line>
+  <line x1="70" y1="255" x2="180" y2="145" stroke="#e05a47" stroke-width="1.4" stroke-dasharray="5 3"></line>
+  <line x1="180" y1="255" x2="290" y2="145" stroke="#e05a47" stroke-width="1.4" stroke-dasharray="5 3"></line>
+  <circle cx="70" cy="255" r="4" fill="currentColor"></circle>
+  <circle cx="180" cy="255" r="4" fill="currentColor"></circle>
+  <circle cx="290" cy="255" r="4" fill="currentColor"></circle>
+  <circle cx="70" cy="145" r="4" fill="currentColor"></circle>
+  <circle cx="180" cy="145" r="4" fill="currentColor"></circle>
+  <circle cx="290" cy="145" r="4" fill="currentColor"></circle>
+  <text x="458" y="259" font-size="13" font-style="italic" font-weight="600" fill="currentColor">x</text>
+  <text x="66" y="29" text-anchor="middle" font-size="13" font-style="italic" font-weight="600" fill="currentColor">y</text>
+  <text x="70" y="276" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+  <text x="180" y="276" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+  <text x="290" y="276" text-anchor="middle" font-size="11" fill="currentColor">2 (cx)</text>
+  <text x="55" y="259" text-anchor="end" font-size="11" fill="currentColor">0</text>
+  <text x="55" y="149" text-anchor="end" font-size="11" fill="currentColor">1 (cy)</text>
+  <text x="148" y="232" text-anchor="middle" font-size="10" fill="#5c7cfa">0&lt;y&lt;x&lt;1</text>
+  <text x="108" y="176" text-anchor="middle" font-size="10" fill="#4caf50">0&lt;x&lt;y&lt;1</text>
+  <text x="255" y="232" text-anchor="middle" font-size="10" fill="#5c7cfa">x-1 &gt; y</text>
+  <text x="218" y="176" text-anchor="middle" font-size="10" fill="#4caf50">x-1 &lt; y</text>
+  <text x="125" y="101" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.85">0&lt;x&lt;1, y&gt;1</text>
+  <text x="235" y="101" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.85">1&lt;x&lt;2, y&gt;1</text>
+  <text x="365" y="101" text-anchor="middle" font-size="10" font-weight="600" fill="#d9a441">x&gt;2, y&gt;1</text>
+  <text x="365" y="203" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.85">x&gt;2, 0&lt;y&lt;1</text>
+  <rect x="476" y="48" width="204" height="206" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.18"></rect>
+  <text x="492" y="72" font-size="12" font-weight="600" fill="currentColor">Region Types (28 total)</text>
+  <circle cx="500" cy="98" r="4" fill="currentColor"></circle>
+  <text x="514" y="102" font-size="11" fill="currentColor">Corner points (6): e.g. (2, 1)</text>
+  <line x1="490" y1="126" x2="510" y2="126" stroke="#e05a47" stroke-width="1.6" stroke-dasharray="4 2"></line>
+  <text x="516" y="130" font-size="11" fill="currentColor">Diagonals (2): y=x, y=x-1</text>
+  <line x1="490" y1="154" x2="510" y2="154" stroke="currentColor" stroke-width="1.4"></line>
+  <text x="516" y="158" font-size="11" fill="currentColor">Open edges &amp; rays (12)</text>
+  <polygon points="491,191 508,191 508,174" fill="#5c7cfa" fill-opacity="0.25" stroke="#5c7cfa" stroke-width="1"></polygon>
+  <text x="516" y="186" font-size="11" fill="currentColor">Open triangles (4)</text>
+  <rect x="491" y="205" width="18" height="14" fill="#d9a441" fill-opacity="0.25" stroke="#d9a441" stroke-width="1"></rect>
+  <text x="516" y="216" font-size="11" fill="currentColor">Unbounded regions (4)</text>
+  <text x="492" y="240" font-size="10" fill="currentColor" opacity="0.7">Time flows diagonally ↗ (+δ, +δ)</text>
+</svg>
+</div>
+
+<blockquote>
+<p>注意图中斜向箭头 <span class="arithmatex">\(\nearrow\)</span>：随着时间流逝，所有时钟以相同速度增长，轨迹总是沿斜率 <span class="arithmatex">\(1\)</span> 的方向向右上穿过相邻区域</p>
+</blockquote>
+<hr>
+<h3 id="region-graph">Region Graph &amp; 区域上的三大操作</h3>
+<p>利用区域，我们定义有限的<strong>区域图（Region Graph / Region Automaton）</strong> <span class="arithmatex">\(R(A)\)</span>：</p>
+<ul>
+<li><strong>状态</strong>是二元组 <span class="arithmatex">\((I, [v])\)</span>，其中 <span class="arithmatex">\(I \in L\)</span> 是自动机位置，<span class="arithmatex">\([v]\)</span> 是一个时钟区域</li>
+<li><strong>初始状态</strong>是 <span class="arithmatex">\((I_0, [v_0])\)</span>，其中 <span class="arithmatex">\(v_0(x) = 0\)</span>（<span class="arithmatex">\(\forall x \in X\)</span>）</li>
+<li><strong>转移</strong>：存在从 <span class="arithmatex">\((I, [v])\)</span> 到 <span class="arithmatex">\((I', [v'])\)</span> 的转移，当且仅当存在代表元 <span class="arithmatex">\(\omega \cong v,\ \omega' \cong v'\)</span>，使得原语义转移系统中存在 <span class="arithmatex">\((I, \omega) \to (I', \omega')\)</span></li>
+</ul>
+<blockquote>
+<p><strong>核心性质</strong>：区域图与原时间自动机语义在<strong>可达性</strong>乃至<strong>互模拟等价（bisimulation equivalence）</strong>意义下完全等价；同时由于区域图<strong>有限且可有效构造</strong>，我们只要在区域图上做 BFS/DFS 就能判定可达性！</p>
+</blockquote>
+<p>构造区域图需要用到<strong>区域上的三个基本操作</strong>：</p>
+<ol>
+<li><strong>时间流逝（Time passage / time-successor）</strong>：从当前区域出发，沿右上角 <span class="arithmatex">\(45^\circ\)</span> 方向（<span class="arithmatex">\(\nearrow\)</span>）进入所有可达的相邻时间后继区域 <span class="arithmatex">\(\alpha''\)</span></li>
+<li><strong>与时钟约束求交（Guard intersection）</strong>：注意到每个时钟约束本质上都是若干个区域的并集（superset），因此求交只有两种结果——若整个区域落在约束内则<strong>保持不变</strong>，否则结果为<strong>空集 <span class="arithmatex">\(\emptyset\)</span></strong></li>
+<li><strong>时钟重置（Reset）</strong>：将指定时钟集合 <span class="arithmatex">\(\lambda\)</span> 归零，投影到对应的边界区域 <span class="arithmatex">\([\lambda \mapsto 0]\alpha''\)</span></li>
+</ol>
+<p>对应课件引用的形式化定义（Definition 4.8）：对于带动作标签的时间转移表 <span class="arithmatex">\(\mathcal{A} = \langle \Sigma, S, S_0, C, E \rangle\)</span>，区域自动机 <span class="arithmatex">\(R(\mathcal{A})\)</span> 存在带标号 <span class="arithmatex">\(a\)</span> 的边 <span class="arithmatex">\(\langle s, \alpha \rangle \xrightarrow{a} \langle s', \alpha' \rangle\)</span>，当且仅当 <span class="arithmatex">\(\mathcal{A}\)</span> 中存在边 <span class="arithmatex">\(\langle s, s', a, \lambda, \delta \rangle \in E\)</span> 且存在区域 <span class="arithmatex">\(\alpha''\)</span> 满足：</p>
+<ol>
+<li><span class="arithmatex">\(\alpha''\)</span> 是 <span class="arithmatex">\(\alpha\)</span> 的<strong>时间后继（time-successor）</strong></li>
+<li><span class="arithmatex">\(\alpha''\)</span> 满足守卫 <span class="arithmatex">\(\delta\)</span></li>
+<li><span class="arithmatex">\(\alpha' = [\lambda \mapsto 0]\alpha''\)</span></li>
+</ol>
+<details class="example" open="open">
+<summary>区域图构造示例（课件 slides 43–44）</summary>
+<p>考虑带有两个时钟 <span class="arithmatex">\(x, y\)</span>（最大常数 <span class="arithmatex">\(c_x = c_y = 1\)</span>）与位置 <span class="arithmatex">\(\ell_0, \ell_1, \ell_2, \ell_3\)</span> 的自动机：</p>
+<ul>
+<li><span class="arithmatex">\(\ell_0 \xrightarrow{a,\ y := 0} \ell_1\)</span></li>
+<li><span class="arithmatex">\(\ell_1 \xrightarrow{y = 1,\ b} \ell_2\)</span></li>
+<li><span class="arithmatex">\(\ell_1 \xrightarrow{x &lt; 1,\ c} \ell_3\)</span></li>
+<li><span class="arithmatex">\(\ell_2 \xrightarrow{x &lt; 1,\ c} \ell_3\)</span></li>
+<li><span class="arithmatex">\(\ell_3 \xrightarrow{x &gt; 1,\ d} \ell_3\)</span></li>
+<li><span class="arithmatex">\(\ell_3 \xrightarrow{y &lt; 1,\ a,\ y := 0} \ell_1\)</span></li>
+</ul>
+<p>从初始区域节点 <span class="arithmatex">\((\ell_0,\ x = y = 0)\)</span> 出发，沿 <span class="arithmatex">\(45^\circ\)</span> 方向的时间后继区域依次是 <span class="arithmatex">\(x = y = 0\)</span>、<span class="arithmatex">\(0 &lt; y = x &lt; 1\)</span>、<span class="arithmatex">\(x = y = 1\)</span>、<span class="arithmatex">\(x = y &gt; 1\)</span>。执行动作 <span class="arithmatex">\(a\)</span> 并重置 <span class="arithmatex">\(y := 0\)</span> 后，就会分别落入三个不同的 <span class="arithmatex">\(\ell_1\)</span> 区域节点：</p>
+<ul>
+<li><span class="arithmatex">\((\ell_1,\ 0 = y &lt; x &lt; 1)\)</span>（可经 <span class="arithmatex">\(c\)</span> 到 <span class="arithmatex">\((\ell_3,\ 0 &lt; y &lt; x &lt; 1)\)</span>，或经 <span class="arithmatex">\(b\)</span> 到 <span class="arithmatex">\((\ell_2,\ 1 = y &lt; x)\)</span>）</li>
+<li><span class="arithmatex">\((\ell_1,\ y = 0,\ x = 1)\)</span>（可经 <span class="arithmatex">\(b\)</span> 到 <span class="arithmatex">\((\ell_2,\ 1 = y &lt; x)\)</span>）</li>
+<li><span class="arithmatex">\((\ell_1,\ y = 0,\ x &gt; 1)\)</span>（可经 <span class="arithmatex">\(b\)</span> 到 <span class="arithmatex">\((\ell_2,\ 1 = y &lt; x)\)</span>）</li>
+</ul>
+<p>注意到 <span class="arithmatex">\(\ell_2\)</span> 的出边 <span class="arithmatex">\(x &lt; 1, c\)</span> 与区域 <span class="arithmatex">\(1 = y &lt; x\)</span> 互斥（因为 <span class="arithmatex">\(x &gt; 1\)</span>），因此 <span class="arithmatex">\((\ell_2,\ 1 = y &lt; x)\)</span> 在区域图中是个死胡同！而从 <span class="arithmatex">\((\ell_3,\ 0 &lt; y &lt; x &lt; 1)\)</span> 出发，时间流逝加上动作 <span class="arithmatex">\(d\)</span> 可以依次到达 <span class="arithmatex">\((\ell_3,\ 0 &lt; y &lt; 1 &lt; x)\)</span>、<span class="arithmatex">\((\ell_3,\ 1 = y &lt; x)\)</span> 与 <span class="arithmatex">\((\ell_3,\ x &gt; 1,\ y &gt; 1)\)</span></p>
+</details>
+<hr>
+<h2 id="other-verification-problems">Other Verification Problems</h2>
+<p>除了可达性之外，时间自动机上还有其他经典的验证与判定问题：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">可判定性 / 说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>可达性（Reachability）</strong></td>
+<td style="text-align: left;">✅ 可判定（<strong>PSPACE-complete</strong>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>时态逻辑验证（Timed Temporal Logic）</strong></td>
+<td style="text-align: left;">针对 TCTL 等定时时态逻辑的模型检测</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>普遍性与语言包含（Universality &amp; Language Inclusion）</strong></td>
+<td style="text-align: left;">❌ <strong>不可判定（Undecidable!）</strong>（例如询问 <span class="arithmatex">\(L(A) \subseteq L(B)\)</span> 或 <span class="arithmatex">\(L(A) = \Sigma^*\)</span>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>（定时）互模拟（Timed Bisimulation）</strong></td>
+<td style="text-align: left;">用于比较两个时间自动机是否在时间与动作行为上完全等价</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="practical-verification-zones-dbm">Practical Verification: Zones &amp; DBM</h2>
+<p>区域图在<strong>理论上非常漂亮</strong>，但在工程上却<strong>非常低效且难以实现</strong>：哪怕只有几个时钟和稍大一点的常数（比如 <code>c_x = 1000</code>），区域的数量就会按 <span class="arithmatex">\(|X|! \cdot \prod c_x\)</span> 疯狂爆炸</p>
+<p>现代工具（如 <strong>UPPAAL</strong>）真正使用的是更粗粒度的符号化表示——<strong>区间（Zones）</strong></p>
+<h3 id="zones-difference-bound-matrix-dbm">Zones &amp; Difference Bound Matrix (DBM)</h3>
+<p>一个 <strong>Zone</strong> 是一组时钟赋值的集合，它由一系列形如以下形式的<strong>差分约束（difference constraints）</strong>的合取所定义：</p>
+<div class="arithmatex">\[
+x - y \prec k \qquad (\prec\ \in \{&lt;, \le\})
+\]</div>
+<p>通过引入一个<strong>恒为 <span class="arithmatex">\(0\)</span> 的参考时钟 <span class="arithmatex">\(x_0 \equiv 0\)</span></strong>，单时钟约束也可以统一写成差分形式（例如 <span class="arithmatex">\(x &lt; 20 \iff x - x_0 &lt; 20\)</span>，<span class="arithmatex">\(z &gt; 5 \iff x_0 - z &lt; -5\)</span>）</p>
+<p>这样就可以把一个 Zone 紧凑地编码成一个 <span class="arithmatex">\((|X| + 1) \times (|X| + 1)\)</span> 的矩阵，称为<strong>差分界矩阵（Difference Bound Matrix, DBM）</strong>：</p>
+<ul>
+<li>矩阵元素 <span class="arithmatex">\(M_{i, j} = (c, \prec)\)</span> 表示约束 <strong><span class="arithmatex">\(x_i - x_j \prec c\)</span></strong></li>
+<li>若没有上界约束则记作 <span class="arithmatex">\(\infty\)</span>；对角线元素恒为 <span class="arithmatex">\((0, \le)\)</span>（因为 <span class="arithmatex">\(x_i - x_i \le 0\)</span>）</li>
+</ul>
+<details class="example" open="open">
+<summary>DBM 编码示例（课件第 47 页）</summary>
+<p>考虑时钟约束合取（隐含所有时钟非负 <span class="arithmatex">\(x \ge 0,\ y \ge 0,\ z \ge 0\)</span>）：</p>
+<div class="arithmatex">\[
+x &lt; 20 \land y \le 20 \land y - x \le 10 \land x - y \le -10 \land z &gt; 5
+\]</div>
+<p>按顺序 <span class="arithmatex">\((x_0, x, y, z)\)</span> 排列行列（第 0 行/列对应参考时钟 <span class="arithmatex">\(x_0 = 0\)</span>），得到对应的 <span class="arithmatex">\(4 \times 4\)</span> DBM 矩阵：</p>
+<div class="arithmatex">\[
+M(D) = \begin{pmatrix}
+(0, \le) &amp; (0, \le) &amp; (0, \le) &amp; (-5, &lt;) \\
+(20, &lt;) &amp; (0, \le) &amp; (-10, \le) &amp; \infty \\
+(20, \le) &amp; (10, \le) &amp; (0, \le) &amp; \infty \\
+\infty &amp; \infty &amp; \infty &amp; (0, \le)
+\end{pmatrix}
+\]</div>
+<p>逐项核对关键位置：</p>
+<ul>
+<li><span class="arithmatex">\(M_{0, 3} = (-5, &lt;)\)</span> 表示 <span class="arithmatex">\(x_0 - z &lt; -5 \iff z &gt; 5\)</span></li>
+<li><span class="arithmatex">\(M_{1, 0} = (20, &lt;)\)</span> 表示 <span class="arithmatex">\(x - x_0 &lt; 20 \iff x &lt; 20\)</span></li>
+<li><span class="arithmatex">\(M_{1, 2} = (-10, \le)\)</span> 表示 <span class="arithmatex">\(x - y \le -10\)</span></li>
+<li><span class="arithmatex">\(M_{2, 0} = (20, \le)\)</span> 表示 <span class="arithmatex">\(y - x_0 \le 20 \iff y \le 20\)</span></li>
+<li><span class="arithmatex">\(M_{2, 1} = (10, \le)\)</span> 表示 <span class="arithmatex">\(y - x \le 10\)</span></li>
+<li><span class="arithmatex">\(M_{0, 1} = M_{0, 2} = (0, \le)\)</span> 表示 <span class="arithmatex">\(x \ge 0,\ y \ge 0\)</span></li>
+</ul>
+</details>
+<p>借助 DBM 矩阵，所有核心操作（时间流逝、时钟重置、与守卫求交、判空、规范化/紧化——通常通过类似 Floyd–Warshall 的最短路算法实现）都可以在多项式时间内高效完成</p>
+<h3 id="zone-graph-approximations">Zone Graph &amp; Approximations</h3>
+<p>把多个等价/相邻的区域合并成一个个凸的 Zone 节点，就得到规模大幅缩小的<strong>区域图（Zone Graph）</strong></p>
+<ul>
+<li>例如在课件第 48 页的自动机 <span class="arithmatex">\(A_0\)</span> 中，整张可达 Zone 自动机只包含 <strong>6 个节点</strong>：</li>
+<li><span class="arithmatex">\((s_0,\ x = y = 0)\)</span></li>
+<li><span class="arithmatex">\((s_1,\ 0 = y &lt; x)\)</span></li>
+<li><span class="arithmatex">\((s_2,\ 1 = y &lt; x)\)</span></li>
+<li><span class="arithmatex">\((s_3,\ 0 &lt; y &lt; x &lt; 1)\)</span></li>
+<li><span class="arithmatex">\((s_3,\ y &gt; 0,\ x &gt; 1)\)</span>（带 <span class="arithmatex">\(d\)</span> 自环）</li>
+<li><span class="arithmatex">\((s_1,\ y = 0,\ x &gt; 1)\)</span>（经 <span class="arithmatex">\(a\)</span> 回到 <span class="arithmatex">\(s_1\)</span>，再经 <span class="arithmatex">\(b\)</span> 到 <span class="arithmatex">\(s_2\)</span>）</li>
+</ul>
+<p>当系统极其复杂以至于连精确 Zone Graph 也无法装入内存时，我们会使用<strong>近似技术（Approximations）</strong>来换取可终止性与空间效率：</p>
+<ul>
+<li><strong>位状态哈希（bitstate hashing）</strong>：用压缩哈希表做有损状态记录</li>
+<li><strong>凸包近似（convex hull）</strong>：把多个 Zone 的并集过近似为单个凸包 Zone</li>
+<li><strong>外推/规范化（extrapolation / normalization）</strong>：将超过最大常数 <span class="arithmatex">\(c_x\)</span> 的差分界截断归并，保证前向探索一定能够终止</li>
+</ul>
+<hr>
+<h2 id="extensions-modeling-examples">Extensions &amp; Modeling Examples</h2>
+<p>为了贴近真实并发系统的建模需要，工程工具通常在基础时间自动机上加入如下扩展：</p>
+<ul>
+<li><strong>位置不变式（location invariants）</strong></li>
+<li><strong>自动机的并行组合（parallel composition of automata）</strong></li>
+<li><strong>通道通信与同步（channel communication &amp; synchronization）</strong></li>
+<li><strong>整数变量（integer variables）</strong></li>
+</ul>
+<h3 id="example-1-train-gate-controller">Example 1: Train-Gate Controller（并行组合示例）</h3>
+<p>经典的列车—道闸控制器由三个并行组合的时间自动机组成，通过共享动作通道 <code>approach</code>、<code>exit</code>、<code>lower</code>、<code>raise</code> 进行同步：</p>
+<ul>
+<li><strong><code>TRAIN</code></strong>：<code>s0</code> <span class="arithmatex">\(\xrightarrow{\text{approach},\ x:=0}\)</span> <code>s1</code>（<span class="arithmatex">\(x \le 5\)</span>）<span class="arithmatex">\(\xrightarrow{x &gt; 2,\ \text{in}}\)</span> <code>s2</code>（<span class="arithmatex">\(x \le 5\)</span>）<span class="arithmatex">\(\xrightarrow{\text{out}}\)</span> <code>s3</code>（<span class="arithmatex">\(x \le 5\)</span>）<span class="arithmatex">\(\xrightarrow{\text{exit}}\)</span> <code>s0</code></li>
+<li><strong><code>GATE</code></strong>：<code>t0</code> <span class="arithmatex">\(\xrightarrow{\text{lower},\ y:=0}\)</span> <code>t1</code>（<span class="arithmatex">\(y \le 1\)</span>）<span class="arithmatex">\(\xrightarrow{\text{down}}\)</span> <code>t2</code> <span class="arithmatex">\(\xrightarrow{\text{raise},\ y:=0}\)</span> <code>t3</code>（<span class="arithmatex">\(y \le 2\)</span>）<span class="arithmatex">\(\xrightarrow{y \ge 1,\ \text{up}}\)</span> <code>t0</code></li>
+<li><strong><code>CONTROLLER</code></strong>：<code>u0</code> <span class="arithmatex">\(\xrightarrow{\text{approach},\ z:=0}\)</span> <code>u1</code>（<span class="arithmatex">\(z \le 1\)</span>）<span class="arithmatex">\(\xrightarrow{z = 1,\ \text{lower}}\)</span> <code>u0</code>；以及 <code>u0</code> <span class="arithmatex">\(\xrightarrow{\text{exit},\ z:=0}\)</span> <code>u2</code>（<span class="arithmatex">\(z \le 1\)</span>）<span class="arithmatex">\(\xrightarrow{\text{raise}}\)</span> <code>u0</code></li>
+</ul>
+<h3 id="example-2-fischers-protocol-ta-model">Example 2: Fischer's Protocol TA Model</h3>
+<p>回到章首的 Fischer 协议，每个进程 <code>pid</code> 的时间自动机模型包含四个位置 <code>A</code>、<code>req</code>、<code>wait</code>、<code>cs</code>，共享整数变量 <code>id</code> 与局部时钟 <code>x</code>（这里取阈值参数 <span class="arithmatex">\(K_1 = K_2 = k\)</span>）：</p>
+<ul>
+<li><code>A</code>（初始）<span class="arithmatex">\(\xrightarrow{\mathrm{id} == 0,\ x := 0}\)</span> <code>req</code></li>
+<li>位置 <code>req</code> 带有不变式 <strong><span class="arithmatex">\(x \le k\)</span></strong>（迫使进程在 <span class="arithmatex">\(k\)</span> 时间内完成写入）</li>
+<li><code>req</code> <span class="arithmatex">\(\xrightarrow{x \le k,\ x := 0,\ \mathrm{id} := \mathrm{pid}}\)</span> <code>wait</code></li>
+<li><code>wait</code> <span class="arithmatex">\(\xrightarrow{\mathrm{id} != \mathrm{pid}}\)</span> <code>A</code>（发现被其他进程抢先覆写，退回重试）</li>
+<li><code>wait</code> <span class="arithmatex">\(\xrightarrow{x &gt; k \land \mathrm{id} == \mathrm{pid}}\)</span> <code>cs</code>（等待严格超过 <span class="arithmatex">\(k\)</span> 后 <code>id</code> 仍为自己，安全进入临界区）</li>
+<li><code>cs</code> <span class="arithmatex">\(\xrightarrow{\mathrm{id} := 0}\)</span> <code>A</code>（离开临界区并释放锁）</li>
+</ul>
+<blockquote>
+<p>若把转移条件 <code>x &gt; k</code> 改成 <code>x &gt;= k</code> 或把不变式放宽，多进程并行组合时就可以直接通过可达性验证搜索到违反互斥的轨迹 <code>(cs, cs)</code></p>
+</blockquote>
+<hr>
+<h2 id="hybrid-systems-hybrid-automata">Hybrid Systems &amp; Hybrid Automata</h2>
+<p>更进一步，<strong>混成系统（Hybrid System）</strong>是指同时包含<strong>离散控制组件</strong>与<strong>连续物理动态</strong>的系统（例如汽车踏板与挡位控制、嵌入式控制器、VLSI 电路、系统生物学等），它们大多属于<strong>安全攸关（safety-critical）</strong>领域</p>
+<h3 id="hybrid-automata">Hybrid Automata 形式化模型</h3>
+<p>形式化的，<strong>混成自动机（Hybrid Automaton）</strong>通常记为八元组：</p>
+<div class="arithmatex">\[
+H = (X, \Sigma, V, E, V^0, \alpha, \beta, \gamma)
+\]</div>
+<p>直观上它由两部分拼成：</p>
+<ol>
+<li>一个<strong>有限状态转移系统</strong>（离散位置/模式 <span class="arithmatex">\(V\)</span> 与带事件/守卫/重置的离散边 <span class="arithmatex">\(E\)</span>）</li>
+<li>每个离散位置内部附加的<strong>微分方程（differential equations）</strong>与不变式（描述连续变量 <span class="arithmatex">\(X\)</span> 随时间的演化）</li>
+</ol>
+<details class="example" open="open">
+<summary>恒温加热器（Thermostat）示例</summary>
+<p>用单个连续变量 <span class="arithmatex">\(x\)</span> 表示水温，初始条件 <span class="arithmatex">\(x = 20\)</span>：</p>
+<ul>
+<li>模式 <code>off</code>：微分方程 <span class="arithmatex">\(\dot{x} = -0.1x\)</span>（散热），不变式 <span class="arithmatex">\(x \ge 18\)</span>；当 <span class="arithmatex">\(x &lt; 19\)</span> 时切换至 <code>on</code></li>
+<li>模式 <code>on</code>：微分方程 <span class="arithmatex">\(\dot{x} = 5 - 0.1x\)</span>（加热），不变式 <span class="arithmatex">\(x \le 22\)</span>；当 <span class="arithmatex">\(x &gt; 21\)</span> 时切换至 <code>off</code></li>
+</ul>
+</details>
+<h3 id="linear-hybrid-automata">Linear Hybrid Automata</h3>
+<p>一般混成自动机的微分方程是非线性的，直接求解可达集极为困难。<strong>线性混成自动机（Linear Hybrid Automata, LHA）</strong>把每个位置中的导数限制为常数（或线性矩形区间），例如将上面的恒温器简化为：</p>
+<ul>
+<li><code>off</code>：<span class="arithmatex">\(\dot{x} = -2\)</span>，不变式 <span class="arithmatex">\(x \ge 18\)</span></li>
+<li><code>on</code>：<span class="arithmatex">\(\dot{x} = 4\)</span>，不变式 <span class="arithmatex">\(x \le 22\)</span></li>
+</ul>
+<p>并在分析时用矩形边界框（bounding box）或凸多面体（convex polyhedra）对真实可达状态集做<strong>过近似（over-approximation）</strong></p>
+<hr>
+<h3 id="safety-verification-reachability-analysis">Safety Verification &amp; Reachability Analysis</h3>
+<p>混成自动机的安全性验证同样归结为<strong>可达性问题</strong>：寻找一条混合演化轨迹（离散跳变 + 连续演化）能否抵达坏目标状态</p>
+<p>对于位置 <span class="arithmatex">\(v_i\)</span> 中从 <span class="arithmatex">\(\delta_i(\vec{x})\)</span> 到 <span class="arithmatex">\(\gamma_i(\vec{x})\)</span> 的连续演化段，形式化要求存在时间长度 <span class="arithmatex">\(t_i\)</span>、<strong>流函数（flow function）</strong> <span class="arithmatex">\(W : [0, t_i] \to \mathbb{R}\)</span> 及其一阶导数 <span class="arithmatex">\(w : [0, t_i] \to \mathbb{R}\)</span>，满足：</p>
+<ul>
+<li>端点条件：<span class="arithmatex">\(W(0) = \delta_i(\vec{x})\)</span>，<span class="arithmatex">\(W(t_i) = \gamma_i(\vec{x})\)</span></li>
+<li>对所有实数 <span class="arithmatex">\(\varepsilon \in [0, t_i]\)</span>：</li>
+<li><span class="arithmatex">\(W(\varepsilon)\)</span> 满足位置 <span class="arithmatex">\(v_i\)</span> 的不变式 <span class="arithmatex">\(\alpha(v_i)\)</span></li>
+<li>导数满足微分包容约束 <span class="arithmatex">\(w(\varepsilon) \in [k_i, l_i]\)</span></li>
+</ul>
+<p>目前针对混成自动机可达性分析主要有两条典型路线：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">分析路线</th>
+<th style="text-align: left;">核心思想与代表工具</th>
+<th style="text-align: left;">主要局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>过近似与几何计算（Over-approximation &amp; Geometric Computation）</strong></td>
+<td style="text-align: left;">用凸多面体等几何形状迭代计算后继可达集并做外包近似；代表工具：<strong>HyTech</strong>、<strong>PHAVer</strong></td>
+<td style="text-align: left;">一般问题是<strong>不可判定的（Undecidable）</strong>、近似结果不精确（Imprecise）、仅适用于<strong>低维（Low dimension）</strong>系统</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>有界模型检测（Bounded Model Checking, BMC）</strong></td>
+<td style="text-align: left;">只在有限步数 <span class="arithmatex">\(k\)</span> 步以内搜索潜在违规行为，通常编码并交给 <strong>SMT 求解器</strong>解决</td>
+<td style="text-align: left;">必须预先编码所有可能的 <span class="arithmatex">\(k\)</span> 步行为；哪怕中等步界（medium bound）也会产生庞大的 SMT 问题——核心挑战始终是<strong>控制复杂度（Control The Complexity）</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="document-dates-plugin-wrapper document-dates-bottom"><div class="document-dates-plugin" locale=""><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-12-23T03:00:20.227764+08:00">2026-12-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-22"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-23T03:01:15.963607+08:00">2026-12-22</time></span></div></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden="">
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://jaywhj.github.io/mkdocs-materialx/" target="_blank" rel="noopener">
+      MaterialX
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["content.code.select", "content.code.copy", "content.code.cop", "navigation.tabs", "navigation.top", "navigation.indexes", "navigation.path"], "search": null, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.44453a05.min.js"></script>
+      
+        <script src="https://events.vercount.one/js"></script>
+      
+        <script src="../../../../stylesheets/extra.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+      
+        <script src="../../../../stylesheets/latex-copy.js"></script>
+      
+        <script src="../../../../assets/document_dates/tippy/popper.min.js"></script>
+      
+        <script src="../../../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../../../assets/document_dates/core/md5.min.js"></script>
+      
+        <script src="../../../../assets/document_dates/core/default.config.js"></script>
+      
+        <script src="../../../../assets/document_dates/core/utils.js"></script>
+      
+        <script src="../../../../assets/document_dates/core/core.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+</script></body></html>
